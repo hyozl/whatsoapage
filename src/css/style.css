@@ -1630,3 +1630,15 @@ body { color: var(--ink); }
   .curation .playlist { max-width: 640px; width: 100%; margin: 0 auto; }
   .steps .step > .step-no { font-size: 16px !important; } .steps .step > strong { font-size: 16px !important; }
 }
+
+/* 08 6주 타임라인: 왼쪽 손그림 자리 */
+.weeks-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; width: 100%; max-width: 1040px; margin: 0 auto; }
+.weeks-illust { position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 420px; justify-self: center; display: flex; align-items: center; justify-content: center; }
+.weeks-illust img { width: 100%; height: 100%; object-fit: contain; }
+.weeks-illust:not(:has(img)) { border: 2px dashed #d8cdf0; border-radius: 24px; }
+.weeks-illust:not(:has(img))::after { content: "손그림 자리"; font-size: 14px; color: #b3a3d6; }
+.weeks-body .timeline { width: 100% !important; margin: 0 !important; }
+@media (max-width:767px){
+  .weeks-body { grid-template-columns: 1fr; gap: 24px; }
+  .weeks-illust { max-width: 240px; }
+}
