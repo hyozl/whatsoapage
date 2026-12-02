@@ -1642,3 +1642,37 @@ body { color: var(--ink); }
   .weeks-body { grid-template-columns: 1fr; gap: 24px; }
   .weeks-illust { max-width: 240px; }
 }
+
+/* 08 6주 타임라인: 단계마다 왼쪽 손그림 액자 + 세로선 + 글 */
+.timeline.timeline-illust { width: 100% !important; max-width: 900px; margin: 0 auto !important; padding: 0; list-style: none; }
+.timeline-illust li { display: grid !important; grid-template-columns: 340px 1fr; column-gap: 72px; align-items: center; padding: 0 0 40px !important; position: relative; }
+.timeline-illust li::before { left: calc(340px + 36px - 7px) !important; top: 50% !important; transform: translateY(-50%); }
+.timeline-illust li.is-open::before { left: calc(340px + 36px - 11px) !important; }
+.timeline-illust li::after { left: calc(340px + 36px - 1px) !important; top: 0 !important; bottom: 0 !important; }
+.timeline-illust li:first-child::after { top: 50% !important; }
+.timeline-illust li:last-child::after { bottom: 50% !important; }
+.timeline-illust .wk-illust { aspect-ratio: 16 / 10; width: 100%; display: flex; align-items: center; justify-content: center; }
+.timeline-illust .wk-illust img { width: 100%; height: 100%; object-fit: contain; }
+.timeline-illust .wk-illust:not(:has(img)) { border: 2px dashed #d8cdf0; border-radius: 16px; }
+.timeline-illust .wk-illust:not(:has(img))::after { content: "손그림 자리"; font-size: 13px; color: #b3a3d6; }
+.timeline-illust .wk-text { text-align: left; }
+@media (max-width:1000px) and (min-width:768px){
+  .timeline-illust li { grid-template-columns: 260px 1fr; column-gap: 56px; }
+  .timeline-illust li::before { left: calc(260px + 28px - 7px) !important; }
+  .timeline-illust li.is-open::before { left: calc(260px + 28px - 11px) !important; }
+  .timeline-illust li::after { left: calc(260px + 28px - 1px) !important; }
+}
+@media (max-width:767px){
+  .timeline-illust li { grid-template-columns: 1fr; row-gap: 14px; padding: 0 0 32px 36px !important; }
+  .timeline-illust li::before { left: 4px !important; top: 6px !important; transform: none; }
+  .timeline-illust li.is-open::before { left: -1px !important; top: 0 !important; }
+  .timeline-illust li::after, .timeline-illust li:first-child::after { left: 10px !important; top: 26px !important; bottom: 0 !important; }
+  .timeline-illust li:last-child::after { display: none; }
+}
+/* 진행선(스크롤하면 보라색으로 채워지는 선)도 세로선 위치로 */
+.timeline-illust { position: relative; }
+.timeline-illust::before { left: calc(340px + 36px - 1px) !important; top: 0 !important; max-height: 100% !important; }
+@media (max-width:1000px) and (min-width:768px){ .timeline-illust::before { left: calc(260px + 28px - 1px) !important; } }
+@media (max-width:767px){ .timeline-illust::before { left: 10px !important; top: 10px !important; max-height: calc(100% - 40px) !important; } }
+@media (min-width:1001px){ .timeline-illust::before { top: 106px !important; max-height: calc(100% - 252px) !important; } }
+@media (max-width:1000px) and (min-width:768px){ .timeline-illust::before { top: 81px !important; max-height: calc(100% - 202px) !important; } }
