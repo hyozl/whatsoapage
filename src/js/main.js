@@ -212,9 +212,11 @@
   const themeList = $('[data-oatheme]');
   if (themeList) {
     const API = 'https://api.oalive.kr';
+    const localThumb = (p) => 'assets/thumbs/' + String(p).replace(/^\//, '').replace(/\//g, '-') + '.jpg';
     const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     // API를 못 불러올 때 쓰는 테마 목록 (2026.12.02 기준, 판매 종료 테마 제외)
     const SNAPSHOT = [{"title": "ACC 온라인 극장", "thumbnailPath": "/20260305/e6399abc898c11964bd7172261497a5e"}, {"title": "제4회 대한민국 국제뮤지컬콩쿠르", "thumbnailPath": "/20261006/f39e0db17ea98cfe37269ef9d36e54bb"}, {"title": "숏폼 드라마 <채워지는 날들>", "thumbnailPath": "/20260114/d67ac6e84fe81cd0f55e66d8644e7858"}, {"title": "서울연극제", "thumbnailPath": "/20260918/2e9673876acd2bcce66c1e4ab5af9828"}, {"title": "동아 콩쿠르", "thumbnailPath": "/20240419/117e89daf14219b94d2e569a0c547e51"}, {"title": "제1회 부산프린지 페스티벌", "thumbnailPath": "/20260519/bcdbef0d7db7a0947337debca0553e70"}, {"title": "신진연극인페스티벌", "thumbnailPath": "/20260313/5aa6707a2580fdaf7572fc6a71ec38ce"}, {"title": "1번출구 연극제", "thumbnailPath": "/20250718/f7b943942eaefc6713e30c7e175afa04"}, {"title": "[OA Originals] 웹뮤지컬 ‘골드보이’", "thumbnailPath": "/20221104/0444672b44588b8758035bb6effd5626"}, {"title": "창무국제공연예술제", "thumbnailPath": "/20241206/48f8100a9416cad8716bdb4210795519"}, {"title": "서울세계무용축제", "thumbnailPath": "/20240419/79f09611bb430586ab7bab0690779646"}, {"title": "극공작소 마방진", "thumbnailPath": "/20240419/5ae4e70fed67c59254583574a51692fa"}, {"title": "브리즈 뮤지컬 컴퍼니", "thumbnailPath": "/20220124/1f62fe21642fe7a08e63100d2534fc75"}];
+    const SNAP_THUMBS = new Set(SNAPSHOT.map((t) => t.thumbnailPath));
     const render = (list) => {
       const open = list.slice();
       for (let k = open.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [open[k], open[r]] = [open[r], open[k]]; }
@@ -222,9 +224,10 @@
       if (!pick.length) return;
       const eq = '<span class="eq"><i></i><i></i><i></i><i></i></span>';
       themeList.innerHTML = pick.map((t, n) => {
-        const img = t.thumbnailPath ? API + '/files/image' + t.thumbnailPath : '';
+        // 내장 목록에 있는 테마는 저장해 둔 작은 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
+        const bg = t.thumbnailPath ? "url('" + API + '/files/image' + t.thumbnailPath + "')" + (SNAP_THUMBS.has(t.thumbnailPath) ? ", url('" + localThumb(t.thumbnailPath) + "')" : '') : '';
         return '<div class="pl-item' + (n === 0 ? ' is-now' : '') + '">' +
-          '<span class="thumb t' + (n + 1) + '"' + (img ? ' style="background-image:url(\'' + img + '\')"' : '') + '>' + (n === 0 ? eq : '') + '</span>' +
+          '<span class="thumb t' + (n + 1) + '"' + (bg ? ' style="background-image:' + bg + '"' : '') + '>' + (n === 0 ? eq : '') + '</span>' +
           '<span class="pl-txt"><b>' + esc(String(t.title).trim()) + '</b></span></div>';
       }).join('');
       $$('.pl-item', themeList).forEach((el) => el.classList.add('is-in'));
@@ -256,6 +259,7 @@
   const catCards = $$('.cat-card[data-genre]');
   if (catCards.length) {
     const API = 'https://api.oalive.kr';
+    const localThumb = (p) => 'assets/thumbs/' + String(p).replace(/^\//, '').replace(/\//g, '-') + '.jpg';
     const Q = { free: 'genre=all&type=vod&excludeCharged=true', musical: 'genre=musical&type=all', theater: 'genre=theater&type=all', dance: 'genre=dance&type=all', music: 'genre=music&type=all', oaplus: null };
     // API를 못 불러올 때 쓰는 작품 목록 (2026.11.24 기준)
     const CAT_SNAPSHOT = {"free": [{"title": "연극 <장도>", "thumbnail": "/20250124/33cac6ad0306edc73b36f6eb5a93de2b", "route": "/watch/vod/연극-장도"}, {"title": "숏폼 드라마 <채워지는 날들> 1-7화", "thumbnail": "/20260114/4907b9f96129d3d1621b04c8d8fa4f19", "route": "/watch/vod/숏폼-드라마-채워지는-날들-1-7화"}, {"title": "연극 <매일이 크리스마스(낭독공연)>", "thumbnail": "/20250328/740361267b9f3a27845b1160dcd12ae7", "route": "/watch/vod/연극-매일이-크리스마스낭독공연"}, {"title": "연극 <미미를 채워주세요(낭독공연)>", "thumbnail": "/20250328/5792772e4cd64c84b2f57c68f4754506", "route": "/watch/vod/연극-미미를-채워주세요낭독공연"}, {"title": "연극 <데스포이나(낭독공연)>", "thumbnail": "/20250328/43c52e5bcc4974b73e58f54aff1ed4f8", "route": "/watch/vod/연극-데스포이나낭독공연"}], "musical": [{"title": "[제4회 대한민국 국제뮤지컬콩쿠르] 고등부", "thumbnail": "/20261006/47ea637e0ce9e3449e8e0cbf6d770dc1", "route": "/watch/vod/제4회-대한민국-국제뮤지컬콩쿠르-고등부"}, {"title": "[제4회 대한민국 국제뮤지컬콩쿠르] 초등부 (2)", "thumbnail": "/20261006/2daa136074943664ece2455bc77c55b4", "route": "/watch/vod/제4회-대한민국-국제뮤지컬콩쿠르-초등부-2"}, {"title": "[제4회 대한민국 국제뮤지컬콩쿠르] 초등부 (1)", "thumbnail": "/20261006/335b58b791b60f1e09d3d093f1b32e61", "route": "/watch/vod/제4회-대한민국-국제뮤지컬콩쿠르-초등부-1"}, {"title": "[제4회 대한민국 국제뮤지컬콩쿠르] 대학일반부 (1)", "thumbnail": "/20261006/fd9fd063c120c501facae99eeb195c04", "route": "/watch/vod/제4회-대한민국-국제뮤지컬콩쿠르-대학일반부-1"}, {"title": "[제4회 대한민국 국제뮤지컬콩쿠르] 중등부", "thumbnail": "/20261006/8964e8d6a5d870bb1e9edf1e6276144c", "route": "/watch/vod/제4회-대한민국-국제뮤지컬콩쿠르-중등부"}], "theater": [{"title": "연극 <장도>", "thumbnail": "/20250124/33cac6ad0306edc73b36f6eb5a93de2b", "route": "/watch/vod/연극-장도"}, {"title": "연극 <회란기>", "thumbnail": "/20250305/73e512581980696d5c54019ab1f3930d", "route": "/watch/vod/연극-회란기"}, {"title": "연극 <당신은 아들을 모른다>", "thumbnail": "/20260805/bcc3a50cae63af9b456b8c0bee176401", "route": "/watch/vod/연극-당신은-아들을-모른다"}, {"title": "숏폼 드라마 <채워지는 날들> 1-7화", "thumbnail": "/20260114/4907b9f96129d3d1621b04c8d8fa4f19", "route": "/watch/vod/숏폼-드라마-채워지는-날들-1-7화"}, {"title": "연극 <장소>", "thumbnail": "/20251020/8cd98e7e33ac44762d580b140b0098ea", "route": "/watch/vod/연극-장소"}], "dance": [{"title": "[53회 동아무용] 한국무용(창작) 고등부 본선 진출작", "thumbnail": "/20230706/5de34e97f9c742391142cb2f9da7d394", "route": "/watch/vod/53회-동아무용-한국무용창작-고등부-본선-진출작"}, {"title": "무용 <7th Altimeets - 시선 너머의 결핍>", "thumbnail": "/20251208/c4dc3240817e7b3bfb25c744028906cb", "route": "/watch/vod/무용-7th-altimeets---시선-너머의-결핍"}, {"title": "전복된 해부학적 풍경(SAL) <88>", "thumbnail": "/20241129/1db95fb9d77515d47156c414ebe0f77a", "route": "/watch/vod/전복된-해부학적-풍경sal-88"}, {"title": "[53회 동아무용] 한국무용(창작) 일반부(여자) 본선 진출작", "thumbnail": "/20230706/3879e14662085e355e1ae09d061424e6", "route": "/watch/vod/53회-동아무용-한국무용창작-일반부여자-본선-진출작"}, {"title": "[53회 동아무용] 현대무용 전체 부문 수상작", "thumbnail": "/20230706/be21c76f0e46baf3878afa3ee8c574dc", "route": "/watch/vod/53회-동아무용-현대무용-전체-부문-수상작"}], "music": [{"title": "[62회 동아음악] 콘트라베이스 본선 경연 영상", "thumbnail": "/20230118/792992abea8a3a6c0f8a13f9f67969c9", "route": "/watch/vod/62회-동아음악-콘트라베이스-본선-경연-영상"}, {"title": "[62회 동아음악] 바이올린 본선 경연 영상", "thumbnail": "/20230118/63f65dd60c07a155c294dc6693225bed", "route": "/watch/vod/62회-동아음악-바이올린-본선-경연-영상"}, {"title": "[62회 동아음악] 트롬본 본선 경연 영상", "thumbnail": "/20230118/432c4925a1a1260ccfe4f2fd176380da", "route": "/watch/vod/62회-동아음악-트롬본-본선-경연-영상"}, {"title": "[62회 동아음악] 비올라 본선 경연 영상", "thumbnail": "/20230118/ea52ba3829f9d40ada22fb77033a3e6c", "route": "/watch/vod/62회-동아음악-비올라-본선-경연-영상"}], "oaplus": [{"title": "체계적인 극단 운영을 위한 총괄 프로듀서의 역할", "thumbnail": "/20230413/30d51c8f01195f8124279d5716c00788", "route": "/watch/vod/체계적인-극단-운영을-위한-총괄-프로듀서의-역할"}, {"title": "작품과 사람을 이끄는 ‘사랑받는 연출가’ 고선웅", "thumbnail": "/20230413/5f3377b1837657fdbbf54ce69338def2", "route": "/watch/vod/작품과-사람을-이끄는-‘사랑받는-연출가’-고선웅"}, {"title": "예술가에서 문화예술기획자로, 뉴욕에서 살아남기", "thumbnail": "/20230413/ad15f8392ac79271288eab5dd4c01db3", "route": "/watch/vod/예술가에서-문화예술기획자로-뉴욕에서-살아남기"}, {"title": "지속가능성을 높이는 미국 비영리 예술기관의 운영방식", "thumbnail": "/20230413/8d2fd41b0d0606f76bc6e8da2ef5fdf9", "route": "/watch/vod/지속가능성을-높이는-미국-비영리-예술기관의-운영방식"}, {"title": "국제교류 기획자의 필수자질과 역량", "thumbnail": "/20230413/300549b4b4bfac2d49c037aff58e36fd", "route": "/watch/vod/국제교류-기획자의-필수자질과-역량"}]};
@@ -270,7 +274,10 @@
       if (!w) return;
       let img = card.querySelector('.cat-img img');
       if (!img) { img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; card.querySelector('.cat-img').prepend(img); }
-      img.onerror = null; img.loading = 'eager'; img.src = API + '/files/image' + w.thumbnail; img.alt = '';
+      img.loading = 'eager'; img.alt = '';
+      // API 이미지가 안 열리면 저장해 둔 작은 썸네일(assets/thumbs)로 바꿔요
+      img.onerror = () => { img.onerror = null; img.src = localThumb(w.thumbnail); };
+      img.src = API + '/files/image' + w.thumbnail;
       // 링크는 장르 필터 화면 그대로, 작품명은 표시하지 않아요
     };
     const clean = (k, items) => items.filter((i) => i.thumbnail && i.route && (k === 'oaplus' || (i._tag === 'feature' && !String(i.type || '').includes('oaplus'))))

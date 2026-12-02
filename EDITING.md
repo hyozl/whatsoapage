@@ -66,6 +66,7 @@ src/
 └─ assets/
    ├─ img/             ← 관람 단계 캡처, 아티스트 카드 이미지
    ├─ video/           ← 맨 위 영상 (hero-jangdo.mp4 + 포스터 jpg)
+   ├─ thumbs/          ← 작품·테마 썸네일 예비본 (오아라이브 이미지를 못 불러올 때 대신 보여요, 자동 관리)
    ├─ illust/          ← 손그림 (물음표, WoW, 티켓, 6주 타임라인, 분석 보드 원본)
    ├─ fonts/           ← Ordinary Artist 글씨체, OA 아이콘 폰트
    ├─ ui/              ← 손그림 버튼 테두리 (btn-purple / btn-white / btn-gray)
