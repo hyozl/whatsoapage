@@ -83,6 +83,7 @@ src/
 | 모바일에서만 줄바꿈 | `index.html` | `<br class="mo" />` (PC에서만은 `<br class="pc" />`) |
 | FAQ 질문·답변 | `index.html` | 관객은 `id="faq"`, 아티스트는 `id="faq-artist"`. 질문은 `<b>…</b>`, 답변은 `<div class="faq-a"><p>…</p>`, 굵게는 `<strong>…</strong>`, 줄바꿈은 `<br />` |
 | FAQ "자세히 보기" 링크 | `index.html` | `class="faq-link"` 의 `href` |
+| 오뗌극장 바로가기 버튼 | `index.html` | `class="btn btn-white pl-go"` 의 `href` |
 | 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 **2곳** 모두 |
 | 등록 문의하기 (카카오톡) | `index.html` | `pf.kakao.com` |
 | 맨 위 영상 | `assets/video/` | `hero-jangdo.mp4`(영상), `hero-jangdo.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="stage-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
@@ -91,13 +92,13 @@ src/
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
 | 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
 | 아티스트 카드 이미지 | `assets/img/` | `artist-live-top.png`, `artist-live.png`, `artist-oaplus.png`, `artist-wow-top.png`, `artist-wow.png` 로 올리면 자동 표시 |
-| 분석 보드 글자 (연극/뮤지컬, 러닝타임, 조합, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
-| WoW 바 문구 (원하는만큼, 응원하기) | `index.html` | `data-price-tip`, `wow-max` |
+| 분석 보드 글자 (연극/뮤지컬, 러닝타임, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
+| WoW 바 문구 (원하는만큼) | `index.html` | `data-price-tip` |
 | 색·글씨 크기·간격 | `css/style.css` | **맨 아래에 새 규칙을 추가**하는 방식이 안전해요 |
 
 ### 자동으로 바뀌는 곳 (직접 안 고쳐도 돼요)
-- **오뗌극장 재생목록 4개**: `api.oalive.kr/oatheme`에서 열린 테마를 무작위로 불러와요
-- **카테고리 카드 6개**(무료·뮤지컬·연극·무용·음악·인터뷰): 오아라이브 추천 작품 중 하나씩 무작위로 불러와요
+- **오뗌극장 재생목록 4개**: `api.oalive.kr/oatheme`에서 판매 중인 작품이 있는 테마를 무작위로 불러와요 (판매 종료 테마는 자동 제외)
+- **카테고리 카드 6개**(연극·뮤지컬·무용·음악·무료 작품·오아플러스): 썸네일만 추천 작품 중 하나씩 무작위로 바뀌고, 누르면 장르 필터 화면으로 가요
 - 둘 다 불러오기에 실패하면 `main.js` 안의 `SNAPSHOT`, `CAT_SNAPSHOT` 목록에서 골라요. 오래되면 이 목록만 새로 바꿔 주세요
 
 ---
