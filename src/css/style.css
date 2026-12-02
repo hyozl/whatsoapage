@@ -1676,3 +1676,23 @@ body { color: var(--ink); }
 @media (max-width:767px){ .timeline-illust::before { left: 10px !important; top: 10px !important; max-height: calc(100% - 40px) !important; } }
 @media (min-width:1001px){ .timeline-illust::before { top: 106px !important; max-height: calc(100% - 252px) !important; } }
 @media (max-width:1000px) and (min-width:768px){ .timeline-illust::before { top: 81px !important; max-height: calc(100% - 202px) !important; } }
+/* 모바일도 손그림을 왼쪽에 (그림 작게, 글 중심) */
+@media (max-width:767px){
+  .timeline-illust li { grid-template-columns: 118px 1fr !important; column-gap: 40px !important; row-gap: 0 !important; padding: 0 0 22px 0 !important; align-items: center !important; }
+  .timeline-illust li::before { left: calc(118px + 20px - 7px) !important; top: 50% !important; transform: translateY(-50%) !important; }
+  .timeline-illust li.is-open::before { left: calc(118px + 20px - 11px) !important; top: 50% !important; }
+  .timeline-illust li::after, .timeline-illust li:first-child::after { left: calc(118px + 20px - 1px) !important; top: 0 !important; bottom: 0 !important; display: block !important; }
+  .timeline-illust li:first-child::after { top: 50% !important; }
+  .timeline-illust li:last-child::after { bottom: 50% !important; top: 0 !important; }
+  .timeline-illust::before { left: calc(118px + 20px - 1px) !important; top: 37px !important; max-height: calc(100% - 96px) !important; }
+  .timeline-illust .wk-illust { border-radius: 10px; }
+  .timeline-illust .wk-illust:not(:has(img))::after { font-size: 11px; }
+  .timeline-illust .wk-text b { font-size: 15px; }
+  .timeline-illust .wk-text p { font-size: 12px; }
+}
+@media (max-width:360px){
+  .timeline-illust li { grid-template-columns: 92px 1fr !important; column-gap: 32px !important; }
+  .timeline-illust li::before { left: calc(92px + 16px - 7px) !important; }
+  .timeline-illust li.is-open::before { left: calc(92px + 16px - 11px) !important; }
+  .timeline-illust li::after, .timeline-illust li:first-child::after, .timeline-illust::before { left: calc(92px + 16px - 1px) !important; }
+}
