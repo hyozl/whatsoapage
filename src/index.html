@@ -109,7 +109,7 @@
               <span class="step-bar"><i></i></span>
               <span class="step-no en">STEP 01</span>
               <strong>작품 고르기</strong>
-              <p>뮤지컬, 연극, 무용 중에서 보고 싶은 작품을 골라요</p>
+              <p>보고 싶은 작품을 골라요</p>
             </li>
             <li class="step" data-pc="assets/img/detail-pc.jpg" data-mo="assets/img/detail-mobile.jpg">
               <span class="step-bar"><i></i></span>
@@ -142,7 +142,6 @@
             <div class="price-tip" data-price-tip><small>원하는만큼</small><b>WooooW</b></div>
             <input type="range" min="1" max="8" step="1" value="4" aria-label="WoW 크기 정하기 (예시)" data-price />
           </div>
-          <div class="price-labels"><span class="wow-max">응원하기</span></div>
         </div>
 
         <!-- 티켓 카드 (배경 손그림: assets/illust/ticket.svg) -->
@@ -162,7 +161,7 @@
           <p class="sec-desc">오뗌극장과 오아 큐레이션으로<br class="mo" /> 인간지능의 매력에 빠져보세요</p>
         </header>
         <div class="curation">
-          <!-- 오아가 골라드려요: 손그림 (원본 assets/illust/oa-curation-source.svg) · 원·점선이 돌고, 선이 그어지고, 조합 0→100%, 캐릭터 손 흔들기 -->
+          <!-- 오아가 골라드려요: 손그림 (원본 assets/illust/oa-curation-source.svg) · 원·점선이 돌고, 선이 그어지고, 캐릭터 손 흔들기 -->
           <div class="ai-wrap" data-ai-board>
 <svg class="ai-board" role="img" aria-label="오아가 작품을 분석해서 골라주는 그림" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1641 928.31">
   <defs>
@@ -291,20 +290,20 @@
   <g class="ai-text">
     <text class="ai-t ai-t-1" x="226" y="310">연극/뮤지컬</text>
     <text class="ai-t ai-t-2" x="1350" y="268" text-anchor="end">러닝타임 190분</text>
-    <text class="ai-t ai-t-score" x="226" y="488">조합 <tspan data-ai-count>0</tspan>%</text>
     <text class="ai-t ai-t-3" x="372" y="722">#진지한 #감동 #현대적</text>
   </g>
 </svg>
           </div>
           <div class="playlist">
             <div class="playlist-head"><strong>오뗌극장 재생목록</strong></div>
-            <!-- 오뗌극장 테마: api.oalive.kr/oatheme 에서 열린 테마 4개를 무작위로 불러와요 (실패하면 아래 기본값) -->
+            <!-- 오뗌극장 테마: api.oalive.kr/oatheme 에서 판매 중인 작품이 있는 테마 4개를 무작위로 불러와요 (실패하면 아래 기본값) -->
             <div class="pl-list" data-oatheme>
-              <a class="pl-item is-now" href="https://oalive.kr/oatheme" target="_blank" rel="noopener"><span class="thumb t1"><span class="eq"><i></i><i></i><i></i><i></i></span></span><span class="pl-txt"><b>오뗌극장 테마</b><small>OA THEME THEATRE</small></span></a>
-              <a class="pl-item" href="https://oalive.kr/oatheme" target="_blank" rel="noopener"><span class="thumb t2"></span><span class="pl-txt"><b>오뗌극장 테마</b><small>OA THEME THEATRE</small></span></a>
-              <a class="pl-item" href="https://oalive.kr/oatheme" target="_blank" rel="noopener"><span class="thumb t3"></span><span class="pl-txt"><b>오뗌극장 테마</b><small>OA THEME THEATRE</small></span></a>
-              <a class="pl-item" href="https://oalive.kr/oatheme" target="_blank" rel="noopener"><span class="thumb t4"></span><span class="pl-txt"><b>오뗌극장 테마</b><small>OA THEME THEATRE</small></span></a>
+              <div class="pl-item is-now"><span class="thumb t1"><span class="eq"><i></i><i></i><i></i><i></i></span></span><span class="pl-txt"><b>오뗌극장 테마</b></span></div>
+              <div class="pl-item"><span class="thumb t2"></span><span class="pl-txt"><b>오뗌극장 테마</b></span></div>
+              <div class="pl-item"><span class="thumb t3"></span><span class="pl-txt"><b>오뗌극장 테마</b></span></div>
+              <div class="pl-item"><span class="thumb t4"></span><span class="pl-txt"><b>오뗌극장 테마</b></span></div>
             </div>
+            <a class="btn btn-white pl-go" href="https://oalive.kr/oatheme" target="_blank" rel="noopener">오뗌극장 바로가기</a>
           </div>
         </div>
       </div>
@@ -315,21 +314,17 @@
       <div class="container">
         <header class="cats-head">
           <h2>오늘 밤,<br /><em>어떤 무대를 볼까요?</em></h2>
-          <p>무료 작품부터 뮤지컬, 연극, 무용까지</p>
+          <p>연극, 뮤지컬, 무용부터 오아플러스까지</p>
         </header>
-        <!-- 카테고리마다 api.oalive.kr 추천 작품 중 하나를 무작위로 불러와요 (오아플러스 제외) -->
+        <!-- 카드를 누르면 오아라이브 장르 필터 화면으로 가요. 썸네일은 장르별 추천 작품 중 하나를 무작위로 불러와요 -->
         <ul class="cat-grid">
-          <li><a class="cat-card" data-genre="free" href="https://oalive.kr/watch/free" target="_blank" rel="noopener">
+          <li><a class="cat-card" data-genre="theater" href="https://oalive.kr/watch?genre=theater" target="_blank" rel="noopener">
             <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
-            <strong>무료 작품</strong>
+            <strong>연극</strong>
           </a></li>
           <li><a class="cat-card" data-genre="musical" href="https://oalive.kr/watch?genre=musical" target="_blank" rel="noopener">
             <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
             <strong>뮤지컬</strong>
-          </a></li>
-          <li><a class="cat-card" data-genre="theater" href="https://oalive.kr/watch?genre=theater" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
-            <strong>연극</strong>
           </a></li>
           <li><a class="cat-card" data-genre="dance" href="https://oalive.kr/watch?genre=dance" target="_blank" rel="noopener">
             <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
@@ -339,9 +334,13 @@
             <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
             <strong>음악</strong>
           </a></li>
-          <li><a class="cat-card" data-genre="interview" href="https://oalive.kr/watch?genre=interview" target="_blank" rel="noopener">
+          <li><a class="cat-card" data-genre="free" href="https://oalive.kr/watch/free" target="_blank" rel="noopener">
             <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
-            <strong>인터뷰</strong>
+            <strong>무료 작품</strong>
+          </a></li>
+          <li><a class="cat-card" data-genre="oaplus" href="https://oalive.kr/watch/oaplus" target="_blank" rel="noopener">
+            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <strong>오아플러스</strong>
           </a></li>
         </ul>
       </div>

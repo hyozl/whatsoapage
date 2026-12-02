@@ -1703,3 +1703,47 @@ body { color: var(--ink); }
 @media (max-width:1000px) and (min-width:768px){ .timeline-illust::before { top: 98px !important; max-height: calc(100% - 237px) !important; } }
 @media (max-width:767px){ .timeline-illust::before { top: 45px !important; max-height: calc(100% - 111px) !important; } }
 @media (max-width:360px){ .timeline-illust::before { top: 35px !important; max-height: calc(100% - 92px) !important; } }
+
+/* ===================== 2026.12 피드백 반영 ===================== */
+/* 1. 좌우 여백 통일: PC·태블릿은 모든 블록이 컨테이너(최대 1200px) 폭을 꽉 채워요. 모바일은 원래대로 양옆 20px */
+.hero-stage { max-width: none !important; }
+.cat-grid { max-width: none !important; }
+#features .tracklist, #faq .faq, #faq-artist .faq { max-width: none !important; }
+.timeline.timeline-illust { max-width: none !important; }
+.curation .ai-wrap { flex: 1 1 auto; min-width: 0; }
+@media (min-width:768px){
+  .showcase { width: 100%; }
+  .showcase .sc-card { flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+}
+
+/* 2. 관객/아티스트 버튼: 영상 아래로 */
+.hero-stage .role-tabs { position: static !important; translate: none !important; left: auto !important; right: auto !important; bottom: auto !important; margin: 36px auto 0 !important; width: 100% !important; display: flex; justify-content: center; }
+.hero-stage .role-tabs-inner { justify-content: center; }
+.hero { padding-bottom: 40px !important; }
+.hero-stage { padding-bottom: 0 !important; }
+@media (max-width:767px){
+  .hero-stage .role-tabs { margin-top: 20px !important; }
+  .hero-stage .stage-bottom { bottom: 14px !important; }
+  .hero { padding-bottom: 24px !important; }
+}
+
+/* 3. WoW 바: 폭을 줄이고, 손그림은 통통 튀면서 크게 자라요 */
+.price-player { max-width: 720px !important; margin-top: 96px !important; }
+.price-track .wow-illust { width: 150px !important; left: -4px !important; bottom: 12px !important; transform: scale(var(--wow-k, .6)) !important; transform-origin: 18% 100% !important; transition: transform .55s cubic-bezier(.3, 1.9, .45, 1), opacity .25s ease !important; }
+@media (max-width:767px){
+  .price-player { margin-top: 72px !important; }
+  .price-track .wow-illust { width: 100px !important; }
+}
+
+/* 7. 오뗌극장 재생목록: 링크 없이 보기만, 아래에 바로가기 버튼 */
+.pl-item { cursor: default; }
+.pl-item::after { content: none !important; }
+@media (max-width:767px){ .pl-item { padding-right: 10px; } }
+.playlist .pl-go { align-self: center; margin-top: 16px; }
+
+/* 8. 카테고리 카드: 작품명 없이 장르명만 */
+.cat-card .cat-work { display: none !important; }
+@media (max-width:1000px){ .curation > .ai-wrap, .curation > .playlist { max-width: none !important; width: 100% !important; } }
+.price-player { margin-top: 150px !important; }
+.price-track .wow-illust { left: 0 !important; transform-origin: 0 100% !important; }
+@media (max-width:767px){ .price-player { margin-top: 150px !important; } .price-track .wow-illust { width: 92px !important; } }
