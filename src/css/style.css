@@ -1696,3 +1696,10 @@ body { color: var(--ink); }
   .timeline-illust li.is-open::before { left: calc(92px + 16px - 11px) !important; }
   .timeline-illust li::after, .timeline-illust li:first-child::after, .timeline-illust::before { left: calc(92px + 16px - 1px) !important; }
 }
+
+/* ===== 6주 타임라인: 손그림 SVG 적용 (600×454.6 비율) ===== */
+.timeline-illust .wk-illust { aspect-ratio: 600 / 454.6; border: 0; border-radius: 0; }
+@media (min-width:1001px){ .timeline-illust::before { top: 129px !important; max-height: calc(100% - 298px) !important; } }
+@media (max-width:1000px) and (min-width:768px){ .timeline-illust::before { top: 98px !important; max-height: calc(100% - 237px) !important; } }
+@media (max-width:767px){ .timeline-illust::before { top: 45px !important; max-height: calc(100% - 111px) !important; } }
+@media (max-width:360px){ .timeline-illust::before { top: 35px !important; max-height: calc(100% - 92px) !important; } }

@@ -66,7 +66,7 @@ src/
 └─ assets/
    ├─ img/             ← 관람 단계 캡처, 아티스트 카드 이미지
    ├─ video/           ← 맨 위 영상 (hero-jangdo.mp4 + 포스터 jpg)
-   ├─ illust/          ← 손그림 (물음표, WoW, 분석 보드 원본)
+   ├─ illust/          ← 손그림 (물음표, WoW, 티켓, 6주 타임라인, 분석 보드 원본)
    ├─ fonts/           ← Ordinary Artist 글씨체, OA 아이콘 폰트
    ├─ ui/              ← 손그림 버튼 테두리 (btn-purple / btn-white / btn-gray)
    └─ logo/            ← 로고
@@ -89,6 +89,7 @@ src/
 | 영상 아래 제목 (연극 · 장도) | `index.html` | `class="stage-title"` |
 | 영상 위 관객 채팅 | `index.html` | `O열 관객` 검색 |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
+| 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
 | 아티스트 카드 이미지 | `assets/img/` | `artist-live-top.png`, `artist-live.png`, `artist-oaplus.png`, `artist-wow-top.png`, `artist-wow.png` 로 올리면 자동 표시 |
 | 분석 보드 글자 (연극/뮤지컬, 러닝타임, 조합, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
 | WoW 바 문구 (원하는만큼, 응원하기) | `index.html` | `data-price-tip`, `wow-max` |
