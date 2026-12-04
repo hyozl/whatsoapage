@@ -30,21 +30,22 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h2, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
+      '.cat-grid > li', '.curation > .ai-wrap', '.curation > .playlist', '.showcase', '.sc-stmt > *', '.split > *', '.step-tabs',
     ];
     const items = new Set();
     groups.forEach((sel) => {
       $$(sel).forEach((el, i, arr) => {
-        if (items.has(el) || el.closest('[hidden]')) return;
+        if (items.has(el)) return; // 숨겨진 탭 안의 요소도 등록 (탭이 열리고 화면에 들어오면 떠올라요)
         items.add(el);
         el.classList.add('reveal');
         // 같은 묶음 안에서는 조금씩 늦게 (최대 0.4초)
         const siblings = arr.filter((x) => x.parentElement === el.parentElement);
-        el.style.setProperty('--d', Math.min(siblings.indexOf(el) * 0.08, 0.4) + 's');
+        el.style.setProperty('--d', Math.min(siblings.indexOf(el) * 0.1, 0.5) + 's');
       });
     });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }), { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
     items.forEach((el) => io.observe(el));
   }
 
@@ -375,7 +376,6 @@
     });
     panels.forEach((p) => {
       p.hidden = p.dataset.panel !== name;
-      if (!p.hidden) $$('.reveal', p).forEach((el) => el.classList.add('is-in'));
     });
   };
   tabs.forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.tab)));
@@ -396,7 +396,6 @@
     });
     rolePanels.forEach((p) => {
       p.hidden = p.dataset.rolePanel !== role;
-      if (!p.hidden) $$('.reveal', p).forEach((el) => el.classList.add('is-in'));
     });
     selectTab(role === 'artist' ? 'artist' : 'aud');   // FAQ 탭도 같이
     history.replaceState(null, '', role === 'artist' ? '#forArtist' : '#forAudience');
