@@ -1747,3 +1747,6 @@ body { color: var(--ink); }
 .price-player { margin-top: 150px !important; }
 .price-track .wow-illust { left: 0 !important; transform-origin: 0 100% !important; }
 @media (max-width:767px){ .price-player { margin-top: 150px !important; } .price-track .wow-illust { width: 92px !important; } }
+
+/* 영상 제목을 뺀 뒤 재생 시간만 오른쪽에 */
+.stage-bottom { justify-content: flex-end; }

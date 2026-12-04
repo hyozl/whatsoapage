@@ -65,7 +65,7 @@ src/
 ├─ js/main.js          ← 움직임(탭 전환, STEP 자동 넘김, WoW 바, 카드 회전, 데이터 불러오기)
 └─ assets/
    ├─ img/             ← 관람 단계 캡처, 아티스트 카드 이미지
-   ├─ video/           ← 맨 위 영상 (hero-jangdo.mp4 + 포스터 jpg)
+   ├─ video/           ← 맨 위 영상 (hero.mp4 + 포스터 hero.jpg)
    ├─ thumbs/          ← 작품·테마 썸네일 예비본 (오아라이브 이미지를 못 불러올 때 대신 보여요, 자동 관리)
    ├─ illust/          ← 손그림 (물음표, WoW, 티켓, 6주 타임라인, 분석 보드 원본)
    ├─ fonts/           ← Ordinary Artist 글씨체, OA 아이콘 폰트
@@ -87,8 +87,7 @@ src/
 | 오뗌극장 바로가기 버튼 | `index.html` | `class="btn btn-white pl-go"` 의 `href` |
 | 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 **2곳** 모두 |
 | 등록 문의하기 (카카오톡) | `index.html` | `pf.kakao.com` |
-| 맨 위 영상 | `assets/video/` | `hero-jangdo.mp4`(영상), `hero-jangdo.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="stage-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
-| 영상 아래 제목 (연극 · 장도) | `index.html` | `class="stage-title"` |
+| 맨 위 영상 | `assets/video/` | `hero.mp4`(영상), `hero.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="stage-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
 | 영상 위 관객 채팅 | `index.html` | `O열 관객` 검색 |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
 | 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
