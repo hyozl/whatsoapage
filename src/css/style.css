@@ -1750,3 +1750,19 @@ body { color: var(--ink); }
 
 /* 영상 제목을 뺀 뒤 재생 시간만 오른쪽에 */
 .stage-bottom { justify-content: flex-end; }
+
+/* ===== 관람 단계: 기기 목업 없이 화면만 (둥근 모서리 + 얇은 테두리) ===== */
+.devices .laptop-lid { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+.devices .laptop-lid::before, .devices .phone::before { display: none !important; }
+.devices .laptop-base { display: none !important; }
+.devices .laptop-screen { border-radius: 20px !important; border: 1px solid #e6e6ee; box-shadow: 0 18px 50px rgba(30, 20, 60, .10); background: #fff !important; }
+.devices .phone { background: transparent !important; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.devices .phone-screen { border-radius: 32px !important; padding-top: 0 !important; border: 1px solid #e6e6ee; box-shadow: 0 18px 50px rgba(30, 20, 60, .14); background: #fff !important; }
+@media (max-width: 767px) {
+  .devices .laptop-screen { border-radius: 10px !important; box-shadow: 0 8px 22px rgba(30, 20, 60, .10); }
+  .devices .phone-screen { border-radius: 14px !important; box-shadow: 0 8px 22px rgba(30, 20, 60, .14); }
+}
+
+/* 카테고리 썸네일: 오아라이브 썸네일 비율(16:9) 그대로, 잘리지 않게 */
+.cat-img { aspect-ratio: 16 / 9 !important; }
+.cat-img img { width: 100%; height: 100%; object-fit: cover; }
