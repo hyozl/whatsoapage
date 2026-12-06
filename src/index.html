@@ -4,7 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>오아라이브 서비스 소개 | 내 손 안의 극장, 오아라이브</title>
-  <meta name="description" content="보고 싶은 공연을 골라 바로 관람하고, 좋았던 만큼 WoW로 아티스트를 응원하세요." />
+  <meta name="description" content="보고 싶은 공연을 선택해 바로 관람하고, WoW로 좋아하는 아티스트를 응원해요" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오아라이브" />
+  <meta property="og:title" content="[오아라이브] 서비스 소개 | 내 손 안의 극장, 오아라이브" />
+  <meta property="og:description" content="보고 싶은 공연을 선택해 바로 관람하고, WoW로 좋아하는 아티스트를 응원해요" />
+  <meta property="og:url" content="https://hyozl.github.io/whatsoapage/" />
+  <meta property="og:image" content="https://hyozl.github.io/whatsoapage/assets/video/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
@@ -14,9 +21,9 @@
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
   <header class="site-header">
     <div class="header-bar container">
-      <a class="logo" href="https://oalive.kr" aria-label="오아라이브 홈">
+      <h1 class="site-logo"><a class="logo" href="https://oalive.kr" aria-label="오아라이브 홈">
         <img src="assets/logo/oalive-symbol.svg" alt="오아라이브" width="44" height="31" />
-      </a>
+      </a></h1>
       <nav class="gnb" aria-label="주요 메뉴">
         <a href="https://oalive.kr">관람하기</a>
         <a href="https://oalive.kr">오뗌극장</a>
@@ -41,7 +48,7 @@
     <!-- ===== 01 히어로 ===== -->
     <section class="sec hero" id="hero">
       <div class="container hero-inner">
-        <h1 class="hero-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h1>
+        <h2 class="hero-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
         <p class="hero-desc">보고 싶은 공연을 골라 바로 관람하고,<br /> 좋았던 만큼 WoW로 아티스트를 응원하세요</p>
 
         <div class="hero-stage">
@@ -80,7 +87,7 @@
     <section class="sec" id="how">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-title">지금, 가장 가까운<br class="mo" /> 무대로 초대합니다</p>
+          <h3 class="sec-title">지금, 가장 가까운<br class="mo" /> 무대로 초대합니다</h3>
           <p class="sec-desc">언제 어디서든, 보고 싶은 공연을<br class="mo" /> 바로 관람할 수 있어요<br />아쉽게 놓친 공연도<br class="mo" /> 영상으로 다시 만나보세요</p>
         </header>
 
@@ -131,7 +138,7 @@
     <section class="sec" id="wow">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-title">내가 낸 돈은<br class="mo" /> 내가 본 작품에</p>
+          <h3 class="sec-title">내가 낸 돈은<br class="mo" /> 내가 본 작품에</h3>
           <p class="sec-desc">한 번에 모든 작품을 결제하지 않아요<br />내가 원하는 만큼 직접 정해서 작품을 구입해요</p>
         </header>
 
@@ -156,7 +163,7 @@
     <section class="sec" id="curated">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-title">고르기 어렵다면,<br class="mo" /> 오아가 골라드려요</p>
+          <h3 class="sec-title">고르기 어렵다면,<br class="mo" /> 오아가 골라드려요</h3>
           <p class="sec-desc">오뗌극장과 오아 큐레이션으로<br class="mo" /> 인간지능의 매력에 빠져보세요</p>
         </header>
         <div class="curation">
@@ -312,7 +319,7 @@
     <section class="sec cats" id="categories">
       <div class="container">
         <header class="cats-head">
-          <h2>오늘 밤,<br /><em>어떤 무대를 볼까요?</em></h2>
+          <h3>오늘 밤,<br /><em>어떤 무대를 볼까요?</em></h3>
           <p>연극, 뮤지컬, 무용부터 오아플러스까지</p>
         </header>
         <!-- 카드를 누르면 오아라이브 장르 필터 화면으로 가요. 썸네일은 장르별 추천 작품 중 하나를 무작위로 불러와요 -->
@@ -351,20 +358,20 @@
       <div class="container narrow">
         <header class="sec-head has-q">
           <img class="faq-q-illust" src="assets/illust/question.svg" alt="" aria-hidden="true" />
-          <p class="sec-title">자주 묻는 질문</p>
+          <h3 class="sec-title">자주 묻는 질문</h3>
         </header>
         <!-- 출처: 오아라이브 고객센터 FAQ (2026.11.20 기준, 요약) · 각 답변의 "자세히 보기"는 고객센터 원문으로 연결 -->
         <ul class="faq" data-panel="aud" data-accordion>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>작품을 서비스하는 방식이 궁금해요</b><span class="pm"></span></button>
-            <div class="faq-a"><p><strong>LIVE</strong>와 <strong>VOD</strong> 두 가지 방식이 있어요!<br /><strong>LIVE</strong>는 공연 영상을 <strong>실시간으로 스트리밍</strong>해요. <strong>채팅</strong>으로 아티스트, 관객과 함께 이야기할 수 있어요.<br /><strong>VOD</strong>는 작품을 <strong>유료로 대여</strong>하는 방식이에요. 작품 구매 후, 구매자는 <strong>재생 가능 기간 동안 원하는 만큼</strong> 해당 작품을 관람할 수 있어요.<br />회원이라면 누구나 볼 수 있는 <strong>무료 VOD</strong>도 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/65" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p><strong>LIVE</strong>와 <strong>VOD</strong> 두 가지 방식이 있어요!<br /><strong>LIVE</strong>는 공연 영상을 <strong>실시간으로 스트리밍</strong>해요. <strong>채팅</strong>으로 아티스트, 관객과 함께 이야기할 수 있어요.<br /><strong>VOD</strong>는 작품을 <strong>유료로 대여</strong>하는 방식이에요. 작품 구매 후, 구매자는 <strong>재생 가능 기간 동안 원하는 만큼</strong> 해당 작품을 관람할 수 있어요.<br />회원이라면 누구나 볼 수 있는 <strong>무료 VOD</strong>도 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/65" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>아티스트가 설정한 가격보다 더 지불할 수 있나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>네, 아티스트가 정한 가격은 <strong>최소 가격</strong>이에요!<br />만약 2 WoW 작품이라면, 2 WoW부터 가진 WoW 안에서 <strong>원하는 관람료를 직접 설정</strong>하여 구매하실 수 있어요.<br />관람 후 더 응원하고 싶다면? <strong>WoW 후원</strong>을 이용해 보세요!</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/payment-refund/read/96" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>네, 아티스트가 정한 가격은 <strong>최소 가격</strong>이에요!<br />만약 2 WoW 작품이라면, 2 WoW부터 가진 WoW 안에서 <strong>원하는 관람료를 직접 설정</strong>하여 구매하실 수 있어요.<br />관람 후 더 응원하고 싶다면? <strong>WoW 후원</strong>을 이용해 보세요!</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/payment-refund/read/96" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>후원이 무엇인가요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>가진 WoW를 <strong>작품의 아티스트에게 보내는 기능</strong>이에요!<br />관람 화면 오른쪽 위 <strong>'WoW 후원' 버튼</strong>으로 <strong>1 WoW부터 100 WoW까지</strong> 보낼 수 있어요.<br />후원 가능한 WoW는 <strong>보유하신 WoW를 넘을 수 없어요</strong>.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/64" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>가진 WoW를 <strong>작품의 아티스트에게 보내는 기능</strong>이에요!<br />관람 화면 오른쪽 위 <strong>'WoW 후원' 버튼</strong>으로 <strong>1 WoW부터 100 WoW까지</strong> 보낼 수 있어요.<br />후원 가능한 WoW는 <strong>보유하신 WoW를 넘을 수 없어요</strong>.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/64" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>WoW는 어떻게 구매하나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>회원가입 및 로그인 후, 오른쪽 위 <strong>WoW 티켓 아이콘</strong>이나 프로필 메뉴의 <strong>[와우 충전]</strong>을 눌러요!<br />WoW 패키지와 결제 수단을 고르고 결제하면 <strong>바로 충전</strong>돼요.<br /><strong>신용카드, 카카오페이, 네이버페이, 삼성페이</strong>를 쓸 수 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/payment-refund/read/93" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>회원가입 및 로그인 후, 오른쪽 위 <strong>WoW 티켓 아이콘</strong>이나 프로필 메뉴의 <strong>[와우 충전]</strong>을 눌러요!<br />WoW 패키지와 결제 수단을 고르고 결제하면 <strong>바로 충전</strong>돼요.<br /><strong>신용카드, 카카오페이, 네이버페이, 삼성페이</strong>를 쓸 수 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/payment-refund/read/93" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>한 아이디로 동시에 여러 기기를 이용하여 관람할 수 있나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>오아라이브는 현재 <strong>한 아이디 당 하나의 기기</strong>를 지원하고 있어요!<br />한 아이디로 여러 기기를 이용하여 <strong>동시 접속</strong>을 하게 되면 <strong>오류가 발생</strong>할 수 있답니다.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/105" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>오아라이브는 현재 <strong>한 아이디 당 하나의 기기</strong>를 지원하고 있어요!<br />한 아이디로 여러 기기를 이용하여 <strong>동시 접속</strong>을 하게 되면 <strong>오류가 발생</strong>할 수 있답니다.</p><a class="faq-link" href="https://oalive.kr/cs-center/user-faq/feature-watch/read/105" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
         </ul>
       </div>
     </section>
@@ -376,8 +383,8 @@
     <section class="sec" id="artist">
       <div class="container">
         <header class="sec-head">
-          <h2 class="en-title">ORDINARY ARTIST</h2>
-          <p class="sec-title">오아라이브와 함께할<br class="mo" /> 아티스트를 찾아요</p>
+          <p class="en-title">ORDINARY ARTIST</p>
+          <h3 class="sec-title">오아라이브와 함께할<br class="mo" /> 아티스트를 찾아요</h3>
         </header>
         <!-- 아티스트 카드 3장 (이미지: src/assets/img/artist-*.png 넣으면 자동 표시) -->
         <!-- 카드 위쪽 이미지: data-thumbs 에 오아라이브 썸네일 경로(/2023...) 또는 사이트 안 이미지 파일(assets/img/...)을 쉼표로. 여러 개면 무작위, 비우면 연보라 칸 -->
@@ -385,24 +392,24 @@
             <li class="sc-card sc-price" tabindex="0">
               <span class="sc-top" data-thumbs="/20230413/5f3377b1837657fdbbf54ce69338def2"></span>
               <span class="sc-icon"><img src="assets/illust/icon-plus.svg" alt="" /></span>
-              <h3 class="en">OA PLUS</h3>
+              <h4 class="en">OA PLUS</h4>
               <p>공연예술 현장의 경험과 노하우를 담은<br />아티스트들의 온라인 강의·인터뷰</p>
             </li>
             <li class="sc-card sc-live" tabindex="0">
               <span class="sc-top" data-thumbs="/20260805/bcc3a50cae63af9b456b8c0bee176401,/20241014/2a080601be830e9ae13f18015379ee4d,/20230323/4e34617ef445146f7dadd2c3d66ba200"></span>
               <span class="sc-icon"><img src="assets/illust/icon-play.svg" alt="" /></span>
-              <h3 class="en">VOD / LIVE</h3>
+              <h4 class="en">VOD / LIVE</h4>
               <p>언제 어디서나 즐길 수 있는<br />온라인 공연영상</p>
             </li>
             <li class="sc-card sc-sign" tabindex="0">
               <span class="sc-top" data-thumbs="assets/img/oasign.jpg"></span>
               <span class="sc-icon"><img src="assets/illust/icon-contract.svg" alt="" /></span>
-              <h3 class="en">OA SIGN</h3>
+              <h4 class="en">OA SIGN</h4>
               <p>복잡한 계약은 쉽게, 정산은 투명하게<br />자체 정산 시스템</p>
             </li>
         </ul>
         <div class="sc-stmt">
-          <h3>세상의 모든 평범한 아티스트에게<br /> 더 넓은 무대를</h3>
+          <h4>세상의 모든 평범한 아티스트에게<br /> 더 넓은 무대를</h4>
           <p>내 작품을 온라인 무대에 올려보세요<br />오아라이브가 함께 준비해요</p>
           <!-- 아티스트 소개서: 구글 드라이브 폴더 (data-deck 링크 2곳) -->
           <a class="btn btn-primary btn-deck" href="https://drive.google.com/drive/folders/1pdNZ5bohfqqxvVEWRRyovb0xwIfM5Ofa" data-deck target="_blank" rel="noopener">아티스트 소개서 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
@@ -414,7 +421,7 @@
     <section class="sec" id="features">
       <div class="container narrow">
         <header class="sec-head">
-          <p class="sec-title">온라인 공연에 필요한<br class="mo" /> 기능을 갖췄어요</p>
+          <h3 class="sec-title">온라인 공연에 필요한<br class="mo" /> 기능을 갖췄어요</h3>
           <p class="sec-desc">작품을 올리고, 관객과 만나고,<br /> 정산받는 데 필요한 기능이에요</p>
         </header>
         <ul class="tracklist" data-accordion>
@@ -446,7 +453,7 @@
     <section class="sec" id="support">
       <div class="container">
         <header class="sec-head">
-          <p class="sec-title">아티스트는<br class="mo" /> 아트에 집중하세요</p>
+          <h3 class="sec-title">아티스트는<br class="mo" /> 아트에 집중하세요</h3>
           <p class="sec-desc">어렵고 번거로운 과정은 오아라이브가 도와드려요</p>
         </header>
         <div class="split">
@@ -471,7 +478,7 @@
     <section class="sec" id="weeks">
       <div class="container weeks">
         <div class="weeks-head">
-          <p class="sec-title">6주면 오아라이브에<br /> 작품을 열 수 있어요</p>
+          <h3 class="sec-title">6주면 오아라이브에<br /> 작품을 열 수 있어요</h3>
           <p class="sec-desc">첫 만남부터 작품 오픈까지, 오아라이브 팀이 함께해요</p>
           <div class="weeks-cta">
             <a class="btn btn-primary btn-deck" href="https://drive.google.com/drive/folders/1pdNZ5bohfqqxvVEWRRyovb0xwIfM5Ofa" data-deck target="_blank" rel="noopener">아티스트 소개서 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
@@ -513,20 +520,20 @@
       <div class="container narrow">
         <header class="sec-head has-q">
           <img class="faq-q-illust" src="assets/illust/question.svg" alt="" aria-hidden="true" />
-          <p class="sec-title">자주 묻는 질문</p>
+          <h3 class="sec-title">자주 묻는 질문</h3>
         </header>
         <!-- 출처: 오아라이브 고객센터 FAQ (2026.11.20 기준, 요약) · 각 답변의 "자세히 보기"는 고객센터 원문으로 연결 -->
         <ul class="faq" data-panel="artist" data-accordion>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>아티스트로 등록하고 싶어요</b><span class="pm"></span></button>
-            <div class="faq-a"><p>별도로 아티스트 신청 과정을 거치지 않아도, <strong>작품을 등록하면 자동으로 아티스트로 등록</strong>이 돼요!<br />대표자가 작품을 등록하고, 작품을 등록하는 과정에서 <strong>해당 작품의 구성원을 추가</strong>하면 해당 구성원도 자동으로 <strong>'아티스트 회원'</strong>이 된답니다.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/artist-feature-register/read/127" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>별도로 아티스트 신청 과정을 거치지 않아도, <strong>작품을 등록하면 자동으로 아티스트로 등록</strong>이 돼요!<br />대표자가 작품을 등록하고, 작품을 등록하는 과정에서 <strong>해당 작품의 구성원을 추가</strong>하면 해당 구성원도 자동으로 <strong>'아티스트 회원'</strong>이 된답니다.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/artist-feature-register/read/127" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>오아라이브의 작품 심사 과정이 있나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>네, <strong>예술적·감각적·정서적 경험</strong>을 중심으로 <strong>오아라이브만의 검토 과정</strong>을 거치고 있어요!<br /><strong>화질·음질</strong> 같은 기본 상태, <strong>영상의 완성도와 구성</strong>, <strong>가격이 적절한지</strong> 등을 함께 살펴봐요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/artist-feature-register/read/130" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>네, <strong>예술적·감각적·정서적 경험</strong>을 중심으로 <strong>오아라이브만의 검토 과정</strong>을 거치고 있어요!<br /><strong>화질·음질</strong> 같은 기본 상태, <strong>영상의 완성도와 구성</strong>, <strong>가격이 적절한지</strong> 등을 함께 살펴봐요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/artist-feature-register/read/130" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>작품 가격은 어떻게 설정하나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>가격은 <strong>아티스트가 직접</strong> 정할 수 있어요!<br />오아라이브는 <strong>오프라인 티켓 가격을 기준</strong>으로 가이드를 드려요.<br /><strong>LIVE는 오프라인 티켓의 30~50% 이상</strong>, <strong>VOD는 30% 이상</strong>을 권장해요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/feature-payment/read/91" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>가격은 <strong>아티스트가 직접</strong> 정할 수 있어요!<br />오아라이브는 <strong>오프라인 티켓 가격을 기준</strong>으로 가이드를 드려요.<br /><strong>LIVE는 오프라인 티켓의 30~50% 이상</strong>, <strong>VOD는 30% 이상</strong>을 권장해요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/feature-payment/read/91" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>정산은 어떻게 이루어지나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>오아라이브에서는 <strong>분기 단위</strong>로 작품의 수익이 정산돼요!<br />작품 판매 금액과 후원 금액에서 <strong>오아라이브 수수료, 결제 수수료, 세금</strong>을 뺀 금액이 정산 금액이에요.<br />작품 등록 때 적은 <strong>참여진별 수익 배분율</strong>에 따라 각자에게 나눠 지급해요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/revenue/read/146" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>오아라이브에서는 <strong>분기 단위</strong>로 작품의 수익이 정산돼요!<br />작품 판매 금액과 후원 금액에서 <strong>오아라이브 수수료, 결제 수수료, 세금</strong>을 뺀 금액이 정산 금액이에요.<br />작품 등록 때 적은 <strong>참여진별 수익 배분율</strong>에 따라 각자에게 나눠 지급해요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/revenue/read/146" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
           <li><button class="faq-q" aria-expanded="false"><i>Q</i><b>작품을 판매하면 수수료가 있나요?</b><span class="pm"></span></button>
-            <div class="faq-a"><p>오아라이브도 <strong>권리참여자로 정산에 참여</strong>해요! 아티스트와 협의를 통해 오아라이브의 수익 배분율을 설정하여 다른 아티스트와 동일한 절차에 따라 정산 받는데, 이를 <strong>유통 수수료</strong>라 할 수 있어요.<br />또한 정산 서비스 <strong>'오아싸인' 이용 수수료(저작물 이용료의 3%)</strong>가 따로 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/revenue/read/150" target="_blank" rel="noopener">자세히 보기 →</a></div></li>
+            <div class="faq-a"><p>오아라이브도 <strong>권리참여자로 정산에 참여</strong>해요! 아티스트와 협의를 통해 오아라이브의 수익 배분율을 설정하여 다른 아티스트와 동일한 절차에 따라 정산 받는데, 이를 <strong>유통 수수료</strong>라 할 수 있어요.<br />또한 정산 서비스 <strong>'오아싸인' 이용 수수료(저작물 이용료의 3%)</strong>가 따로 있어요.</p><a class="faq-link" href="https://oalive.kr/cs-center/artist-faq/revenue/read/150" target="_blank" rel="noopener">자세히 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a></div></li>
         </ul>
       </div>
     </section>
@@ -537,7 +544,7 @@
     <section class="sec ending">
       <div class="container">
         <div class="ending-screen" data-ending>
-          <h2>다음 무대는<br class="mo" /> 당신의 화면에서</h2>
+          <h3>다음 무대는<br class="mo" /> 당신의 화면에서</h3>
           <div class="ending-cta">
             <a class="btn btn-white" href="https://oalive.kr">관람하기</a>
             <a class="btn btn-white" href="https://tally.so/r/0Q7VPB" target="_blank" rel="noopener">등록 문의하기</a>
@@ -561,7 +568,7 @@
           <li><a href="https://blog.naver.com" aria-label="네이버 블로그"><i class="oa-ico" aria-hidden="true">&#xe939;</i></a></li>
         </ul>
       </div>
-      <nav class="ft-menu">
+      <nav class="ft-menu" aria-label="하단 메뉴">
         <a href="https://oalive.kr">고객센터</a><a href="https://oalive.kr">서비스 이용약관</a><a href="https://oalive.kr"><b>개인정보 처리방침</b></a><a href="https://oalive.kr">아티스트센터</a><a href="#hero">서비스 소개</a><a href="https://oalive.kr">제휴/제안</a><a href="https://oalive.kr">이벤트</a>
       </nav>
       <p class="ft-info">주식회사 필더필 | 대표 신다혜 | 04521 서울특별시 마포구 양화로 64, 서교제일빌딩 902호 (필더필) | 사업자등록번호 : 534-81-00477 | 통신판매업 신고번호 제 2018-서울서대문-0858호 | 고객센터 070-7575-3240</p>

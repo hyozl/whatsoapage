@@ -28,7 +28,7 @@
     const groups = [
       '.sec-head > *', '.hero-inner > *', '.steps .step', '.modes li', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
-      '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h2, .ending-screen > p, .ending-cta',
+      '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
       '.cat-grid > li', '.curation > .ai-wrap', '.curation > .playlist', '.showcase', '.sc-stmt > *', '.split > *', '.step-tabs',
     ];
