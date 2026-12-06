@@ -490,8 +490,8 @@
 (() => {
   /* 당근식 첫 화면
      1) 제목 아래 큰 영상 카드 (화면 아래 끝까지)
-     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 영상 위에서 흰색으로 바뀌며 사라짐
-     3) 영상 위에 문구가 떠오르고 잠시 머문 뒤 위로 넘어감 */
+     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 그 자리에서 검정 → 흰색
+     3) 더 내리면 제목이 같은 자리의 다음 문구로 바뀌고, 잠시 머문 뒤 위로 넘어감 */
   const hero = document.querySelector('.hero');
   const inner = hero && hero.querySelector('.hero-inner');
   const screen = hero && hero.querySelector('.stage-screen');
@@ -510,8 +510,9 @@
   track.appendChild(pin); head.appendChild(title); pin.appendChild(head); pin.appendChild(stage);
   if (tabs) inner.appendChild(tabs);
   const shade = document.createElement('div'); shade.className = 'dg-shade'; screen.appendChild(shade);
-  const msg = document.createElement('p'); msg.className = 'dg-msg';
-  msg.innerHTML = '보고 싶은 공연을 골라<br />바로 관람하세요'; screen.appendChild(msg);
+  // 다음 문구: 제목과 같은 자리·같은 크기로, 제목이 흰색이 된 뒤 바뀌어 나와요
+  const msg = document.createElement('p'); msg.className = 'dg-msg'; msg.setAttribute('aria-hidden', 'true');
+  msg.innerHTML = '보고 싶은 공연을 선택해<br class="mo" /> 바로 관람하고<br />WoW로 좋아하는<br class="mo" /> 아티스트를 응원해요'; head.appendChild(msg);
 
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const io = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -520,10 +521,10 @@
   const measure = () => {
     vw = document.documentElement.clientWidth; vh = innerHeight; mobile = vw < 768;
     hd = header ? header.getBoundingClientRect().height : 64;
-    titleTop = hd + (mobile ? 36 : 64);
+    titleTop = hd + (mobile ? 64 : 120);                       // 제목 위 여백 (넉넉하게)
     head.style.top = titleTop + 'px';
-    const tH = head.offsetHeight;
-    T0 = titleTop + tH + (mobile ? 24 : 40);                 // 카드 위쪽
+    const tH = title.offsetHeight;
+    T0 = titleTop + tH + (mobile ? 40 : 80);                 // 카드 위쪽 (제목 아래 여백도 넉넉하게)
     W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
     H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
     R0 = mobile ? 16 : 24;
@@ -532,20 +533,23 @@
   };
   const update = () => {
     const y = clamp(-track.getBoundingClientRect().top / D);   // 0 → 1
-    const g = io(clamp(y / 0.45));                             // 카드 → 전체 화면
-    const m = clamp((y - 0.38) / 0.25);                        // 문구 등장
+    const g = io(clamp(y / 0.42));                             // 카드 → 전체 화면
+    const m = io(clamp((y - 0.52) / 0.18));                    // 제목 → 다음 문구로 바뀜
     const w = mix(W0, vw, g), h = mix(H0, vh - hd, g), t = mix(T0, hd, g);
     screen.style.width = w + 'px'; screen.style.height = h + 'px';
     screen.style.transform = 'translate(-50%,' + t.toFixed(1) + 'px)';
     screen.style.borderRadius = (R0 * (1 - g)).toFixed(1) + 'px';
-    // 제목: 영상이 덮으면 흰색으로, 문구가 나오면 사라짐
-    // 영상 윗변이 제목 아래에 닿기 시작하면 제목이 위로 살짝 밀리며 사라져요
-    const tH = head.offsetHeight, cover = clamp((titleTop + tH + 8 - t) / (tH * 0.9));
-    title.style.opacity = (1 - cover).toFixed(3);
-    head.style.transform = 'translateY(' + (-18 * cover).toFixed(1) + 'px)';
-    shade.style.opacity = (g * 0.9).toFixed(3);
-    msg.style.opacity = m.toFixed(3);
-    msg.style.transform = 'translateY(' + (16 * (1 - m)).toFixed(1) + 'px)';
+    // 제목: 영상 윗변이 제목을 덮어 올라가는 만큼 검정 → 흰색 (자리는 그대로)
+    const tH = title.offsetHeight, cover = clamp((titleTop + tH - t) / tH);
+    const c = Math.round(33 + (255 - 33) * cover);
+    title.style.color = 'rgb(' + c + ',' + c + ',' + c + ')';
+    // 그다음 제목은 위로 빠지고, 같은 자리에 다음 문구가 아래에서 올라와요
+    const mOut = clamp(m / 0.5), mIn = clamp((m - 0.5) / 0.5);   // 제목이 다 빠진 뒤 다음 문구가 들어와요 (겹치지 않게)
+    title.style.opacity = (1 - mOut).toFixed(3);
+    title.style.transform = 'translateY(' + (-24 * mOut).toFixed(1) + 'px)';
+    msg.style.opacity = mIn.toFixed(3);
+    msg.style.transform = 'translateY(' + (24 * (1 - mIn)).toFixed(1) + 'px)';
+    shade.style.opacity = (Math.min(1, cover * 0.6 + g * 0.5)).toFixed(3);
   };
   measure(); update();
   let raf = 0;
