@@ -1817,3 +1817,6 @@ body { color: var(--ink); }
   .showcase .sc-card h3.en { margin-top: 12px; font-size: 30px; }
   .showcase .sc-card p { margin-top: 6px; font-size: 15px; }
 }
+
+/* 아티스트 카드: 아이콘·제목 모두 오아 보라색 */
+.showcase .sc-card h3.en { color: var(--brand-color) !important; }
