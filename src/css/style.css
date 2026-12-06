@@ -1890,3 +1890,34 @@ section.sec .weeks-head + * { margin-top: 0 !important; }
 .hero.dg .dg-head .hero-title, .hero.dg .dg-msg { text-align: center !important; margin-left: auto; margin-right: auto; }
 @media (max-width:767px){ .hero.dg .dg-head .hero-title { font-size: 36px; line-height: 1.4; } }
 .hero.dg .dg-head .hero-title { margin-top: 0 !important; }
+
+/* ===== 관람 단계: 화면을 흰 기기 테두리로 감싸 입체감 (첨부 시안 느낌) ===== */
+.devices { overflow: visible !important; }
+.devices .laptop-lid, .devices .phone {
+  background: linear-gradient(145deg, #ffffff 0%, #f6f6f9 55%, #ececf1 100%) !important;
+  box-shadow:
+    0 30px 60px -18px rgba(30, 20, 60, .28),
+    0 12px 24px -10px rgba(30, 20, 60, .14),
+    inset 0 2px 1px rgba(255, 255, 255, .95),
+    inset 0 -3px 6px rgba(30, 20, 60, .08),
+    0 0 0 1px rgba(30, 20, 60, .06) !important;
+}
+.devices .laptop-lid { padding: .8% !important; border-radius: 26px !important; }
+.devices .phone { padding: .9% !important; border-radius: 40px !important; }
+.devices .laptop-screen, .devices .phone-screen { position: relative; border: 0 !important; box-shadow: none !important; }
+.devices .laptop-screen::after, .devices .phone-screen::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 1px rgba(30, 20, 60, .08), inset 0 2px 6px rgba(30, 20, 60, .12);
+}
+.devices .laptop-screen { border-radius: 16px !important; }
+.devices .phone-screen { border-radius: 30px !important; }
+@media (max-width: 767px) {
+  .devices .laptop-lid { padding: 1% !important; border-radius: 12px !important; }
+  .devices .phone { padding: 1.1% !important; border-radius: 18px !important; }
+  .devices .laptop-screen { border-radius: 8px !important; }
+  .devices .phone-screen { border-radius: 13px !important; }
+  .devices .laptop-lid, .devices .phone {
+    box-shadow: 0 14px 28px -10px rgba(30, 20, 60, .28), 0 6px 12px -6px rgba(30, 20, 60, .14),
+      inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -2px 4px rgba(30, 20, 60, .08), 0 0 0 1px rgba(30, 20, 60, .06) !important;
+  }
+}
