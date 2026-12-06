@@ -1885,3 +1885,8 @@ section.sec .weeks-head + * { margin-top: 0 !important; }
 .hero.dg .dg-msg { font-size: 48px; line-height: 1.35; }
 @media (max-width:1000px){ .hero.dg .dg-msg { font-size: 36px; } }
 @media (max-width:767px){ .hero.dg .dg-msg { font-size: 26px; line-height: 1.4; } }
+/* 첫 화면 제목: 당근과 같은 크기(PC 64 / 모바일 36), 가운데 정렬 */
+.hero.dg .dg-head { text-align: center !important; }
+.hero.dg .dg-head .hero-title, .hero.dg .dg-msg { text-align: center !important; margin-left: auto; margin-right: auto; }
+@media (max-width:767px){ .hero.dg .dg-head .hero-title { font-size: 36px; line-height: 1.4; } }
+.hero.dg .dg-head .hero-title { margin-top: 0 !important; }

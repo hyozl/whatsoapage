@@ -521,10 +521,11 @@
   const measure = () => {
     vw = document.documentElement.clientWidth; vh = innerHeight; mobile = vw < 768;
     hd = header ? header.getBoundingClientRect().height : 64;
-    titleTop = hd + (mobile ? 64 : 120);                       // 제목 위 여백 (넉넉하게)
+    track.style.marginTop = -hd + 'px';                        // 고정 영역을 메뉴바 뒤까지 끌어올려서, 처음과 고정된 뒤의 위치가 같게
+    titleTop = hd + (mobile ? 60 : 110);                       // 메뉴바 아래 제목까지 (당근과 같게: PC 110, 모바일 60)
     head.style.top = titleTop + 'px';
     const tH = title.offsetHeight;
-    T0 = titleTop + tH + (mobile ? 40 : 80);                 // 카드 위쪽 (제목 아래 여백도 넉넉하게)
+    T0 = titleTop + tH + (mobile ? 28 : 60);                 // 카드 위쪽 (당근과 같게: PC 60, 모바일 28)
     W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
     H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
     R0 = mobile ? 16 : 24;
