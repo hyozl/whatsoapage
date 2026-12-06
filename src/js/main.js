@@ -484,3 +484,71 @@
   const ending = $('[data-ending]');
   if (ending) onView(ending, (vis) => ending.classList.toggle('is-in', vis), { threshold: 0.5 });
 })();
+
+
+/* ---------- 01 히어로: 당근식 첫 화면 (스크롤하면 영상이 화면 가득, 문구 등장) ---------- */
+(() => {
+  /* 당근식 첫 화면
+     1) 제목 아래 큰 영상 카드 (화면 아래 끝까지)
+     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 영상 위에서 흰색으로 바뀌며 사라짐
+     3) 영상 위에 문구가 떠오르고 잠시 머문 뒤 위로 넘어감 */
+  const hero = document.querySelector('.hero');
+  const inner = hero && hero.querySelector('.hero-inner');
+  const screen = hero && hero.querySelector('.stage-screen');
+  const stage = hero && hero.querySelector('.hero-stage');
+  const title = hero && hero.querySelector('.hero-title');
+  const desc = hero && hero.querySelector('.hero-desc');
+  const tabs = hero && hero.querySelector('.role-tabs');
+  if (!screen || !stage || !title) return;
+  hero.classList.add('dg');
+  const header = document.querySelector('header');
+  // 구조: track > pin(sticky, 100vh) > [head(제목), stage(영상)]  /  track 아래 역할 탭
+  const track = document.createElement('div'); track.className = 'dg-track';
+  const pin = document.createElement('div'); pin.className = 'dg-pin';
+  const head = document.createElement('div'); head.className = 'dg-head';
+  inner.insertBefore(track, inner.firstChild);
+  track.appendChild(pin); head.appendChild(title); pin.appendChild(head); pin.appendChild(stage);
+  if (tabs) inner.appendChild(tabs);
+  const shade = document.createElement('div'); shade.className = 'dg-shade'; screen.appendChild(shade);
+  const msg = document.createElement('p'); msg.className = 'dg-msg';
+  msg.innerHTML = '보고 싶은 공연을 골라<br />바로 관람하세요'; screen.appendChild(msg);
+
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const io = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const mix = (a, b, t) => a + (b - a) * t;
+  let vw, vh, hd, W0, H0, T0, R0, D, titleTop, mobile;
+  const measure = () => {
+    vw = document.documentElement.clientWidth; vh = innerHeight; mobile = vw < 768;
+    hd = header ? header.getBoundingClientRect().height : 64;
+    titleTop = hd + (mobile ? 36 : 64);
+    head.style.top = titleTop + 'px';
+    const tH = head.offsetHeight;
+    T0 = titleTop + tH + (mobile ? 24 : 40);                 // 카드 위쪽
+    W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
+    H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
+    R0 = mobile ? 16 : 24;
+    D = Math.round(vh * 1.5);                                  // 고정되는 스크롤 길이
+    track.style.height = (vh + D) + 'px';
+  };
+  const update = () => {
+    const y = clamp(-track.getBoundingClientRect().top / D);   // 0 → 1
+    const g = io(clamp(y / 0.45));                             // 카드 → 전체 화면
+    const m = clamp((y - 0.38) / 0.25);                        // 문구 등장
+    const w = mix(W0, vw, g), h = mix(H0, vh - hd, g), t = mix(T0, hd, g);
+    screen.style.width = w + 'px'; screen.style.height = h + 'px';
+    screen.style.transform = 'translate(-50%,' + t.toFixed(1) + 'px)';
+    screen.style.borderRadius = (R0 * (1 - g)).toFixed(1) + 'px';
+    // 제목: 영상이 덮으면 흰색으로, 문구가 나오면 사라짐
+    // 영상 윗변이 제목 아래에 닿기 시작하면 제목이 위로 살짝 밀리며 사라져요
+    const tH = head.offsetHeight, cover = clamp((titleTop + tH + 8 - t) / (tH * 0.9));
+    title.style.opacity = (1 - cover).toFixed(3);
+    head.style.transform = 'translateY(' + (-18 * cover).toFixed(1) + 'px)';
+    shade.style.opacity = (g * 0.9).toFixed(3);
+    msg.style.opacity = m.toFixed(3);
+    msg.style.transform = 'translateY(' + (16 * (1 - m)).toFixed(1) + 'px)';
+  };
+  measure(); update();
+  let raf = 0;
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); update(); }, 120); });
+})();

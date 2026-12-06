@@ -1853,3 +1853,27 @@ section.sec .weeks-head + * { margin-top: 0 !important; }
 .showcase .sc-card .sc-top, .showcase .sc-card:nth-child(2) .sc-top { height: auto !important; aspect-ratio: 16 / 9; }
 .showcase .sc-card:nth-child(2) .sc-top { aspect-ratio: 16 / 10; }
 @media (max-width:767px){ .showcase .sc-card:nth-child(2) .sc-top { aspect-ratio: 16 / 9; } }
+
+
+/* ===== 당근식 첫 화면: 큰 영상 카드 → 스크롤하면 화면 가득 → 영상 위에 문구 ===== */
+.hero.dg { padding-top: 0 !important; padding-bottom: 0 !important; }
+.hero.dg .hero-inner { max-width: none; width: 100%; padding: 0; }
+.dg-track { position: relative; }
+.dg-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: visible; }
+.dg-head { position: absolute; left: 0; right: 0; z-index: 3; text-align: center; padding: 0 20px; pointer-events: none; }
+.dg-head .hero-title { margin: 0; transition: none; }
+.hero.dg .hero-stage { position: absolute; left: 0; right: 0; top: 0; max-width: none; margin: 0; padding: 0; height: 0; }
+.hero.dg .stage-screen { position: absolute; left: 50%; top: 0; aspect-ratio: auto !important; box-shadow: none; will-change: width, height, transform; }
+.hero.dg .stage-screen.has-video::after { background: linear-gradient(to bottom, rgba(10,8,16,.35), rgba(10,8,16,0) 30%, rgba(10,8,16,0) 62%, rgba(10,8,16,.55)); }
+.dg-shade { position: absolute; inset: 0; z-index: 1; background: rgba(10,8,16,.38); opacity: 0; pointer-events: none; }
+.dg-msg { position: absolute; left: 50%; top: 50%; z-index: 3; width: min(90%, 900px); translate: -50% -50%; text-align: center; color: #fff; font-size: 40px; font-weight: 600; line-height: 1.45; letter-spacing: -.01em; opacity: 0; text-shadow: 0 2px 24px rgba(0,0,0,.25); pointer-events: none; }
+.hero.dg .hero-desc { display: none; }
+.hero.dg .role-tabs { position: relative !important; margin: 40px auto 0 !important; }
+.hero.dg .floor-glow, .hero.dg .stage-glow { display: none; }
+@media (max-width: 767px) {
+  .dg-msg { font-size: 24px; }
+  .hero.dg .role-tabs { margin-top: 24px !important; }
+}
+/* 영상 위 요소(LIVE·관람 인원·채팅·제목·시간) 없이 영상만 */
+.hero.dg .stage-top, .hero.dg .stage-chat, .hero.dg .stage-bottom, .hero.dg .stage-bar, .hero.dg .stage-play { display: none !important; }
+.hero.dg .stage-screen.has-video::after { display: none; }
