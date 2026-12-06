@@ -490,8 +490,8 @@
 (() => {
   /* 당근식 첫 화면
      1) 제목 아래 큰 영상 카드 (화면 아래 끝까지)
-     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 그 자리에서 검정 → 흰색
-     3) 더 내리면 제목이 같은 자리의 다음 문구로 바뀌고, 잠시 머문 뒤 위로 넘어감 */
+     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 화면 세로 가운데로 내려가며 검정 → 흰색
+     3) 더 내리면 제목이 가운데 자리에서 다음 문구로 바뀌고, 잠시 머문 뒤 위로 넘어감 */
   const hero = document.querySelector('.hero');
   const inner = hero && hero.querySelector('.hero-inner');
   const screen = hero && hero.querySelector('.stage-screen');
@@ -537,11 +537,17 @@
     const g = io(clamp(y / 0.42));                             // 카드 → 전체 화면
     const m = io(clamp((y - 0.52) / 0.18));                    // 제목 → 다음 문구로 바뀜
     const w = mix(W0, vw, g), h = mix(H0, vh - hd, g), t = mix(T0, hd, g);
+    // 글자 묶음: 영상이 커지는 만큼 화면(메뉴바 아래) 세로 가운데로 내려가요
+    const tH0 = title.offsetHeight, mH = msg.offsetHeight;
+    const centerTop = hd + (vh - hd) / 2 - tH0 / 2;
+    const headTop = mix(titleTop, Math.max(titleTop, centerTop), g);
+    head.style.top = headTop.toFixed(1) + 'px';
+    msg.style.top = ((tH0 - mH) / 2).toFixed(1) + 'px';            // 다음 문구도 같은 가운데 기준
     screen.style.width = w + 'px'; screen.style.height = h + 'px';
     screen.style.transform = 'translate(-50%,' + t.toFixed(1) + 'px)';
     screen.style.borderRadius = (R0 * (1 - g)).toFixed(1) + 'px';
-    // 제목: 영상 윗변이 제목을 덮어 올라가는 만큼 검정 → 흰색 (자리는 그대로)
-    const tH = title.offsetHeight, cover = clamp((titleTop + tH - t) / tH);
+    // 제목: 영상 윗변이 제목을 덮어 올라가는 만큼 검정 → 흰색
+    const tH = tH0, cover = clamp((headTop + tH - t) / tH);
     const c = Math.round(33 + (255 - 33) * cover);
     title.style.color = 'rgb(' + c + ',' + c + ',' + c + ')';
     // 그다음 제목은 위로 빠지고, 같은 자리에 다음 문구가 아래에서 올라와요
