@@ -709,7 +709,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   --lav-2: #ebe1fd;
   --lav-3: #dccbfb;
   --lav-grad: linear-gradient(160deg, #f7f2ff 0%, #ece2fd 55%, #ddd0fb 100%);
-  --primary-soft: #a77cf0; /* 큰 영문 제목용 연한 보라 */
+  --primary-soft: #C5A3E7; /* 큰 영문 제목용 연한 보라 (가이드 light) */
   --g700: var(--ink-3);
   --g500: var(--ink-4);
   --black: var(--ink);
@@ -1890,3 +1890,15 @@ section.sec .weeks-head + * { margin-top: 0 !important; }
 .hero.dg .dg-head .hero-title, .hero.dg .dg-msg { text-align: center !important; margin-left: auto; margin-right: auto; }
 @media (max-width:767px){ .hero.dg .dg-head .hero-title { font-size: 36px; line-height: 1.4; } }
 .hero.dg .dg-head .hero-title { margin-top: 0 !important; }
+
+/* ===== 디자인 가이드 맞춤: 굵기 400·600만, 데스크톱 홀수 크기 없음, 가이드 팔레트 색만 ===== */
+body b, body strong, body h1, body h2, body h3, body h4, body h5, body h6 { font-weight: 600; }
+.modes-ticket .tk-desc { color: #212121 !important; }
+@media (min-width: 541px) {
+  .gnb { font-size: 16px; }
+  .pl-txt b { font-size: 16px; }
+  .stage-chat { font-size: 14px; }
+  .timeline .en-label { font-size: 14px; }
+  .oa li em, .badge, .ec-next { font-size: 12px; }
+  .site-footer { font-size: 14px; }
+}
