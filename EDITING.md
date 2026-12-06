@@ -91,7 +91,8 @@ src/
 | 영상 위 관객 채팅 | `index.html` | `O열 관객` 검색 |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
 | 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
-| 아티스트 카드 이미지 | `assets/img/` | `artist-live-top.png`, `artist-live.png`, `artist-oaplus.png`, `artist-wow-top.png`, `artist-wow.png` 로 올리면 자동 표시 |
+| 아티스트 카드 위쪽 이미지 | `assets/img/` | `artist-oaplus-top.png`, `artist-live-top.png`, `artist-sign-top.png` 로 올리면 자동 표시 |
+| 아티스트 카드 아이콘 | `assets/illust/` | `icon-plus.svg`, `icon-play.svg`, `icon-contract.svg` 같은 이름으로 덮어쓰기 |
 | 분석 보드 글자 (연극/뮤지컬, 러닝타임, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
 | WoW 바 문구 (원하는만큼) | `index.html` | `data-price-tip` |
 | 색·글씨 크기·간격 | `css/style.css` | **맨 아래에 새 규칙을 추가**하는 방식이 안전해요 |

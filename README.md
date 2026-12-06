@@ -167,15 +167,15 @@ Figma **`자료 · 캡처`** 페이지의 캡처를 PNG로 내보내 아래 이�
 
 ## 06 아티스트 카드 (이미지 넣는 법)
 
-"오아라이브와 함께할 아티스트를 찾아요" 섹션은 세로로 긴 카드 3장이에요 (카드마다 높이가 달라서 가운데 기준으로 엇갈려 보여요. 모바일은 세로로 쌓여요).
+"오아라이브와 함께할 아티스트를 찾아요" 섹션은 카드 3장이에요. 순서는 OA PLUS → LIVE / VOD(가운데, 연보라) → OA SIGN이고, 카드를 누르면 왼쪽으로 한 칸씩 돌아요 (가운데 카드가 가장 커요. 모바일은 세로로 쌓여요).
 
-| 카드 | 위쪽 큰 이미지 | 아래 이미지 |
+| 카드 | 위쪽 이미지 | 아이콘 (손그림) |
 |---|---|---|
-| LIVE / VOD | `artist-live-top.png` | `artist-live.png` |
-| MY PRICE | (없음, 보라 그라데이션) | `artist-oaplus.png` |
-| TICKET + WOW | `artist-wow-top.png` | `artist-wow.png` |
+| OA PLUS | `artist-oaplus-top.png` | `assets/illust/icon-plus.svg` |
+| LIVE / VOD | `artist-live-top.png` | `assets/illust/icon-play.svg` |
+| OA SIGN | `artist-sign-top.png` | `assets/illust/icon-contract.svg` |
 
-`src/assets/img/` 에 위 이름으로 넣으면 자동으로 보여요. 위쪽 이미지는 가로 720 × 세로 400 정도, 아래 이미지는 가로 600 × 세로 300 정도를 권장해요.
+위쪽 이미지는 `src/assets/img/` 에 위 이름으로 넣으면 자동으로 보여요 (가로 720 × 세로 420 정도 권장). 이미지가 없으면 연보라 칸으로 보여요.
 
 ## FAQ (고객센터 연동)
 
