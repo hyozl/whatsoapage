@@ -173,9 +173,9 @@ Figma **`자료 · 캡처`** 페이지의 캡처를 PNG로 내보내 아래 이�
 |---|---|---|
 | OA PLUS | 고정: 작품과 사람을 이끄는 ‘사랑받는 연출가’ 고선웅 | `assets/illust/icon-plus.svg` |
 | LIVE / VOD | 3개 중 무작위: 연극 <당신은 아들을 모른다>, 연극 <타자기 치는 남자(2022)>, 이머시브 연극 <버닝필드> | `assets/illust/icon-play.svg` |
-| OA SIGN | 비워 둠 (연보라 칸) | `assets/illust/icon-contract.svg` |
+| OA SIGN | 고정: 오아사인 소개 이미지 (`assets/img/oasign.jpg`) | `assets/illust/icon-contract.svg` |
 
-이미지는 `src/index.html` 의 `data-thumbs` 에 오아라이브 썸네일 경로(예: `/20230413/5f33...`)를 쉼표로 적으면 그중 하나를 보여줘요. 경로는 작품 페이지 소스의 `og:image` 주소에서 `https://api.oalive.kr/files/image` 뒤 부분이에요. 비워 두면 연보라 칸으로 보여요. 오아라이브 이미지가 막힌 곳을 위해 같은 이름의 예비본을 `assets/thumbs/` 에 넣어 두었어요. 글자는 페이지 기본 원칙(설명 16px·줄간격 1.6, 모바일 15px, 가운데 정렬)을 따라요.
+이미지는 `src/index.html` 의 `data-thumbs` 에 오아라이브 썸네일 경로(예: `/20230413/5f33...`)나 사이트 안 이미지 파일(예: `assets/img/oasign.jpg`)을 쉼표로 적으면 그중 하나를 보여줘요. 경로는 작품 페이지 소스의 `og:image` 주소에서 `https://api.oalive.kr/files/image` 뒤 부분이에요. 비워 두면 연보라 칸으로 보여요. 오아라이브 이미지가 막힌 곳을 위해 같은 이름의 예비본을 `assets/thumbs/` 에 넣어 두었어요. 글자는 페이지 기본 원칙(설명 16px·줄간격 1.6, 모바일 15px, 가운데 정렬)을 따라요.
 
 ## FAQ (고객센터 연동)
 

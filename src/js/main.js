@@ -296,8 +296,10 @@
     if (!list.length) return; // 비워 두면 연보라 칸 그대로
     const p = list[Math.floor(Math.random() * list.length)];
     const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
-    img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
-    img.src = 'https://api.oalive.kr/files/image' + p;
+    if (p.startsWith('/')) { // 오아라이브 썸네일 경로
+      img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
+      img.src = 'https://api.oalive.kr/files/image' + p;
+    } else img.src = p; // 사이트 안 이미지 파일
     box.appendChild(img);
   });
 
