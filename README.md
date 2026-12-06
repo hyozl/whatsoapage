@@ -169,13 +169,13 @@ Figma **`자료 · 캡처`** 페이지의 캡처를 PNG로 내보내 아래 이�
 
 "오아라이브와 함께할 아티스트를 찾아요" 섹션은 카드 3장이에요. 순서는 OA PLUS → LIVE / VOD(가운데, 연보라) → OA SIGN이고, 카드를 누르면 왼쪽으로 한 칸씩 돌아요 (가운데 카드가 가장 커요. 모바일은 세로로 쌓여요).
 
-| 카드 | 위쪽 이미지 (자동) | 아이콘 (손그림) |
+| 카드 | 위쪽 이미지 | 아이콘 (손그림) |
 |---|---|---|
-| OA PLUS | 오아플러스 추천 콘텐츠 썸네일 중 무작위 | `assets/illust/icon-plus.svg` |
-| LIVE / VOD | 뮤지컬 추천작 썸네일 중 무작위 | `assets/illust/icon-play.svg` |
-| OA SIGN | 연극 추천작 썸네일 중 무작위 | `assets/illust/icon-contract.svg` |
+| OA PLUS | 고정: 작품과 사람을 이끄는 ‘사랑받는 연출가’ 고선웅 | `assets/illust/icon-plus.svg` |
+| LIVE / VOD | 3개 중 무작위: 연극 <당신은 아들을 모른다>, 연극 <타자기 치는 남자(2022)>, 이머시브 연극 <버닝필드> | `assets/illust/icon-play.svg` |
+| OA SIGN | 비워 둠 (연보라 칸) | `assets/illust/icon-contract.svg` |
 
-위쪽 이미지는 카테고리 카드와 같은 오아라이브 추천 목록에서 고르고, 카테고리 썸네일과 겹치지 않게 해요. 불러오기에 실패하면 `assets/thumbs/` 예비 썸네일을 써요. 글자는 페이지 기본 원칙(설명 16px·줄간격 1.6, 모바일 15px, 가운데 정렬)을 따라요.
+이미지는 `src/index.html` 의 `data-thumbs` 에 오아라이브 썸네일 경로(예: `/20230413/5f33...`)를 쉼표로 적으면 그중 하나를 보여줘요. 경로는 작품 페이지 소스의 `og:image` 주소에서 `https://api.oalive.kr/files/image` 뒤 부분이에요. 비워 두면 연보라 칸으로 보여요. 오아라이브 이미지가 막힌 곳을 위해 같은 이름의 예비본을 `assets/thumbs/` 에 넣어 두었어요. 글자는 페이지 기본 원칙(설명 16px·줄간격 1.6, 모바일 15px, 가운데 정렬)을 따라요.
 
 ## FAQ (고객센터 연동)
 

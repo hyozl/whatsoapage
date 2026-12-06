@@ -287,21 +287,19 @@
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((res) => { const raw = Array.isArray(res.data) ? res.data : ((res.data && res.data.items) || []); const l = clean(k, raw); return l.length ? l : CAT_SNAPSHOT[k]; })
         .catch(() => CAT_SNAPSHOT[k] || []);
-    })).then((lists) => {
-      lists.forEach((l, n) => fill(catCards[n], pickOne(l)));
-      // 06 아티스트 카드 위쪽 이미지도 작품 썸네일로 (카테고리와 겹치지 않게)
-      const byGenre = {}; lists.forEach((l, n) => { byGenre[catCards[n].dataset.genre] = l; });
-      const src = { oaplus: 'oaplus', live: 'musical', sign: 'theater' };
-      $$('.sc-top[data-thumb]').forEach((box) => {
-        const w = pickOne(byGenre[src[box.dataset.thumb]] || []);
-        if (!w) return;
-        const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
-        img.onerror = () => { img.onerror = null; img.src = localThumb(w.thumbnail); };
-        img.src = API + '/files/image' + w.thumbnail;
-        box.appendChild(img);
-      });
-    });
+    })).then((lists) => lists.forEach((l, n) => fill(catCards[n], pickOne(l))));
   }
+
+  /* ---------- 06 아티스트 카드: 위쪽 이미지 (data-thumbs 에 지정한 썸네일, 여러 개면 무작위) ---------- */
+  $$('.sc-top[data-thumbs]').forEach((box) => {
+    const list = box.dataset.thumbs.split(',').map((x) => x.trim()).filter(Boolean);
+    if (!list.length) return; // 비워 두면 연보라 칸 그대로
+    const p = list[Math.floor(Math.random() * list.length)];
+    const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
+    img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
+    img.src = 'https://api.oalive.kr/files/image' + p;
+    box.appendChild(img);
+  });
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */
   const showcase = $('.showcase');
