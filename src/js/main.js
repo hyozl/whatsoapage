@@ -529,7 +529,7 @@
     W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
     H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
     R0 = mobile ? 16 : 24;
-    D = Math.round(vh * 1.5);                                  // 고정되는 스크롤 길이
+    D = Math.round(vh * 1.8);                                  // 고정되는 스크롤 길이 (1.5 → 1.8: 20% 느리게)
     track.style.height = (vh + D) + 'px';
   };
   const update = () => {
