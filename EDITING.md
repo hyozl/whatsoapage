@@ -91,7 +91,6 @@ src/
 | 영상 위 관객 채팅 | `index.html` | `O열 관객` 검색 |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
 | 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
-| 아티스트 카드 위쪽 이미지 | `assets/img/` | `artist-oaplus-top.png`, `artist-live-top.png`, `artist-sign-top.png` 로 올리면 자동 표시 |
 | 아티스트 카드 아이콘 | `assets/illust/` | `icon-plus.svg`, `icon-play.svg`, `icon-contract.svg` 같은 이름으로 덮어쓰기 |
 | 분석 보드 글자 (연극/뮤지컬, 러닝타임, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
 | WoW 바 문구 (원하는만큼) | `index.html` | `data-price-tip` |
@@ -100,7 +99,8 @@ src/
 ### 자동으로 바뀌는 곳 (직접 안 고쳐도 돼요)
 - **오뗌극장 재생목록 4개**: `api.oalive.kr/oatheme`에서 공개된 테마를 무작위로 불러와요 (판매가 끝난 테마도 포함)
 - **카테고리 카드 6개**(뮤지컬·연극·무용·음악·오아플러스·무료 작품): 썸네일만 추천 작품 중 하나씩 무작위로 바뀌고, 누르면 장르 필터 화면으로 가요
-- 둘 다 불러오기에 실패하면 `main.js` 안의 `SNAPSHOT`, `CAT_SNAPSHOT` 목록에서 골라요. 오래되면 이 목록만 새로 바꿔 주세요
+- **아티스트 카드 위쪽 이미지 3개**: 오아플러스·뮤지컬·연극 추천작 썸네일 중 무작위 (카테고리와 겹치지 않게)
+- 불러오기에 실패하면 `main.js` 안의 `SNAPSHOT`, `CAT_SNAPSHOT` 목록에서 골라요. 오래되면 이 목록만 새로 바꿔 주세요
 
 ---
 

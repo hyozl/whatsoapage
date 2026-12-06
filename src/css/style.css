@@ -1795,3 +1795,25 @@ body { color: var(--ink); }
   .showcase .sc-card .sc-top { height: 110px; }
   .showcase .sc-card:nth-child(1), .showcase .sc-card:nth-child(2), .showcase .sc-card:nth-child(3) { height: auto; padding-bottom: 28px; }
 }
+
+/* ===== 아티스트 카드: 글자 크기·줄간격·간격을 페이지 기본 원칙에 맞춤 =====
+   설명 16px / 줄간격 1.6 (모바일 15px), 가운데 정렬, 아이콘→제목 16px, 제목→설명 8px,
+   카드 높이는 내용에 맞추고 아래 여백은 세 장 모두 같게. 가운데 카드는 위쪽 이미지가 더 커서 더 커 보여요 */
+.showcase .sc-card, .showcase .sc-card:nth-child(1), .showcase .sc-card:nth-child(2), .showcase .sc-card:nth-child(3) { height: auto !important; padding-bottom: 40px !important; text-align: center; }
+.showcase .sc-card h3.en { margin-top: 16px; font-size: 40px; line-height: 1.1; }
+.showcase .sc-card p { margin-top: 8px; font-size: 16px; line-height: 1.6; text-align: center; }
+.showcase .sc-card .sc-top { height: 216px; transition: height .5s cubic-bezier(.22, 1, .36, 1); }
+.showcase .sc-card:nth-child(2) .sc-top { height: 256px; }
+.showcase .sc-top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width:1000px) and (min-width:768px){
+  .showcase .sc-card .sc-top { height: 150px; }
+  .showcase .sc-card:nth-child(2) .sc-top { height: 180px; }
+  .showcase .sc-card h3.en { font-size: 32px; }
+  .showcase .sc-card p { font-size: 15px; }
+}
+@media (max-width:767px){
+  .showcase .sc-card, .showcase .sc-card:nth-child(1), .showcase .sc-card:nth-child(2), .showcase .sc-card:nth-child(3) { padding-bottom: 28px !important; }
+  .showcase .sc-card .sc-top, .showcase .sc-card:nth-child(2) .sc-top { height: auto; aspect-ratio: 16 / 9; }
+  .showcase .sc-card h3.en { margin-top: 12px; font-size: 30px; }
+  .showcase .sc-card p { margin-top: 6px; font-size: 15px; }
+}

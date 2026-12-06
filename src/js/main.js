@@ -287,7 +287,20 @@
         .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
         .then((res) => { const raw = Array.isArray(res.data) ? res.data : ((res.data && res.data.items) || []); const l = clean(k, raw); return l.length ? l : CAT_SNAPSHOT[k]; })
         .catch(() => CAT_SNAPSHOT[k] || []);
-    })).then((lists) => lists.forEach((l, n) => fill(catCards[n], pickOne(l))));
+    })).then((lists) => {
+      lists.forEach((l, n) => fill(catCards[n], pickOne(l)));
+      // 06 아티스트 카드 위쪽 이미지도 작품 썸네일로 (카테고리와 겹치지 않게)
+      const byGenre = {}; lists.forEach((l, n) => { byGenre[catCards[n].dataset.genre] = l; });
+      const src = { oaplus: 'oaplus', live: 'musical', sign: 'theater' };
+      $$('.sc-top[data-thumb]').forEach((box) => {
+        const w = pickOne(byGenre[src[box.dataset.thumb]] || []);
+        if (!w) return;
+        const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
+        img.onerror = () => { img.onerror = null; img.src = localThumb(w.thumbnail); };
+        img.src = API + '/files/image' + w.thumbnail;
+        box.appendChild(img);
+      });
+    });
   }
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */
