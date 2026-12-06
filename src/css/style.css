@@ -1820,3 +1820,24 @@ body { color: var(--ink); }
 
 /* 아티스트 카드: 아이콘·제목 모두 오아 보라색 */
 .showcase .sc-card h3.en { color: var(--brand-color) !important; }
+
+/* ===== 여백 원칙: OA 디자인 가이드(Spacing) 기준으로 모든 섹션 통일 =====
+   섹션 간격 Standard-padding: 80(≥1680) / 64(1001~1679) / 48(701~1000) / 44(601~700) / 40(501~600) / 32(≤500)
+   → 섹션 위아래에 각각 적용 (섹션 사이 = 2배)
+   섹션 제목 → 내용: 리스트 간격 40(≥1001) / 30(541~1000) / 캡션 간격 24(≤540) */
+:root { --standard-padding: 64px; --head-gap: 40px; }
+@media (min-width:1680px){ :root { --standard-padding: 80px; } }
+@media (max-width:1000px){ :root { --standard-padding: 48px; --head-gap: 30px; } }
+@media (max-width:700px){ :root { --standard-padding: 44px; } }
+@media (max-width:600px){ :root { --standard-padding: 40px; } }
+@media (max-width:540px){ :root { --head-gap: 24px; } }
+@media (max-width:500px){ :root { --standard-padding: 32px; } }
+.sec:not(.hero) { padding-top: var(--standard-padding) !important; padding-bottom: var(--standard-padding) !important; }
+.sec-head, .cats-head { margin-bottom: var(--head-gap) !important; }
+.sec-head + *, .cats-head + * { margin-top: 0 !important; }
+section.sec .sec-head, section.sec .cats-head, section.sec .weeks-head { margin-bottom: var(--head-gap) !important; }
+section.sec .weeks-head + * { margin-top: 0 !important; }
+/* WoW 바: 손그림이 가장 커졌을 때 윗부분(PC 105px, 모바일 46px)까지 포함해서 제목→내용 간격을 맞춰요 */
+#wow .sec-head + .price-player { margin-top: calc(var(--head-gap) + 105px) !important; }
+@media (max-width:767px){ #wow .sec-head + .price-player { margin-top: calc(var(--head-gap) + 46px) !important; } }
+#faq .sec-head, #faq-artist .sec-head, #features .sec-head, #faq .sec-head.has-q, #faq-artist .sec-head.has-q { margin-bottom: var(--head-gap) !important; }
