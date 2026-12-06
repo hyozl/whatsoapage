@@ -1841,3 +1841,15 @@ section.sec .weeks-head + * { margin-top: 0 !important; }
 #wow .sec-head + .price-player { margin-top: calc(var(--head-gap) + 105px) !important; }
 @media (max-width:767px){ #wow .sec-head + .price-player { margin-top: calc(var(--head-gap) + 46px) !important; } }
 #faq .sec-head, #faq-artist .sec-head, #features .sec-head, #faq .sec-head.has-q, #faq-artist .sec-head.has-q { margin-bottom: var(--head-gap) !important; }
+
+/* ===== 좌우 여백: OA 디자인 가이드 기준 =====
+   데스크톱(1001px~)은 Standard-padding(64, 1680px 이상 80), 1000px 이하는 20px.
+   헤더·본문·푸터 모두 같은 좌우 여백 */
+.container, .container.narrow, .header-bar, .header-bar.container { width: calc(100% - var(--standard-padding) * 2) !important; max-width: none !important; margin-inline: auto; }
+@media (max-width:1000px){
+  .container, .container.narrow, .header-bar, .header-bar.container { width: calc(100% - 40px) !important; }
+}
+/* 아티스트 카드 위쪽 이미지: 카드 폭이 달라져도 썸네일이 덜 잘리게 비율로 (양옆 16:9, 가운데 16:10) */
+.showcase .sc-card .sc-top, .showcase .sc-card:nth-child(2) .sc-top { height: auto !important; aspect-ratio: 16 / 9; }
+.showcase .sc-card:nth-child(2) .sc-top { aspect-ratio: 16 / 10; }
+@media (max-width:767px){ .showcase .sc-card:nth-child(2) .sc-top { aspect-ratio: 16 / 9; } }
