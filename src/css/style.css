@@ -1920,3 +1920,8 @@ h2.hero-title, h3.sec-title, .cats-head h3, .ending-screen h3, .sc-stmt h4, .sc-
   .wow-flow .en { font-size: 32px; }
   .wow-flow p { font-size: 15px; }
 }
+/* 예시 시안처럼: 칸 배경 없이 보라 손글씨 + 설명만 */
+.wow-flow li { background: none !important; padding: 0 !important; border-radius: 0 !important; }
+.wow-flow p { margin-top: 8px; color: #212121; }
+@media (max-width: 767px) { .wow-flow { gap: 28px; } }
+.wow-flow { max-width: 960px; margin-left: auto; margin-right: auto; }
