@@ -26,7 +26,7 @@
   /* ---------- 스크롤 등장 (섹션 제목, 카드, 목록이 아래에서 떠오름) ---------- */
   if (!REDUCE) {
     const groups = [
-      '.sec-head > *', '.hero-inner > *', '.steps .step', '.modes li', '.playlist .pl-item',
+      '.sec-head > *', '.hero-inner > *', '.steps .step', '.modes li', '.wow-flow li', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
