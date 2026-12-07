@@ -1925,3 +1925,32 @@ h2.hero-title, h3.sec-title, .cats-head h3, .ending-screen h3, .sc-stmt h4, .sc-
 .wow-flow p { margin-top: 8px; color: #212121; }
 @media (max-width: 767px) { .wow-flow { gap: 28px; } }
 .wow-flow { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+/* ===== 아티스트 페이지 개편: 모집 섹션 + 흐르는 썸네일 / 기능 2×2 ===== */
+#artist .art-deck { margin-top: 24px; }
+.art-marquee { display: grid; gap: 16px; overflow: hidden; }
+.mq-row { overflow: hidden; }
+.mq-track { display: flex; gap: 16px; width: max-content; animation: mq-left 120s linear infinite; }
+.mq-right .mq-track { animation-name: mq-right; }
+.mq-card { flex: none; width: 480px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #F7F7F7; }
+.mq-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes mq-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
+@keyframes mq-right { from { transform: translateX(calc(-50% - 8px)); } to { transform: translateX(0); } }
+@media (max-width: 1000px) { .mq-card { width: 360px; border-radius: 20px; } }
+@media (max-width: 767px) {
+  .art-marquee, .mq-track { gap: 10px; }
+  .mq-card { width: 240px; border-radius: 16px; }
+  @keyframes mq-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
+  @keyframes mq-right { from { transform: translateX(calc(-50% - 5px)); } to { transform: translateX(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
+
+.feat-grid { max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 48px; }
+.feat-grid li { display: flex; align-items: center; gap: 32px; text-align: left; }
+.ft-img { flex: none; width: 200px; aspect-ratio: 1; border-radius: 32px; background: #F7F7F7; overflow: hidden; }
+.ft-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feat-grid h4 { font-size: 24px; line-height: 1.35; font-weight: 600; color: #212121; }
+.feat-grid p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: #676767; }
+@media (max-width: 1000px) { .feat-grid { gap: 32px 24px; } .feat-grid li { gap: 20px; } .ft-img { width: 140px; border-radius: 24px; } .feat-grid h4 { font-size: 20px; } }
+@media (max-width: 767px) { .feat-grid { grid-template-columns: 1fr; gap: 20px; } .feat-grid li { gap: 16px; } .ft-img { width: 88px; border-radius: 18px; } }
+@media (max-width: 540px) { .feat-grid h4 { font-size: 16px; } .feat-grid p { font-size: 15px; } }

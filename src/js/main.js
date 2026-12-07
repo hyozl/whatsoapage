@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.curation > .ai-wrap', '.curation > .playlist', '.showcase', '.sc-stmt > *', '.split > *', '.step-tabs',
+      '.cat-grid > li', '.curation > .ai-wrap', '.curation > .playlist', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.split > *', '.step-tabs',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -301,6 +301,22 @@
       img.src = 'https://api.oalive.kr/files/image' + p;
     } else img.src = p; // 사이트 안 이미지 파일
     box.appendChild(img);
+  });
+
+  /* ---------- 06 아티스트 모집: 영상 썸네일 두 줄이 계속 흘러요 (윗줄 왼쪽, 아랫줄 오른쪽) ---------- */
+  $$('.mq-row[data-thumbs]').forEach((row) => {
+    const list = row.dataset.thumbs.split(',').map((x) => x.trim()).filter(Boolean);
+    if (!list.length) return;
+    const track = document.createElement('div'); track.className = 'mq-track';
+    // 같은 목록을 두 번 이어 붙여서, 절반만큼 움직이면 처음과 똑같아져 끊김 없이 반복돼요
+    for (let k = 0; k < 2; k++) list.forEach((p) => {
+      const card = document.createElement('span'); card.className = 'mq-card';
+      const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+      img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
+      img.src = 'https://api.oalive.kr/files/image' + p;
+      card.appendChild(img); track.appendChild(card);
+    });
+    row.appendChild(track);
   });
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */
