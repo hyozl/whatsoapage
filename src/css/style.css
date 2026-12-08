@@ -1967,3 +1967,16 @@ h2.hero-title, h3.sec-title, .cats-head h3, .ending-screen h3, .sc-stmt h4, .sc-
 #weeks .timeline.timeline-illust { width: fit-content !important; max-width: 100%; margin-left: auto !important; margin-right: auto !important; align-self: center; }
 /* 관람 단계: STEP 글자를 위 재생바 기준 가운데 정렬 */
 .steps .step { text-align: center; }
+
+/* ===== 첫 화면: 문구 한 줄씩 + 관객/아티스트 버튼 (골라야 아래 섹션이 열림) ===== */
+.dg-msg .dg-line { display: block; opacity: 0; will-change: transform, opacity; }
+.dg-head .role-tabs.dg-roles { position: absolute !important; left: 50% !important; right: auto !important; bottom: auto !important; translate: none !important;
+  width: auto !important; margin: 0 !important; padding: 0 !important; background: transparent !important; opacity: 0; pointer-events: none; z-index: 4; display: block; }
+.dg-head .role-tabs.dg-roles .role-tabs-inner { width: auto; gap: 12px; justify-content: center; }
+.dg-head .role-tabs.dg-roles .role-tab { flex: 0 0 auto; min-width: 220px; padding: 0 28px; white-space: nowrap; }
+@media (max-width: 767px) {
+  .dg-head .role-tabs.dg-roles .role-tabs-inner { gap: 8px; }
+  .dg-head .role-tabs.dg-roles .role-tab { min-width: 0; width: 150px; padding: 0 8px; height: 44px; font-size: 14px; }
+}
+/* 아직 고르지 않았을 때는 아래 공통 섹션(마지막 행동 유도)도 숨겨요 */
+body.no-role .sec.ending { display: none; }

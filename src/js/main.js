@@ -426,6 +426,7 @@
     rolePanels.forEach((p) => {
       p.hidden = p.dataset.rolePanel !== role;
     });
+    document.body.classList.remove('no-role');
     selectTab(role === 'artist' ? 'artist' : 'aud');   // FAQ 탭도 같이
     history.replaceState(null, '', role === 'artist' ? '#forArtist' : '#forAudience');
     if (scroll && roleBar) {
@@ -449,7 +450,11 @@
       requestAnimationFrame(() => target.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }));
     });
   });
+  // 처음에는 아무 쪽도 열지 않아요: 첫 화면에서 관객 / 아티스트를 골라야 아래 섹션이 열려요
+  rolePanels.forEach((p) => { p.hidden = true; });
+  document.body.classList.add('no-role');
   if (/forArtist|artist|weeks|features|support/i.test(location.hash)) setRole('artist', false);
+  else if (/forAudience|how|wow|curated|categories|faq/i.test(location.hash)) setRole('audience', false);
   window.addEventListener('hashchange', () => {
     if (/forArtist/i.test(location.hash)) setRole('artist', true);
     else if (/forAudience/i.test(location.hash)) setRole('audience', true);
@@ -507,7 +512,8 @@
   /* 당근식 첫 화면
      1) 제목 아래 큰 영상 카드 (화면 아래 끝까지)
      2) 스크롤하면 카드가 화면 가득 커지고, 제목은 화면 세로 가운데로 내려가며 검정 → 흰색
-     3) 더 내리면 제목이 가운데 자리에서 다음 문구로 바뀌고, 잠시 머문 뒤 위로 넘어감 */
+     3) 더 내리면 제목이 빠지고, 다음 문구가 한 줄씩 떠요 (1줄 → 2줄)
+     4) 마지막으로 관객 / 아티스트 버튼이 나타나요. 버튼을 골라야 아래 섹션이 열려요 */
   const hero = document.querySelector('.hero');
   const inner = hero && hero.querySelector('.hero-inner');
   const screen = hero && hero.querySelector('.stage-screen');
@@ -524,11 +530,13 @@
   const head = document.createElement('div'); head.className = 'dg-head';
   inner.insertBefore(track, inner.firstChild);
   track.appendChild(pin); head.appendChild(title); pin.appendChild(head); pin.appendChild(stage);
-  if (tabs) inner.appendChild(tabs);
   const shade = document.createElement('div'); shade.className = 'dg-shade'; screen.appendChild(shade);
   // 다음 문구: 제목과 같은 자리·같은 크기로, 제목이 흰색이 된 뒤 바뀌어 나와요
   const msg = document.createElement('p'); msg.className = 'dg-msg'; msg.setAttribute('aria-hidden', 'true');
-  msg.innerHTML = '보고 싶은 공연을 선택해<br class="mo" /> 바로 관람하고<br />WoW로 좋아하는<br class="mo" /> 아티스트를 응원해요'; head.appendChild(msg);
+  msg.innerHTML = '<span class="dg-line">보고 싶은 공연을 선택해<br class="mo" /> 바로 관람하고</span><span class="dg-line">WoW로 좋아하는<br class="mo" /> 아티스트를 응원해요</span>'; head.appendChild(msg);
+  const lines = [...msg.querySelectorAll('.dg-line')];
+  // 관객 / 아티스트 버튼: 문구 아래(영상 위)에 마지막으로 나타나요
+  if (tabs) { tabs.classList.add('dg-roles'); head.appendChild(tabs); }
 
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const io = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -545,13 +553,16 @@
     W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
     H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
     R0 = mobile ? 16 : 24;
-    D = Math.round(vh * 1.8);                                  // 고정되는 스크롤 길이 (1.5 → 1.8: 20% 느리게)
+    D = Math.round(vh * 2.5);                                  // 고정되는 스크롤 길이 (화면 높이의 2.5배: 한 줄씩 + 버튼까지)
     track.style.height = (vh + D) + 'px';
   };
   const update = () => {
-    const y = clamp(-track.getBoundingClientRect().top / D);   // 0 → 1
-    const g = io(clamp(y / 0.42));                             // 카드 → 전체 화면
-    const m = io(clamp((y - 0.52) / 0.18));                    // 제목 → 다음 문구로 바뀜
+    // 진행 정도를 '화면 높이 몇 배만큼 내렸는지'(S)로 계산해요. 앞부분 속도는 이전과 같아요
+    const S = Math.max(0, -track.getBoundingClientRect().top) / vh;
+    const g = io(clamp(S / 0.756));                            // 카드 → 전체 화면
+    const m = io(clamp((S - 0.936) / 0.324));                  // 제목이 빠지고 1줄째가 뜸
+    const l2 = io(clamp((S - 1.38) / 0.28));                   // 2줄째가 뜸
+    const rb = io(clamp((S - 1.78) / 0.26));                   // 관객 / 아티스트 버튼이 뜸
     const w = mix(W0, vw, g), h = mix(H0, vh - hd, g), t = mix(T0, hd, g);
     // 글자 묶음: 영상이 커지는 만큼 화면(메뉴바 아래) 세로 가운데로 내려가요
     const tH0 = title.offsetHeight, mH = msg.offsetHeight;
@@ -570,8 +581,17 @@
     const mOut = clamp(m / 0.5), mIn = clamp((m - 0.5) / 0.5);   // 제목이 다 빠진 뒤 다음 문구가 들어와요 (겹치지 않게)
     title.style.opacity = (1 - mOut).toFixed(3);
     title.style.transform = 'translateY(' + (-24 * mOut).toFixed(1) + 'px)';
-    msg.style.opacity = mIn.toFixed(3);
-    msg.style.transform = 'translateY(' + (24 * (1 - mIn)).toFixed(1) + 'px)';
+    msg.style.opacity = '1';
+    lines[0].style.opacity = mIn.toFixed(3);
+    lines[0].style.transform = 'translateY(' + (24 * (1 - mIn)).toFixed(1) + 'px)';
+    lines[1].style.opacity = l2.toFixed(3);
+    lines[1].style.transform = 'translateY(' + (24 * (1 - l2)).toFixed(1) + 'px)';
+    if (tabs) {
+      tabs.style.setProperty('top', (msg.offsetTop + lines[1].offsetTop + lines[1].offsetHeight + (mobile ? 28 : 48)).toFixed(1) + 'px', 'important');   // 2줄째 아래 PC 48 · 모바일 28
+      tabs.style.opacity = rb.toFixed(3);
+      tabs.style.transform = 'translate(-50%,' + (24 * (1 - rb)).toFixed(1) + 'px)';
+      tabs.style.pointerEvents = rb > 0.6 ? 'auto' : 'none';
+    }
     shade.style.opacity = (Math.min(1, cover * 0.6 + g * 0.5)).toFixed(3);
   };
   measure(); update();
