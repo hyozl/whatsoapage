@@ -2113,5 +2113,6 @@ body.no-role .sec.ending { display: none; }
 .steps .step.reveal:not(.is-in) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .faq-q-illust.reveal { translate: none; scale: none; } .steps .step.reveal:not(.is-in) { opacity: 1; } }
 
-/* WoW 카드 손그림 이모지(티켓·WoW): 여백이 있는 그림이라 칸에 맞게 크게 */
-.wf-icon img[src$="/ticket.svg"], .wf-icon img[src$="/wow-emoji.svg"] { width: 92%; height: 92%; }
+/* WoW 카드: 가운데 아이콘 제거 → 사진과 영문 타이틀 사이 간격 */
+.wow-flow .wf-card .en { margin-top: 32px; }
+@media (max-width: 767px) { .wow-flow .wf-card .en { margin-top: 24px; } }
