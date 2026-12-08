@@ -2112,3 +2112,6 @@ body.no-role .sec.ending { display: none; }
 @media (max-width: 767px) { .faq-q-illust.reveal { translate: 0 48px; scale: .96; } .faq-q-illust.reveal.is-in { translate: none; scale: none; } }
 .steps .step.reveal:not(.is-in) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .faq-q-illust.reveal { translate: none; scale: none; } .steps .step.reveal:not(.is-in) { opacity: 1; } }
+
+/* WoW 카드 손그림 이모지(티켓·WoW): 여백이 있는 그림이라 칸에 맞게 크게 */
+.wf-icon img[src$="/ticket.svg"], .wf-icon img[src$="/wow-emoji.svg"] { width: 92%; height: 92%; }
