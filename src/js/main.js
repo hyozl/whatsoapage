@@ -638,7 +638,7 @@
     steps.forEach((li, i) => {
       const r = li.querySelector('.en-label').getBoundingClientRect();
       const lr = li.getBoundingClientRect();
-      const x = r.left - b.left - (mobile ? 14 : 34);
+      const x = r.left - b.left - (mobile ? 14 : 52);              // 선(펜)과 글자 사이: PC 52px
       const y = lr.top - b.top + lr.height / 2;
       centers.push(lr.top + lr.height / 2 - b.top);
       if (i === 0) pts.push([x + 6, r.top - b.top - (mobile ? 10 : 24)]);

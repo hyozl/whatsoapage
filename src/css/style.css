@@ -2069,3 +2069,9 @@ body.no-role .sec.ending { display: none; }
   .wkf-artist { width: 110px; }
   .wkf-pen { width: 26px; }
 }
+/* 6주 흐름 · PC: 그림 10% 작게(420 → 378) · WEEK → 제목 → 설명 간격 10px로 통일 */
+@media (min-width: 768px) {
+  .wkf-stick { max-width: 378px; top: calc(var(--hdr, 76px) + (100vh - var(--hdr, 76px)) / 2 - 144px); }
+  .wkf-step b, .wkf-step p { margin-top: 10px; }
+  .wkf-track { padding-left: 64px; }
+}
