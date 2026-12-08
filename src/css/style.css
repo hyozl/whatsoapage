@@ -2092,3 +2092,6 @@ body.no-role .sec.ending { display: none; }
 .wkf-img.is-on { opacity: 1; transform: none; }
 @media (max-width: 767px) { .wkf-img, .wkf-img:first-child { max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .wkf-img { transition: none; } }
+
+/* 6주 섹션: WEEK 라벨 · 타이틀 보라색 */
+.wkf-step .en-label, .wkf-step b { color: #9450E7; }
