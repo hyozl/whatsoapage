@@ -1965,3 +1965,5 @@ h2.hero-title, h3.sec-title, .cats-head h3, .ending-screen h3, .sc-stmt h4, .sc-
 #support .split { grid-template-columns: 1fr !important; justify-items: center; }
 #support .split .oa { width: 100%; max-width: 720px; }
 #weeks .timeline.timeline-illust { width: fit-content !important; max-width: 100%; margin-left: auto !important; margin-right: auto !important; align-self: center; }
+/* 관람 단계: STEP 글자를 위 재생바 기준 가운데 정렬 */
+.steps .step { text-align: center; }
