@@ -2037,3 +2037,9 @@ body.no-role .sec.ending { display: none; }
 /* 선 끝(펜)이 아티스트 손그림 옆에 오도록: PC는 왼쪽 칸 오른쪽 끝, 모바일은 선 쪽(왼쪽)에 붙여요 */
 .wkf-end { grid-area: 2 / 1; justify-content: flex-end; }
 @media (max-width: 767px) { .wkf-end { justify-content: flex-start; padding-left: 64px; } }
+/* 아티스트 손그림 작게 · 선 굵기 4 → 3 · 그림 전환을 더 부드럽게 */
+.wkf-artist { width: 200px; }
+@media (max-width: 1000px) { .wkf-artist { width: 170px; } }
+@media (max-width: 767px) { .wkf-artist { width: 140px; } }
+.wkf-path { stroke-width: 3; }
+.wkf-img { transition: opacity .35s linear; }

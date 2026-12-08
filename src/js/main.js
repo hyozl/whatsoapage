@@ -693,7 +693,7 @@
     else for (let i = 0; i < centers.length - 1; i++) {
       if (c < centers[i + 1]) { t = i + Math.max(0, (c - centers[i]) / (centers[i + 1] - centers[i])); break; }
     }
-    const base = Math.floor(t), f = ease(Math.max(0, Math.min(1, ((t - base) - 0.3) / 0.4)));
+    const base = Math.floor(t), f = ease(Math.max(0, Math.min(1, ((t - base) - 0.15) / 0.7)));   // 주차 사이 구간의 70%에 걸쳐 천천히 겹쳐 바뀜
     imgs.forEach((im, i) => { im.style.opacity = i === base ? (1 - f).toFixed(3) : i === base + 1 ? f.toFixed(3) : 0; });
   };
 
