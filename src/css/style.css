@@ -2075,3 +2075,7 @@ body.no-role .sec.ending { display: none; }
   .wkf-step b, .wkf-step p { margin-top: 10px; }
   .wkf-track { padding-left: 64px; }
 }
+/* 지원 카드 손그림: 원본 비율(거의 정사각형) */
+.sp-illust { width: 150px; aspect-ratio: 656 / 679; }
+@media (max-width: 1000px) { .sp-illust { width: 120px; } }
+@media (max-width: 767px) { .sp-illust { width: 92px; } }
