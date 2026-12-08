@@ -1986,7 +1986,7 @@ body.no-role .sec.ending { display: none; }
 .wow-flow .wf-card { position: relative; display: flex !important; flex-direction: column; align-items: center; text-align: center;
   border: 1px solid #ececf1; border-radius: 24px !important; background: #fff !important; overflow: hidden; padding: 0 24px 36px !important; }
 .wf-top { display: block; width: calc(100% + 48px); margin: 0 -24px; aspect-ratio: 16 / 9; border-bottom: 1px solid #ececf1; background: none; }
-.wf-mid .wf-top { aspect-ratio: 16 / 10; }
+.wf-mid .wf-top { aspect-ratio: 16 / 9; }
 .wf-icon { width: 64px; height: 64px; margin-top: -32px; border-radius: 18px; background: #fff; border: 1px solid #ececf1; display: grid; place-items: center; position: relative; z-index: 1; flex: none; }
 .wf-icon img { width: 70%; height: 70%; object-fit: contain; }
 .wf-card .en { margin-top: 16px; }
@@ -1998,3 +1998,4 @@ body.no-role .sec.ending { display: none; }
   .wf-top, .wf-mid .wf-top { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 16 / 9; }
   .wf-icon { width: 56px; height: 56px; margin-top: -28px; border-radius: 16px; }
 }
+.wow-flow.wf-cards { align-items: stretch; }
