@@ -438,33 +438,33 @@
             <a class="btn btn-primary btn-deck" href="https://drive.google.com/drive/folders/1pdNZ5bohfqqxvVEWRRyovb0xwIfM5Ofa" data-deck target="_blank" rel="noopener">아티스트 소개서 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
           </div>
         </div>
-        <!-- 단계별 손그림: assets/illust/week1.svg ~ week6.svg (600×454.6). 파일이 없으면 점선 자리 표시 -->
-        <ol class="timeline timeline-illust">
-          <li>
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week1.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 1</span><b>아티스트·작품 등록</b><p>회원가입 후 아티스트 회원으로 등록해요</p></div>
-          </li>
-          <li>
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week2.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 2</span><b>작품 등록 신청</b><p>작품 소개와 영상 링크를 올려요</p></div>
-          </li>
-          <li>
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week3.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 3</span><b>필수 사항 검토·협의</b><p>저작권 검토, 가격 설정, 계약서를 작성해요</p></div>
-          </li>
-          <li>
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week4.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 4</span><b>유통 준비</b><p>영상물 등급심사(2주), 이미지 제작 등을 준비해요</p></div>
-          </li>
-          <li>
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week5.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 5</span><b>최종 점검</b><p>작품 페이지를 함께 확인하고 확정해요</p></div>
-          </li>
-          <li class="is-open">
-            <div class="wk-illust" aria-hidden="true"><img src="assets/illust/week6.svg" alt="" loading="lazy" onerror="this.remove()" /></div>
-            <div class="wk-text"><span class="en-label">WEEK 6 <em class="badge">OPEN</em></span><b>작품 오픈</b><p>이제 오아라이브에서 작품을 판매해요!</p></div>
-          </li>
-        </ol>
+        <!-- 6주 흐름: 왼쪽 그림 한 장이 따라 내려오며 WEEK 1→6으로 디졸브,
+             가운데 보라 손그림 선이 스크롤할수록 그려지고, 맨 아래 아티스트 손그림의 펜 끝에서 끝나요 -->
+        <div class="wkf" data-wkf>
+          <div class="wkf-stage" aria-hidden="true">
+            <div class="wkf-stick">
+              <img class="wkf-img" src="assets/illust/week1.svg" alt="" />
+              <img class="wkf-img" src="assets/illust/week2.svg" alt="" />
+              <img class="wkf-img" src="assets/illust/week3.svg" alt="" />
+              <img class="wkf-img" src="assets/illust/week4.svg" alt="" />
+              <img class="wkf-img" src="assets/illust/week5.svg" alt="" />
+              <img class="wkf-img" src="assets/illust/week6.svg" alt="" />
+            </div>
+          </div>
+          <div class="wkf-track">
+            <ol class="wkf-steps">
+            <li class="wkf-step" data-i="0"><span class="en-label">WEEK 1</span><b>아티스트·작품 등록</b><p>회원가입 후 아티스트 회원으로 등록해요</p></li>
+            <li class="wkf-step" data-i="1"><span class="en-label">WEEK 2</span><b>작품 등록 신청</b><p>작품 소개와 영상 링크를 올려요</p></li>
+            <li class="wkf-step" data-i="2"><span class="en-label">WEEK 3</span><b>필수 사항 검토·협의</b><p>저작권 검토, 가격 설정, 계약서를 작성해요</p></li>
+            <li class="wkf-step" data-i="3"><span class="en-label">WEEK 4</span><b>유통 준비</b><p>영상물 등급심사(2주), 이미지 제작 등을 준비해요</p></li>
+            <li class="wkf-step" data-i="4"><span class="en-label">WEEK 5</span><b>최종 점검</b><p>작품 페이지를 함께 확인하고 확정해요</p></li>
+            <li class="wkf-step" data-i="5"><span class="en-label">WEEK 6 <em class="badge">OPEN</em></span><b>작품 오픈</b><p>이제 오아라이브에서 작품을 판매해요!</p></li>
+            </ol>
+          </div>
+          <div class="wkf-end" aria-hidden="true"><img class="wkf-artist" src="assets/illust/artist.svg" alt="" /></div>
+          <svg class="wkf-svg" aria-hidden="true"><path class="wkf-path" /></svg>
+          <img class="wkf-pen" src="assets/illust/pen.svg" alt="" aria-hidden="true" />
+        </div>
       </div>
     </section>
 
