@@ -1548,7 +1548,7 @@ body { color: var(--ink); }
 /* FAQ: 맨 위 질문 위에도 선 */
 .faq li:first-child { border-top: 1px solid var(--sd-border); }
 /* 조정: 물음표 작게·멈춤, WoW 바로 바 위·멈춤 */
-.faq-q-illust { width: 64px !important; left: calc(50% + 104px) !important; top: -22px !important; }
+.faq-q-illust { width: 64px !important; left: calc(50% + 104px) !important; top: -22px !important; animation: none !important; transform: rotate(-6deg) !important; }
 @media (max-width:767px){ .faq-q-illust { width: 42px !important; left: calc(50% + 64px) !important; top: -16px !important; } }
 .wow-illust { animation: none !important; transform: none !important; top: auto !important; bottom: calc(100% - 4px); left: -6px !important; width: 96px !important; }
 .price-track { position: relative; }
@@ -1564,7 +1564,7 @@ body { color: var(--ink); }
 .price-track .wow-illust { width: 124px !important; transition: opacity .25s ease !important; }
 @media (max-width:767px){ .price-track .wow-illust { width: 86px !important; } }
 /* 물음표: 제목에서 조금 더 오른쪽, 기울이지 않기 */
-.faq-q-illust { left: calc(50% + 124px) !important; }
+.faq-q-illust { left: calc(50% + 124px) !important; transform: none !important; }
 @media (max-width:767px){ .faq-q-illust { left: calc(50% + 76px) !important; } }
 @media (max-width:767px){ .faq-q-illust { left: calc(50% + 86px) !important; } }
 /* STEP 번호 글자 크기를 옆 제목과 맞춤 */
@@ -2103,15 +2103,3 @@ body.no-role .sec.ending { display: none; }
 /* WoW 카드 상단 사진: 16:9 칸에 꽉 차게, 카드 모서리에 맞춰 둥글게 */
 .wf-top.wf-photo { position: relative; overflow: hidden; }
 .wf-top.wf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-
-/* 자주 묻는 질문 물음표: 똑바로 선 채로 살짝 흔들렸다 멈추기를 반복 (움직임 줄이기 설정이면 멈춤) */
-.faq-q-illust { transform: none; transform-origin: 50% 90%; }
-@media (prefers-reduced-motion: no-preference) {
-  .faq-q-illust { animation: qSway 3s ease-in-out infinite; }
-}
-@keyframes qSway {
-  0%, 50%, 100% { transform: rotate(0) translateY(0); }
-  12% { transform: rotate(-10deg) translateY(-4px); }
-  25% { transform: rotate(8deg) translateY(-2px); }
-  37% { transform: rotate(-4deg) translateY(0); }
-}
