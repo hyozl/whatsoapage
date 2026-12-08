@@ -649,6 +649,13 @@
       }
       pts.push([x, y]);
     });
+    // 왼쪽 그림 6장: 각 주차 글자와 같은 높이에 하나씩 놓아요 (고정·디졸브 없음)
+    const st = box.querySelector('.wkf-stick').getBoundingClientRect();
+    imgs.forEach((im, i) => {
+      const lr = steps[i].getBoundingClientRect();
+      const h = im.offsetHeight || st.height;
+      im.style.top = (lr.top - st.top + lr.height / 2 - h / 2).toFixed(1) + 'px';
+    });
     const a = artist.getBoundingClientRect();
     const HAND = HAND_PC;                                  // 모바일도 PC와 같은 배치: 펜은 아티스트 오른쪽
     const end = [a.left - b.left + a.width * HAND.x, a.top - b.top + a.height * HAND.y];
@@ -687,15 +694,8 @@
     pen.style.opacity = drawn > 2 ? 1 : 0;
     // 3) 마지막에 아티스트 손그림이 디졸브로 나타나요
     artist.style.opacity = REDUCE ? 1 : ease(Math.max(0, Math.min(1, (drawn / L - 0.82) / 0.18))).toFixed(3);
-    // 4) 왼쪽 그림: 지금 보고 있는 단계에 맞춰 WEEK 1→6으로 디졸브
-    const c = innerHeight * 0.5 - b.top;
-    let t = 0;
-    if (c >= centers[centers.length - 1]) t = centers.length - 1;
-    else for (let i = 0; i < centers.length - 1; i++) {
-      if (c < centers[i + 1]) { t = i + Math.max(0, (c - centers[i]) / (centers[i + 1] - centers[i])); break; }
-    }
-    const base = Math.floor(t), f = ease(Math.max(0, Math.min(1, ((t - base) - 0.15) / 0.7)));   // 주차 사이 구간의 70%에 걸쳐 천천히 겹쳐 바뀜
-    imgs.forEach((im, i) => { im.style.opacity = i === base ? (1 - f).toFixed(3) : i === base + 1 ? f.toFixed(3) : 0; });
+    // 4) 왼쪽 그림: 내려가면서 주차 그림이 하나씩 차례로 나타나고, 그대로 남아요
+    imgs.forEach((im, i) => { if (REDUCE || probe >= centers[i] - innerHeight * 0.15) im.classList.add('is-on'); });
   };
 
   const relayout = () => { layout(); update(); };

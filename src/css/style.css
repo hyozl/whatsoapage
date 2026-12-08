@@ -2079,3 +2079,16 @@ body.no-role .sec.ending { display: none; }
 .sp-illust { width: 150px; aspect-ratio: 656 / 679; }
 @media (max-width: 1000px) { .sp-illust { width: 120px; } }
 @media (max-width: 767px) { .sp-illust { width: 92px; } }
+/* 지원 카드 손그림 크게 */
+.sp-illust { width: 190px; }
+@media (max-width: 1000px) { .sp-illust { width: 150px; } }
+@media (max-width: 767px) { .sp-illust { width: 116px; } }
+@media (max-width: 767px) { .sp-card { gap: 12px; } .sp-illust { width: 104px; } }
+@media (max-width: 400px) { .sp-illust { width: 84px; } }
+/* 6주 흐름: 디졸브 대신, 주차마다 그림이 차례로 나타나서 그대로 남아요 (따라 내려오지 않음) */
+.wkf-stage { position: relative; }
+.wkf-stage .wkf-stick { position: absolute !important; inset: 0; top: 0 !important; height: auto !important; aspect-ratio: auto !important; margin: 0 !important; max-width: none !important; background: none !important; }
+.wkf-img, .wkf-img:first-child { position: absolute; left: auto; right: 0; width: 100%; max-width: 378px; height: auto; aspect-ratio: 600 / 455; inset: auto 0 auto auto; opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+.wkf-img.is-on { opacity: 1; transform: none; }
+@media (max-width: 767px) { .wkf-img, .wkf-img:first-child { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .wkf-img { transition: none; } }
