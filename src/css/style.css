@@ -2095,3 +2095,7 @@ body.no-role .sec.ending { display: none; }
 
 /* 6주 섹션: WEEK 라벨 · 타이틀 보라색 */
 .wkf-step .en-label, .wkf-step b { color: #9450E7; }
+
+/* WoW 카드: 영문 타이틀과 설명 사이 간격 넓힘 */
+.wow-flow .wf-card p { margin-top: 16px; }
+@media (max-width: 767px) { .wow-flow .wf-card p { margin-top: 12px; } }
