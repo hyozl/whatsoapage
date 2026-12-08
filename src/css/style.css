@@ -2099,3 +2099,7 @@ body.no-role .sec.ending { display: none; }
 /* WoW 카드: 영문 타이틀과 설명 사이 간격 넓힘 */
 .wow-flow .wf-card p { margin-top: 16px; }
 @media (max-width: 767px) { .wow-flow .wf-card p { margin-top: 12px; } }
+
+/* WoW 카드 상단 사진: 16:9 칸에 꽉 차게, 카드 모서리에 맞춰 둥글게 */
+.wf-top.wf-photo { position: relative; overflow: hidden; }
+.wf-top.wf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }

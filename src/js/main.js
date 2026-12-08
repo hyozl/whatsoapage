@@ -707,3 +707,16 @@
   // 아티스트 탭을 눌러 섹션이 열릴 때(숨김 → 보임) 다시 계산
   if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(box);
 })();
+
+/* WoW 카드 TICKET 칸: 연극 썸네일 랜덤 */
+(function () {
+  document.querySelectorAll('[data-random-thumbs]').forEach((box) => {
+    const list = box.dataset.randomThumbs.split(',').map((x) => x.trim()).filter(Boolean);
+    const img = box.querySelector('img');
+    if (!list.length || !img) return;
+    img.addEventListener('load', () => img.classList.remove('is-missing'));
+    const p = list[Math.floor(Math.random() * list.length)];
+    img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
+    img.src = 'https://api.oalive.kr/files/image' + p;
+  });
+})();
