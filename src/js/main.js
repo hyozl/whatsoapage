@@ -316,6 +316,7 @@
       img.src = 'https://api.oalive.kr/files/image' + p;
       card.appendChild(img); track.appendChild(card);
     });
+    track.style.animationDuration = (list.length * 10) + 's';   // 썸네일 1장당 10초: 두 줄 속도가 같게
     row.appendChild(track);
   });
 
