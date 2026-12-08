@@ -638,7 +638,7 @@
     steps.forEach((li, i) => {
       const r = li.querySelector('.en-label').getBoundingClientRect();
       const lr = li.getBoundingClientRect();
-      const x = r.left - b.left - (mobile ? 24 : 34);
+      const x = r.left - b.left - (mobile ? 14 : 34);
       const y = lr.top - b.top + lr.height / 2;
       centers.push(lr.top + lr.height / 2 - b.top);
       if (i === 0) pts.push([x + 6, r.top - b.top - (mobile ? 10 : 24)]);
@@ -649,7 +649,7 @@
       pts.push([x, y]);
     });
     const a = artist.getBoundingClientRect();
-    const HAND = mobile ? HAND_MO : HAND_PC;
+    const HAND = HAND_PC;                                  // 모바일도 PC와 같은 배치: 펜은 아티스트 오른쪽
     const end = [a.left - b.left + a.width * HAND.x, a.top - b.top + a.height * HAND.y];
     const last = pts[pts.length - 1];
     pts.push([(last[0] + end[0]) / 2 + (mobile ? 8 : 24), (last[1] + end[1]) / 2]);

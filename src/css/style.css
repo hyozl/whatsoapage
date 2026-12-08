@@ -2054,3 +2054,18 @@ body.no-role .sec.ending { display: none; }
 @media (max-width: 1000px) { .sp-grid { gap: 16px; } .sp-card { min-height: 190px; padding: 28px 24px 24px 28px; border-radius: 24px; } .sp-txt h4 { font-size: 20px; } .sp-illust { width: 120px; } }
 @media (max-width: 767px) { .sp-grid { grid-template-columns: 1fr; gap: 12px; } .sp-card { min-height: 0; padding: 24px 20px 20px 24px; border-radius: 20px; } .sp-illust { width: 96px; } }
 @media (max-width: 540px) { .sp-txt h4 { font-size: 16px; } .sp-txt p { margin-top: 8px; font-size: 15px; } }
+/* 6주 흐름 · 모바일도 PC처럼: 왼쪽 그림(고정·디졸브) + 오른쪽 선·글자, 크기만 작게 */
+@media (max-width: 767px) {
+  .wkf { grid-template-columns: 38% minmax(0, 1fr); column-gap: 8px; }
+  .wkf-stage { grid-area: 1 / 1; z-index: auto; }
+  .wkf-stick { top: calc(var(--hdr, 60px) + (100vh - var(--hdr, 60px)) / 2 - 50px); height: auto; aspect-ratio: 600 / 455; background: none; max-width: none; margin: 0; }
+  .wkf-track { grid-area: 1 / 2; padding: 0 0 0 26px; }
+  .wkf-step { min-height: 38vh; }
+  .wkf-step:nth-child(2) { --dx: -6px !important; } .wkf-step:nth-child(3) { --dx: 8px !important; } .wkf-step:nth-child(4) { --dx: 4px !important; } .wkf-step:nth-child(5) { --dx: -4px !important; } .wkf-step:nth-child(6) { --dx: 6px !important; }
+  .wkf-step .en-label { font-size: 18px; }
+  .wkf-step b { font-size: 14px; margin-top: 4px; }
+  .wkf-step p { font-size: 13px; margin-top: 4px; line-height: 1.5; }
+  .wkf-end { grid-area: 2 / 1; justify-content: flex-end; padding-left: 0; padding-top: 12px; }
+  .wkf-artist { width: 110px; }
+  .wkf-pen { width: 26px; }
+}
