@@ -618,12 +618,14 @@
   let L = 0, samples = [], centers = [], ready = false;
 
   // 점들을 부드러운 곡선(캣멀-롬 → 베지어)으로 이어요
+  const SOFT = 1.3;                                        // 곡선 부드러움: 기본 대비 30% 더 둥글게 (손잡이 길이 ×1.3)
+  const WIG = 0.7;                                         // 중간점 흔들림 폭: 30% 줄임
   const smooth = (pts) => {
     let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
-      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      const c1 = [p1[0] + (p2[0] - p0[0]) * SOFT / 6, p1[1] + (p2[1] - p0[1]) * SOFT / 6];
+      const c2 = [p2[0] - (p3[0] - p1[0]) * SOFT / 6, p2[1] - (p3[1] - p1[1]) * SOFT / 6];
       d += ' C' + c1.map((v) => v.toFixed(1)).join(' ') + ' ' + c2.map((v) => v.toFixed(1)).join(' ') + ' ' + p2.map((v) => v.toFixed(1)).join(' ');
     }
     return d;
@@ -645,7 +647,7 @@
       if (i === 0) pts.push([x + 6, r.top - b.top - (mobile ? 10 : 24)]);
       else {                                                  // 단계 사이에 살짝 흔들리는 중간점 (손으로 그린 느낌)
         const prev = pts[pts.length - 1];
-        pts.push([(prev[0] + x) / 2 + (i % 2 ? 22 : -18) * (mobile ? 0.5 : 1), (prev[1] + y) / 2]);
+        pts.push([(prev[0] + x) / 2 + (i % 2 ? 22 : -18) * (mobile ? 0.5 : 1) * WIG, (prev[1] + y) / 2]);
       }
       pts.push([x, y]);
     });
@@ -660,7 +662,7 @@
     const HAND = HAND_PC;                                  // 모바일도 PC와 같은 배치: 펜은 아티스트 오른쪽
     const end = [a.left - b.left + a.width * HAND.x, a.top - b.top + a.height * HAND.y];
     const last = pts[pts.length - 1];
-    pts.push([(last[0] + end[0]) / 2 + (mobile ? 8 : 24), (last[1] + end[1]) / 2]);
+    pts.push([(last[0] + end[0]) / 2 + (mobile ? 8 : 24) * WIG, (last[1] + end[1]) / 2]);
     pts.push(end);
     path.setAttribute('d', smooth(pts));
     L = path.getTotalLength();
