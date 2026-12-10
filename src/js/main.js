@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.curation > .ai-wrap', '.curation > .playlist', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.step-tabs', '.cats-head > *', '.art-cta > *',
+      '.cat-grid > li', '.oth-grid', '.oth-go', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.step-tabs', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -209,7 +209,7 @@
     }
   }
 
-  /* ---------- 04 재생목록: 오뗌극장 테마 3개를 무작위로 불러와요 ---------- */
+  /* ---------- 04 오뗌극장: 테마 4개를 무작위로 불러와 큰 썸네일 카드로 ---------- */
   const themeList = $('[data-oatheme]');
   if (themeList) {
     const API = 'https://api.oalive.kr';
@@ -223,15 +223,12 @@
       for (let k = open.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [open[k], open[r]] = [open[r], open[k]]; }
       const pick = open.slice(0, 4);
       if (!pick.length) return;
-      const eq = '<span class="eq"><i></i><i></i><i></i><i></i></span>';
-      themeList.innerHTML = pick.map((t, n) => {
-        // 내장 목록에 있는 테마는 저장해 둔 작은 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
+      themeList.innerHTML = pick.map((t) => {
+        // 내장 목록에 있는 테마는 저장해 둔 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
         const bg = t.thumbnailPath ? "url('" + API + '/files/image' + t.thumbnailPath + "')" + (SNAP_THUMBS.has(t.thumbnailPath) ? ", url('" + localThumb(t.thumbnailPath) + "')" : '') : '';
-        return '<div class="pl-item' + (n === 0 ? ' is-now' : '') + '">' +
-          '<span class="thumb t' + (n + 1) + '"' + (bg ? ' style="background-image:' + bg + '"' : '') + '>' + (n === 0 ? eq : '') + '</span>' +
-          '<span class="pl-txt"><b>' + esc(String(t.title).trim()) + '</b></span></div>';
+        return '<div class="oth-card"><span class="oth-thumb"' + (bg ? ' style="background-image:' + bg + '"' : '') + '></span>' +
+          '<b class="oth-title">' + esc(String(t.title).trim()) + '</b></div>';
       }).join('');
-      $$('.pl-item', themeList).forEach((el) => el.classList.add('is-in'));
     };
     // 먼저 내장 목록으로 바로 보여주고, API가 되면 최신 목록으로 바꿔요
     render(SNAPSHOT);
@@ -243,13 +240,6 @@
         if (open.length) render(open);
       })
       .catch(() => { /* 불러오기 실패: 내장 목록 유지 */ });
-    // 마우스를 올린 항목이 NOW PLAYING
-    themeList.addEventListener('mouseover', (e) => {
-      const it = e.target.closest('.pl-item'); if (!it) return;
-      $$('.pl-item', themeList).forEach((x) => x.classList.toggle('is-now', x === it));
-      const eqEl = $('.eq', themeList), th = $('.thumb', it);
-      if (eqEl && th && eqEl.parentElement !== th) th.appendChild(eqEl);
-    });
   }
 
   /* ---------- 05 카테고리: 카테고리마다 추천 작품 한 편씩 ---------- */
