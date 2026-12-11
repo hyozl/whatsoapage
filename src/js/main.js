@@ -26,7 +26,7 @@
   /* ---------- 스크롤 등장 (섹션 제목, 카드, 목록이 아래에서 떠오름) ---------- */
   if (!REDUCE) {
     const groups = [
-      '.sec-head > *', '.hero-inner > *', '.steps .step', '.modes li', '.wow-flow li', '.playlist .pl-item',
+      '.sec-head > *', '.steps .step', '.modes li', '.wow-flow li', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
@@ -69,33 +69,6 @@
       requestAnimationFrame(tick);
     }, { threshold: 0.6 });
   });
-
-  /* ---------- 01 히어로 화면: 채팅이 하나씩 올라오고, 재생바·시간이 흐름 ---------- */
-  const stage = $('.stage-screen');
-  if (stage) {
-    const chats = $$('.stage-chat li', stage);
-    const bar = $('[data-stage-bar]', stage);
-    const time = $('[data-stage-time]', stage);
-    const TOTAL = 3600;
-    let sec = 134;      // 02:14 에서 시작
-    let ci = 0, timer;
-    const render = () => {
-      if (bar) bar.style.width = (sec / TOTAL) * 100 + '%';
-      if (time) time.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-    };
-    const step = () => {
-      sec = sec >= TOTAL ? 0 : sec + 1;
-      render();
-      if (sec % 2 === 0) { // 2초마다 채팅 하나씩, 다 나오면 다시 처음부터
-        if (ci < chats.length) chats[ci++].classList.add('is-show');
-        else if (sec % 8 === 0) { chats.forEach((c) => c.classList.remove('is-show')); ci = 0; }
-      }
-    };
-    render();
-    if (REDUCE) chats.forEach((c) => c.classList.add('is-show'));
-    else onView(stage, (vis) => { clearInterval(timer); if (vis && !stage.classList.contains('is-playing')) timer = setInterval(step, 1000); });
-
-  }
 
   /* ---------- 02 스텝 플레이어: 3초마다 자동으로 넘어가고, 누르면 그 단계로 (진행바 채움 없음) ---------- */
   const player = $('[data-step-player]');
@@ -396,6 +369,7 @@
       const on = t.dataset.tab === name;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
     });
     panels.forEach((p) => {
       p.hidden = p.dataset.panel !== name;
@@ -407,7 +381,7 @@
   /* ---------- 관객 / 아티스트 탭: 고른 쪽 내용만 보여줘요 ---------- */
   const roleTabs = $$('[data-role-tab]');
   const rolePanels = $$('[data-role-panel]');
-  const roleBar = $('.role-tabs');
+  const roleBar = $('.rtabs');
   const headerEl = $('.site-header');
   const setHeaderVar = () => document.documentElement.style.setProperty('--hdr', (headerEl ? headerEl.offsetHeight : 0) + 'px');
   setHeaderVar(); window.addEventListener('resize', setHeaderVar);
@@ -416,6 +390,7 @@
       const on = t.dataset.roleTab === role;
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
     });
     rolePanels.forEach((p) => {
       p.hidden = p.dataset.rolePanel !== role;
@@ -429,7 +404,20 @@
       window.scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' });
     }
   };
-  roleTabs.forEach((t) => t.addEventListener('click', () => setRole(t.dataset.roleTab, true)));
+  // 탭을 눌러도 화면은 그 자리에 있어요 (맨 위로 가지 않음). 고른 쪽 내용이 탭 바로 아래에 열려요
+  roleTabs.forEach((t) => t.addEventListener('click', () => setRole(t.dataset.roleTab, false)));
+  // 키보드: ← → / Home End 로 탭 사이 이동 (WAI-ARIA 탭 패턴)
+  roleTabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
+    let n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % roleTabs.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + roleTabs.length) % roleTabs.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = roleTabs.length - 1;
+    if (n === null) return;
+    e.preventDefault();
+    roleTabs[n].focus();
+    setRole(roleTabs[n].dataset.roleTab, false);
+  }));
   $$('[data-role-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setRole(a.dataset.roleGo, true); }));
   // 숨겨진 쪽 섹션으로 가는 링크(#artist 등)를 누르면 탭부터 바꿔요
   $$('a[href^="#"]').forEach((a) => {
@@ -503,95 +491,95 @@
 
 /* ---------- 01 히어로: 당근식 첫 화면 (스크롤하면 영상이 화면 가득, 문구 등장) ---------- */
 (() => {
-  /* 당근식 첫 화면
-     1) 제목 아래 큰 영상 카드 (화면 아래 끝까지)
-     2) 스크롤하면 카드가 화면 가득 커지고, 제목은 화면 세로 가운데로 내려가며 검정 → 흰색
-     3) 더 내리면 제목이 빠지고, 다음 문구가 한 줄씩 떠요 (1줄 → 2줄)
-     4) 마지막으로 관객 / 아티스트 버튼이 나타나요. 버튼을 골라야 아래 섹션이 열려요 */
-  const hero = document.querySelector('.hero');
-  const inner = hero && hero.querySelector('.hero-inner');
-  const screen = hero && hero.querySelector('.stage-screen');
-  const stage = hero && hero.querySelector('.hero-stage');
-  const title = hero && hero.querySelector('.hero-title');
-  const desc = hero && hero.querySelector('.hero-desc');
-  const tabs = hero && hero.querySelector('.role-tabs');
-  if (!screen || !stage || !title) return;
-  hero.classList.add('dg');
-  const header = document.querySelector('header');
-  // 구조: track > pin(sticky, 100vh) > [head(제목), stage(영상)]  /  track 아래 역할 탭
-  const track = document.createElement('div'); track.className = 'dg-track';
-  const pin = document.createElement('div'); pin.className = 'dg-pin';
-  const head = document.createElement('div'); head.className = 'dg-head';
-  inner.insertBefore(track, inner.firstChild);
-  track.appendChild(pin); head.appendChild(title); pin.appendChild(head); pin.appendChild(stage);
-  const shade = document.createElement('div'); shade.className = 'dg-shade'; screen.appendChild(shade);
-  // 다음 문구: 제목과 같은 자리·같은 크기로, 제목이 흰색이 된 뒤 바뀌어 나와요
-  const msg = document.createElement('p'); msg.className = 'dg-msg'; msg.setAttribute('aria-hidden', 'true');
-  msg.innerHTML = '<span class="dg-line">보고 싶은 공연을 선택해<br class="mo" /> 바로 관람하고</span><span class="dg-line">WoW로 좋아하는<br class="mo" /> 아티스트를 응원해요</span>'; head.appendChild(msg);
-  const lines = [...msg.querySelectorAll('.dg-line')];
-  // 관객 / 아티스트 버튼: 문구 아래(영상 위)에 마지막으로 나타나요
-  if (tabs) { tabs.classList.add('dg-roles'); head.appendChild(tabs); }
+  /* ---------- 01 히어로: 스크롤하면 영상이 화면 가득 (당근 회사소개 첫 화면 방식) ----------
+     구조: .hv-track(스크롤 길이) > .hv-pin(sticky, 메뉴바 아래 한 화면) > 타이틀 · 영상 레이어 · 두 번째 카피
+     - 영상 레이어(.hv-media)는 처음부터 고정 영역 전체 크기. 보이는 부분만 clip-path: inset()으로 넓혀요
+       (영상 크기·비율은 그대로라서 확대 중에 피사체가 튀거나 영상이 다시 재생되지 않아요)
+     - 처음 마스크: 타이틀 아래 · 컨테이너 좌우 여백 · 라운드 (실제 요소 위치로 계산, 리사이즈 때 다시 계산)
+     - 끝 마스크: inset(0px round 0px)
+     - 진행률 p(0~1) = 고정된 뒤 내린 거리 / 고정되는 동안 내릴 수 있는 거리
+       0~40% 타이틀이 위로 빠짐 · 0~75% 마스크가 줄어 화면 가득 · 40~75% 라운드 → 0
+       45~75% 어두운 막 · 60~85% 두 번째 카피 · 85~100% 그대로 유지 */
+  const hero = document.querySelector('.hv');
+  if (!hero) return;
+  const track = hero.querySelector('.hv-track'), pin = hero.querySelector('.hv-pin');
+  const head = hero.querySelector('.hv-head'), title = hero.querySelector('.hv-title');
+  const media = hero.querySelector('.hv-media'), video = hero.querySelector('.hv-video');
+  const dim = hero.querySelector('.hv-dim'), copy = hero.querySelector('.hv-copy');
+  const play = hero.querySelector('.hv-play');
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 영상 재생 / 일시정지 (스크롤과 따로 움직여요)
+  if (play && video) {
+    const sync = () => {
+      const paused = video.paused;
+      play.classList.toggle('is-paused', paused);
+      play.setAttribute('aria-pressed', String(paused));
+      play.setAttribute('aria-label', paused ? '영상 재생' : '영상 일시정지');
+    };
+    play.addEventListener('click', () => { if (video.paused) { const pr = video.play(); if (pr && pr.catch) pr.catch(() => {}); } else video.pause(); });
+    video.addEventListener('play', sync); video.addEventListener('pause', sync);
+    video.addEventListener('error', () => hero.classList.add('hv-noVideo'));
+    sync();
+  }
 
   const clamp = (v) => Math.max(0, Math.min(1, v));
-  const io = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-  const mix = (a, b, t) => a + (b - a) * t;
-  let vw, vh, hd, W0, H0, T0, R0, D, titleTop, mobile;
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);   // 천천히 시작 → 천천히 끝
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  let start = 0, dist = 1, T0 = 0, S0 = 0, R0 = 24, pinH = 0, pinW = 0, ready = false;
+
+  // 위치·크기는 여기서만 재요 (처음 · 리사이즈 · 글꼴 로드 후). 스크롤할 때는 계산만 해요
   const measure = () => {
-    vw = document.documentElement.clientWidth; vh = innerHeight; mobile = vw < 768;
-    hd = header ? header.getBoundingClientRect().height : 64;
-    track.style.marginTop = -hd + 'px';                        // 고정 영역을 메뉴바 뒤까지 끌어올려서, 처음과 고정된 뒤의 위치가 같게
-    titleTop = hd + (mobile ? 60 : 110);                       // 메뉴바 아래 제목까지 (당근과 같게: PC 110, 모바일 60)
-    head.style.top = titleTop + 'px';
-    const tH = title.offsetHeight;
-    T0 = titleTop + tH + (mobile ? 28 : 60);                 // 카드 위쪽 (당근과 같게: PC 60, 모바일 28)
-    W0 = vw <= 1000 ? vw - 40 : vw - (vw >= 1680 ? 160 : 128);  // 카드 폭 = 컨테이너 폭 (좌우 여백: 가이드 Standard-padding)
-    H0 = Math.max(220, vh - T0);                               // 카드 높이: 화면 아래 끝까지
-    R0 = mobile ? 16 : 24;
-    D = Math.round(vh * 2.5);                                  // 고정되는 스크롤 길이 (화면 높이의 2.5배: 한 줄씩 + 버튼까지)
-    track.style.height = (vh + D) + 'px';
+    hero.classList.toggle('hv-static', REDUCE.matches);
+    if (REDUCE.matches) { media.style.clipPath = ''; ready = false; return; }
+    const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
+    pinH = pin.offsetHeight; pinW = pin.offsetWidth;
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-gap')) || 40;   // 타이틀 ↔ 영상 (Head gap 40/30/24)
+    T0 = head.offsetTop + head.offsetHeight + gap;                         // 영상 윗변: 타이틀 아래 + 간격
+    S0 = head.offsetLeft;                                                  // 영상 좌우: 공통 컨테이너와 같은 여백
+    R0 = pinW > 1000 ? 24 : 16;
+    const top = track.getBoundingClientRect().top + scrollY;
+    start = top - hdr;                                                     // 고정이 시작되는 스크롤 위치
+    dist = Math.max(1, track.offsetHeight - pinH);                         // 고정되는 동안 내릴 수 있는 거리
+    ready = true;
   };
-  const update = () => {
-    // 진행 정도를 '화면 높이 몇 배만큼 내렸는지'(S)로 계산해요. 앞부분 속도는 이전과 같아요
-    const S = Math.max(0, -track.getBoundingClientRect().top) / vh;
-    const g = io(clamp(S / 0.756));                            // 카드 → 전체 화면
-    const m = io(clamp((S - 0.936) / 0.324));                  // 제목이 빠지고 1줄째가 뜸
-    const l2 = io(clamp((S - 1.38) / 0.28));                   // 2줄째가 뜸
-    const rb = io(clamp((S - 1.78) / 0.26));                   // 관객 / 아티스트 버튼이 뜸
-    const w = mix(W0, vw, g), h = mix(H0, vh - hd, g), t = mix(T0, hd, g);
-    // 글자 묶음: 영상이 커지는 만큼 화면(메뉴바 아래) 세로 가운데로 내려가요
-    const tH0 = title.offsetHeight, mH = msg.offsetHeight;
-    const centerTop = hd + (vh - hd) / 2 - tH0 / 2;
-    const headTop = mix(titleTop, Math.max(titleTop, centerTop), g);
-    head.style.top = headTop.toFixed(1) + 'px';
-    msg.style.top = ((tH0 - mH) / 2).toFixed(1) + 'px';            // 다음 문구도 같은 가운데 기준
-    screen.style.width = w + 'px'; screen.style.height = h + 'px';
-    screen.style.transform = 'translate(-50%,' + t.toFixed(1) + 'px)';
-    screen.style.borderRadius = (R0 * (1 - g)).toFixed(1) + 'px';
-    // 제목: 영상 윗변이 제목을 덮어 올라가는 만큼 검정 → 흰색
-    const tH = tH0, cover = clamp((headTop + tH - t) / tH);
-    const c = Math.round(33 + (255 - 33) * cover);
-    title.style.color = 'rgb(' + c + ',' + c + ',' + c + ')';
-    // 그다음 제목은 위로 빠지고, 같은 자리에 다음 문구가 아래에서 올라와요
-    const mOut = clamp(m / 0.5), mIn = clamp((m - 0.5) / 0.5);   // 제목이 다 빠진 뒤 다음 문구가 들어와요 (겹치지 않게)
-    title.style.opacity = (1 - mOut).toFixed(3);
-    title.style.transform = 'translateY(' + (-24 * mOut).toFixed(1) + 'px)';
-    msg.style.opacity = '1';
-    lines[0].style.opacity = mIn.toFixed(3);
-    lines[0].style.transform = 'translateY(' + (24 * (1 - mIn)).toFixed(1) + 'px)';
-    lines[1].style.opacity = l2.toFixed(3);
-    lines[1].style.transform = 'translateY(' + (24 * (1 - l2)).toFixed(1) + 'px)';
-    if (tabs) {
-      tabs.style.setProperty('top', (msg.offsetTop + lines[1].offsetTop + lines[1].offsetHeight + (mobile ? 28 : 48)).toFixed(1) + 'px', 'important');   // 2줄째 아래 PC 48 · 모바일 28
-      tabs.style.opacity = rb.toFixed(3);
-      tabs.style.transform = 'translate(-50%,' + (24 * (1 - rb)).toFixed(1) + 'px)';
-      tabs.style.pointerEvents = rb > 0.6 ? 'auto' : 'none';
-    }
-    shade.style.opacity = (Math.min(1, cover * 0.6 + g * 0.5)).toFixed(3);
+
+  const render = () => {
+    if (!ready) return;
+    const p = clamp((scrollY - start) / dist);
+    // 영상 마스크: 0~75% (위·좌우 여백이 줄어 화면 가득) / 라운드: 40~75%
+    const m = ease(seg(p, 0, 0.75));
+    const r = R0 * (1 - seg(p, 0.40, 0.75));
+    const t = T0 * (1 - m), sd = S0 * (1 - m);
+    media.style.clipPath = 'inset(' + t.toFixed(2) + 'px ' + sd.toFixed(2) + 'px ' + (-r).toFixed(2) + 'px round ' + r.toFixed(2) + 'px)';
+    // 타이틀: 0~40% 위로 올라가며 사라짐
+    const h = ease(seg(p, 0, 0.40));
+    head.style.opacity = (1 - h).toFixed(3);
+    head.style.transform = 'translate3d(0,' + (-32 * h).toFixed(2) + 'px,0)';
+    head.style.visibility = h >= 1 ? 'hidden' : '';
+    // 어두운 막: 45~75% (영상이 너무 어두워지지 않게 최대 0.4)
+    dim.style.opacity = (0.4 * ease(seg(p, 0.45, 0.75))).toFixed(3);
+    // 두 번째 카피: 60~85% (투명도 + 아래 16px에서 올라옴)
+    const c = easeOut(seg(p, 0.60, 0.85));
+    copy.style.opacity = c.toFixed(3);
+    copy.style.transform = 'translate3d(0,' + (16 * (1 - c)).toFixed(2) + 'px,0)';
+    copy.style.visibility = c <= 0 ? 'hidden' : 'visible';
+    // 재생 버튼: 영상 오른쪽 아래 안쪽에 붙어 다녀요
+    if (play) play.style.transform = 'translate3d(' + (-sd).toFixed(2) + 'px,0,0)';
   };
-  measure(); update();
+
   let raf = 0;
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); update(); }, 120); });
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
+  const reflow = () => { measure(); render(); };
+  reflow();
+  addEventListener('scroll', onScroll, { passive: true });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(reflow, 100); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
+  addEventListener('load', reflow);
+  if (REDUCE.addEventListener) REDUCE.addEventListener('change', reflow);
+  // 탭으로 아래 내용이 열리고 닫히면 위치가 바뀌지 않지만, 혹시 몰라 다시 재요
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(reflow, 100); }).observe(document.body);
 })();
 
 

@@ -45,40 +45,36 @@
   </header>
 
   <main>
-    <!-- ===== 01 히어로 ===== -->
-    <section class="sec hero" id="hero">
-      <div class="container hero-inner">
-        <h2 class="hero-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
-        <p class="hero-desc">보고 싶은 공연을 골라 바로 관람하고,<br /> 좋았던 만큼 WoW로 아티스트를 응원하세요</p>
-
-        <div class="hero-stage">
-          <!-- 맨 위 영상: 오아라이브 작품 하이라이트 (assets/video/hero.mp4) 소리 없이 자동 반복 재생 -->
-          <div class="stage-screen has-video">
-            <video class="stage-video" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-            <div class="stage-glow"></div>
-            <div class="stage-top">
-              <span class="chip-live">LIVE</span>
-              <span class="chip-dim">지금 <span data-viewers>128</span>명 관람 중</span>
-            </div>
-            <ul class="stage-chat" aria-hidden="true">
-              <li><b>O열 관객</b> 2막 시작이다!</li>
-              <li><b>A열 관객</b> 배우님 목소리 너무 좋아요</li>
-              <li class="wow"><b>L열 관객</b> WoW 10개 후원했어요</li>
-            </ul>
-            <div class="stage-bottom">
-              <span class="stage-time"><span data-stage-time>02:14</span></span>
-            </div>
+    <!-- ===== 01 히어로 =====
+         스크롤에 따라 영상이 화면 가득 커져요 (당근 회사소개 첫 화면 방식)
+         - 영상 레이어는 처음부터 화면 크기로 깔려 있고, 보이는 영역만 clip-path: inset()으로 넓혀요
+         - 타이틀은 위로 빠지고 → 영상이 화면을 채운 뒤 두 번째 카피가 왼쪽 위에 나타나요
+         - 영상이 끝나면 바로 아래 관객 / 아티스트 탭으로 이어져요 -->
+    <section class="hv" id="hero" aria-labelledby="hv-title">
+      <div class="hv-track">
+        <div class="hv-pin">
+          <div class="hv-head container">
+            <h2 class="hv-title" id="hv-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
           </div>
-          <!-- 관객 / 아티스트 탭 (오아라이브 /whatsoa 와 같은 구성) -->
-          <nav class="role-tabs" id="roles" aria-label="관객 / 아티스트">
-            <div class="role-tabs-inner" role="tablist">
-              <button class="role-tab" role="tab" id="tab-audience" aria-controls="panel-audience" aria-selected="false" data-role-tab="audience"><span>관객으로 둘러보기</span></button>
-              <button class="role-tab" role="tab" id="tab-artist" aria-controls="panel-artist" aria-selected="false" data-role-tab="artist"><span>아티스트로 참여하기</span></button>
-            </div>
-          </nav>
+          <!-- 영상: 오아라이브 작품 하이라이트 (assets/video/hero.mp4) 소리 없이 자동 반복 재생 -->
+          <div class="hv-media">
+            <video class="hv-video" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <div class="hv-dim" aria-hidden="true"></div>
+          </div>
+          <p class="hv-copy container">보고 싶은 공연을 선택해 바로 관람하고<br class="pc" /> WoW로 좋아하는 아티스트를 응원해요</p>
+          <button type="button" class="hv-play" aria-label="영상 일시정지" aria-pressed="false">
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+          </button>
         </div>
-
       </div>
+      <!-- 관객 / 아티스트 탭: 영상 바로 아래 (언더라인 탭) -->
+      <nav class="rtabs" id="roles" aria-label="관객 / 아티스트">
+        <div class="rtabs-inner container" role="tablist" aria-label="관객 / 아티스트">
+          <button type="button" class="rtab" role="tab" id="tab-audience" aria-controls="panel-audience" aria-selected="false" tabindex="0" data-role-tab="audience">관객으로 둘러보기</button>
+          <button type="button" class="rtab" role="tab" id="tab-artist" aria-controls="panel-artist" aria-selected="false" tabindex="-1" data-role-tab="artist">아티스트로 참여하기</button>
+        </div>
+      </nav>
     </section>
 
 
