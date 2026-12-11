@@ -26,11 +26,11 @@
   /* ---------- 스크롤 등장 (섹션 제목, 카드, 목록이 아래에서 떠오름) ---------- */
   if (!REDUCE) {
     const groups = [
-      '.sec-head > *', '.steps .step', '.modes li', '.wow-flow li', '.playlist .pl-item',
+      '.sec-head > *', '.ws-steps', '.modes li', '.wow-flow li', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
-      '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.oth-grid', '.oth-go', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.step-tabs', '.cats-head > *', '.art-cta > *',
+      '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
+      '.cat-grid > li', '.oth-grid', '.oth-go', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -70,75 +70,159 @@
     }, { threshold: 0.6 });
   });
 
-  /* ---------- 02 스텝 플레이어: 3초마다 자동으로 넘어가고, 누르면 그 단계로 (진행바 채움 없음) ---------- */
-  const player = $('[data-step-player]');
-  if (player) {
-    const steps = $$('.step', player);
-    const tabs = $$('[data-step-go]', player);
-    const pc = $('[data-step-img="pc"]', player);
-    const mo = $('[data-step-img="mo"]', player);
-    let idx = 0;
-    steps.forEach((s) => { [s.dataset.pc, s.dataset.mo].forEach((src) => { if (src) new Image().src = src; }); });
-    // 디졸브: 새 화면을 위에 겹쳐 천천히 나타나게 하고, 다 나타나면 아래 화면을 바꿔요 (검정 화면 없이)
-    const swap = (img, src) => {
-      if (!img || !src || img.getAttribute('src') === src) return;
-      const box = img.parentElement;
-      $$('.step-fade', box).forEach((n) => n.remove());
-      const top = img.cloneNode();
-      top.removeAttribute('data-step-img');
-      top.removeAttribute('loading');
-      top.className = (img.className + ' step-fade').trim();
-      top.style.cssText = 'position:absolute;left:' + img.offsetLeft + 'px;top:' + img.offsetTop + 'px;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1);z-index:1;';
-      const done = () => {
-        img.classList.remove('is-missing');
-        img.src = src;
-        // 아래 화면이 다 그려진 다음에 위 화면을 치워요 (깜빡임 방지)
-        const rm = () => requestAnimationFrame(() => top.remove());
-        if (img.decode) img.decode().then(rm, rm); else img.onload = rm;
-      };
-      top.onload = () => { box.appendChild(top); requestAnimationFrame(() => requestAnimationFrame(() => { top.style.opacity = 1; })); setTimeout(done, 820); };
-      top.onerror = () => { img.classList.add('is-missing'); img.src = src; };
-      top.src = src;
+  /* ---------- 02 관람 단계 시연 (STEP 01~03) ----------
+     - 모니터 프레임은 고정, 안쪽 화면(.ws-pane)만 바뀌어요 (opacity 250ms). STEP은 자동으로 넘어가지 않아요
+     - STEP 클릭 · 좌우 화살표 · 모바일 좌우 스와이프 · 키보드(← → Home End)가 모두 같은 상태(idx)를 써요
+     - STEP 01: 작품 목록이 천천히 스크롤 (8초 반복: 1초 멈춤 → 5초 내려감 → 1초 멈춤 → 1초 처음으로)
+     - STEP 03: 공연 영상 재생 (맨 위 영상과 같은 파일, 다른 구간부터)
+     - 둘 다 그 STEP이 켜져 있고 섹션이 화면에 보일 때만 움직여요 */
+  const ws = $('[data-ws]');
+  if (ws) {
+    const stage = $('[data-ws-stage]', ws), screen = $('[data-ws-screen]', ws);
+    const panes = $$('[data-ws-pane]', ws), tabs = $$('[data-ws-go]', ws);
+    const descMo = $('[data-ws-desc]', ws);
+    const list = $('[data-ws-list]', ws), listImg = list && $('img', list);
+    const motionBtn = $('[data-ws-motion]', ws);
+    const pay = $('[data-ws-pay]', ws), payCard = pay && $('.ws-pay-card', pay);
+    const video = $('[data-ws-video]', ws), playBtn = $('[data-ws-play]', ws), muteBtn = $('[data-ws-mute]', ws);
+    const fullBtn = $('[data-ws-full]', ws), seek = $('[data-ws-seek]', ws), timeEl = $('[data-ws-time]', ws);
+    let idx = 0, visible = false, userPaused = false;
+
+    // STEP 02 결제창: 화면 높이에 맞춰 최대한 크게 (결제 버튼까지 잘리지 않게, 너비는 화면의 70%까지)
+    const fitPay = () => {
+      if (!pay || !payCard || !screen.clientWidth) return;
+      const w = payCard.offsetWidth, h = payCard.offsetHeight + 15;                    // +15: 위로 살짝 튀어나온 포스터
+      const s = Math.min((screen.clientWidth * 0.70) / w, (screen.clientHeight * 0.92) / h);
+      payCard.style.transform = 'translate(-50%,-50%) translateY(' + (7.5 * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+      const cut = $('.ws-pay-cut', payCard); if (cut) payCard.style.setProperty('--cut', (cut.offsetTop + cut.offsetHeight / 2).toFixed(1) + 'px');   // 티켓 홈 위치
     };
-    const show = (i) => {
-      idx = (i + steps.length) % steps.length;
-      steps.forEach((s, n) => {
-        s.classList.toggle('is-active', n === idx);
-        s.setAttribute('aria-current', n === idx ? 'step' : 'false');
+
+    // STEP 01 작품 목록 자동 스크롤 (이동 거리 = 목록 높이 - 화면 높이)
+    let raf = 0, t0 = 0, travel = 0;
+    const CYCLE = 8000;
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const measureList = () => { travel = list ? Math.max(0, list.offsetHeight - screen.clientHeight) : 0; };
+    const listAt = (y) => { if (list) list.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)'; };
+    const tick = (now) => {
+      if (!t0) t0 = now;
+      const t = ((now - t0) % CYCLE) / 1000;                       // 0~8초
+      let k = 0;
+      if (t < 1) k = 0;                                              // 0~1초: 첫 화면
+      else if (t < 6) k = ease((t - 1) / 5);                         // 1~6초: 천천히 내려감
+      else if (t < 7) k = 1;                                         // 6~7초: 마지막 목록
+      else k = 1 - ease(t - 7);                                      // 7~8초: 처음으로 부드럽게
+      listAt(travel * k);
+      raf = requestAnimationFrame(tick);
+    };
+    const runList = (on) => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (on) { measureList(); t0 = 0; raf = requestAnimationFrame(tick); }
+    };
+
+    // STEP 03 영상
+    const fmt = (v) => { v = Math.max(0, Math.floor(v || 0)); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0'); };
+    const syncPlayer = () => {
+      if (!video) return;
+      const p = !video.paused;
+      ws.classList.toggle('is-playing', p);
+      playBtn.setAttribute('aria-label', p ? '영상 일시정지' : '영상 재생');
+      muteBtn.setAttribute('aria-pressed', String(video.muted));
+      muteBtn.setAttribute('aria-label', video.muted ? '소리 켜기' : '소리 끄기');
+      ws.classList.toggle('is-muted', video.muted);
+    };
+    const syncTime = () => {
+      if (!video || !video.duration) return;
+      timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+      seek.value = Math.round((video.currentTime / video.duration) * 1000);
+      seek.style.setProperty('--p', (video.currentTime / video.duration * 100).toFixed(2) + '%');
+    };
+    let started = false;
+    const playVideo = () => {
+      if (!video) return;
+      if (!started && video.readyState >= 1) { video.currentTime = Math.min(3.5, (video.duration || 4) - 0.5); started = true; }   // 맨 위 영상과 다른 장면부터
+      const pr = video.play(); if (pr && pr.catch) pr.catch(() => syncPlayer());
+    };
+    if (video) {
+      video.addEventListener('loadedmetadata', () => { if (!started) { video.currentTime = Math.min(3.5, video.duration - 0.5); started = true; } syncTime(); });
+      video.addEventListener('timeupdate', syncTime);
+      video.addEventListener('play', syncPlayer); video.addEventListener('pause', syncPlayer); video.addEventListener('volumechange', syncPlayer);
+      video.addEventListener('error', () => ws.classList.add('ws-noVideo'));
+      playBtn.addEventListener('click', () => { if (video.paused) { userPaused = false; playVideo(); } else { userPaused = true; video.pause(); } });
+      muteBtn.addEventListener('click', () => { video.muted = !video.muted; });
+      seek.addEventListener('input', () => { if (video.duration) video.currentTime = (seek.value / 1000) * video.duration; });
+      fullBtn.addEventListener('click', () => {
+        const el = $('#ws-pane-2', ws);
+        if (document.fullscreenElement) document.exitFullscreen();
+        else if (el.requestFullscreen) el.requestFullscreen();
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
       });
-      tabs.forEach((t, n) => { t.classList.toggle('is-on', n === idx); t.setAttribute('aria-selected', n === idx); });
-      swap(pc, steps[idx].dataset.pc);
-      swap(mo, steps[idx].dataset.mo);
+      syncPlayer();
+    }
+
+    // 지금 켜진 STEP + 화면에 보이는지 → 움직임 켜고 끄기
+    const updateMotion = () => {
+      const active = visible && !REDUCE;
+      runList(active && idx === 0 && !userPaused);
+      if (motionBtn) {
+        const paused = !(active && idx === 0 && !userPaused);
+        motionBtn.classList.toggle('is-paused', paused);
+        motionBtn.setAttribute('aria-pressed', String(userPaused));
+        motionBtn.setAttribute('aria-label', userPaused ? '작품 목록 자동 스크롤 재생' : '작품 목록 자동 스크롤 일시정지');
+      }
+      if (video) {
+        if (active && idx === 2 && !userPaused) playVideo();
+        else if (!video.paused) video.pause();
+      }
     };
-    const STEP_MS = 3000;
-    let timer, visible = false, paused = false;
-    const run = () => {
-      clearInterval(timer);
-      if (visible && !paused && !REDUCE) timer = setInterval(() => show(idx + 1), STEP_MS);
+    const show = (i, focus) => {
+      idx = (i + panes.length) % panes.length;
+      userPaused = false;
+      panes.forEach((p, n) => {
+        const on = n === idx;
+        p.classList.toggle('is-on', on);          // 안 보이는 화면은 투명 + 누를 수 없게 (서로 겹쳐 있어 교차 페이드)
+        p.inert = !on;
+        if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+      });
+      tabs.forEach((t, n) => {
+        const on = n === idx;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      if (descMo) descMo.textContent = $('.ws-desc', tabs[idx]).textContent;
+      if (focus) tabs[idx].focus();
+      if (idx === 0) listAt(0);
+      if (idx === 1) requestAnimationFrame(fitPay);
+      updateMotion();
     };
-    const go = (n) => { show(n); run(); };
-    player.addEventListener('mouseenter', () => { paused = true; run(); });
-    player.addEventListener('mouseleave', () => { paused = false; run(); });
-    onView(player, (vis) => { visible = vis; run(); });
-    steps.forEach((s, n) => {
-      s.tabIndex = 0;
-      s.setAttribute('role', 'button');
-      s.addEventListener('click', () => go(n));
-      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(n); } });
+    tabs.forEach((t, n) => {
+      t.addEventListener('click', () => show(n));
+      t.addEventListener('keydown', (e) => {
+        let n2 = null;
+        if (e.key === 'ArrowRight') n2 = idx + 1; else if (e.key === 'ArrowLeft') n2 = idx - 1;
+        else if (e.key === 'Home') n2 = 0; else if (e.key === 'End') n2 = panes.length - 1;
+        if (n2 === null) return;
+        e.preventDefault(); show(n2, true);
+      });
     });
-    tabs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.stepGo)));
-    const prevBtn = $('[data-step-prev]', player), nextBtn = $('[data-step-next]', player);
-    if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
-    // 모바일: 좌우로 밀어서 단계 이동
-    let x0 = null;
-    player.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    player.addEventListener('touchend', (e) => {
-      if (x0 === null) return;
-      const dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
-      x0 = null;
-    });
+    $('[data-ws-prev]', ws).addEventListener('click', () => show(idx - 1));
+    $('[data-ws-next]', ws).addEventListener('click', () => show(idx + 1));
+    if (motionBtn) motionBtn.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
+    // 모바일: 좌우로 밀어서 STEP 이동 (세로 스크롤은 그대로)
+    let sx = null, sy = 0;
+    stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (sx === null) return;
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.4 && !e.target.closest('.ws-seek')) show(idx + (dx < 0 ? 1 : -1));
+      sx = null;
+    }, { passive: true });
+    // 화면에 보일 때만 움직임
+    new IntersectionObserver((en) => { visible = en[0].isIntersecting; updateMotion(); }, { threshold: 0.25 }).observe(stage);
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { measureList(); if (idx === 1) fitPay(); }, 120); });
+    if (listImg) listImg.addEventListener('load', measureList);
+    if (payCard) $$('img', payCard).forEach((im) => im.addEventListener('load', fitPay));
+    show(0);
   }
 
   /* ---------- 03 가격 슬라이더 (설명용 예시) ---------- */

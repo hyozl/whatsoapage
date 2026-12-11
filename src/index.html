@@ -89,43 +89,75 @@
           <p class="sec-desc">언제 어디서든, 보고 싶은 공연을<br class="mo" /> 바로 관람할 수 있어요<br />아쉽게 놓친 공연도<br class="mo" /> 영상으로 다시 만나보세요</p>
         </header>
 
-        <div class="step-player" data-step-player>
-          <div class="devices">
-            <div class="laptop">
-              <div class="laptop-lid"><div class="laptop-screen">
-                <img data-step-img="pc" src="assets/img/watch-pc.jpg" alt="오아라이브 관람하기 화면" loading="lazy" />
-              </div></div>
-              <div class="laptop-base"></div>
+        <!-- 관람 단계 시연: 모니터 프레임은 고정, 안쪽 화면만 STEP에 따라 바뀌어요 (자동으로 넘어가지 않음)
+             STEP 01 실제 작품 목록(oalive.kr/watch 캡처)이 천천히 스크롤 · STEP 02 실제 작품 상세 + 결제창 · STEP 03 공연 영상 재생 -->
+        <div class="ws" data-ws>
+          <div class="ws-stage" data-ws-stage>
+            <button type="button" class="ws-arrow ws-prev" data-ws-prev aria-label="이전 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="ws-monitor">
+              <div class="ws-screen" data-ws-screen>
+                <!-- STEP 01: 작품 목록 (PC 목록 / 모바일 목록) -->
+                <div class="ws-pane is-on" id="ws-pane-0" role="tabpanel" aria-labelledby="ws-tab-0" data-ws-pane="0">
+                  <div class="ws-list" data-ws-list>
+                    <picture>
+                      <source media="(max-width: 767px)" srcset="assets/img/step1-list-mo.jpg" width="700" height="2124" />
+                      <img src="assets/img/step1-list-pc.jpg" width="1600" height="2089" alt="오아라이브 관람하기 작품 목록 화면: 연극, 뮤지컬, 무용, 오아플러스 등 여러 장르의 작품 포스터와 작품명" loading="lazy" decoding="async" />
+                    </picture>
+                  </div>
+                  <button type="button" class="ws-motion" data-ws-motion aria-label="작품 목록 자동 스크롤 일시정지" aria-pressed="false">
+                    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+                  </button>
+                </div>
+                <!-- STEP 02: 작품 상세(배경, 흐리게) + 결제창 (실제 결제창을 다시 그린 시연용 화면 · 누를 수 없음 · 보유 와우 등 개인 정보 없음) -->
+                <div class="ws-pane" id="ws-pane-1" role="tabpanel" aria-labelledby="ws-tab-1" data-ws-pane="1" aria-hidden="true" inert>
+                  <img class="ws-detail" src="assets/img/step2-detail-bg.jpg" width="1600" height="920" alt="" loading="lazy" decoding="async" />
+                  <div class="ws-dim"></div>
+                  <div class="ws-pay" data-ws-pay role="img" aria-label="결제창: 연극 당신은 아들을 모른다, VOD 구매 후 8일 간, 콘텐츠 가격 15 WoW, 사용할 와우 15 WoW, 15WoW 사용하고 관람하기 버튼">
+                    <div class="ws-pay-card" aria-hidden="true">
+                      <img class="ws-pay-poster" src="assets/img/step2-poster.jpg" width="960" height="540" alt="" loading="lazy" decoding="async" />
+                      <div class="ws-pay-meta"><span class="ws-pay-vod">VOD</span><span>구매 후 8일 간</span></div>
+                      <b class="ws-pay-title">연극 &lt;당신은 아들을 모른다&gt;</b>
+                      <div class="ws-pay-cut"></div>
+                      <span class="ws-pay-label">콘텐츠 가격</span>
+                      <div class="ws-pay-price"><span class="ws-pay-step">−</span><b>15</b><span class="ws-pay-step">+</span><em>WoW</em></div>
+                      <p class="ws-pay-note">내가 원하는 가격으로 구매할 수 있어요! (<span>15 WoW~</span>)</p>
+                      <div class="ws-pay-box">
+                        <div class="ws-pay-row"><b>필요한 와우</b><span class="ws-pay-need">0 WoW <i></i></span></div>
+                        <div class="ws-pay-row ws-pay-use"><span>사용할 와우</span><span><u>15</u> WoW</span></div>
+                      </div>
+                      <div class="ws-pay-btn">15WoW 사용하고 관람하기</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- STEP 03: 공연 영상 재생 (맨 위 영상과 같은 파일을 따로 재생 · 다른 구간부터) -->
+                <div class="ws-pane ws-pane-play" id="ws-pane-2" role="tabpanel" aria-labelledby="ws-tab-2" data-ws-pane="2" aria-hidden="true" inert>
+                  <video class="ws-video" data-ws-video src="assets/video/hero.mp4" poster="assets/video/hero.jpg" muted loop playsinline preload="metadata" aria-label="오아라이브 공연 영상 재생 화면"></video>
+                  <div class="ws-player">
+                    <button type="button" class="ws-pl-btn" data-ws-play aria-label="영상 재생">
+                      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
+                      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                    </button>
+                    <span class="ws-time" data-ws-time>0:00 / 0:00</span>
+                    <input class="ws-seek" data-ws-seek type="range" min="0" max="1000" value="0" step="1" aria-label="재생 위치" />
+                    <button type="button" class="ws-pl-btn" data-ws-mute aria-label="소리 켜기" aria-pressed="true">
+                      <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l4.5 5M20.5 9.5l-4.5 5"/></svg>
+                      <svg class="i-sound" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.5 7a7.5 7.5 0 0 1 0 10"/></svg>
+                    </button>
+                    <button type="button" class="ws-pl-btn" data-ws-full aria-label="전체화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <!-- 넘겨볼 수 있다는 표시: 이전·다음 화살표 (누르면 STEP 이동) -->
-            <button type="button" class="step-arrow step-prev" data-step-prev aria-label="이전 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="step-arrow step-next" data-step-next aria-label="다음 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="ws-arrow ws-next" data-ws-next aria-label="다음 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
-          <div class="step-tabs" role="tablist" aria-label="관람 단계">
-            <button type="button" class="is-on" data-step-go="0">STEP 01</button>
-            <button type="button" data-step-go="1">STEP 02</button>
-            <button type="button" data-step-go="2">STEP 03</button>
+          <div class="ws-steps" role="tablist" aria-label="관람 단계">
+            <button type="button" class="ws-step is-on" role="tab" id="ws-tab-0" aria-controls="ws-pane-0" aria-selected="true" tabindex="0" data-ws-go="0"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 01</span><strong>작품 선택하기</strong><span class="ws-desc">좋아하는 장르와 작품을 찾아봐요</span></button>
+            <button type="button" class="ws-step" role="tab" id="ws-tab-1" aria-controls="ws-pane-1" aria-selected="false" tabindex="-1" data-ws-go="1"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 02</span><strong>작품별로 결제하기</strong><span class="ws-desc">구독 없이, 보고 싶은 작품 하나만 결제해요</span></button>
+            <button type="button" class="ws-step" role="tab" id="ws-tab-2" aria-controls="ws-pane-2" aria-selected="false" tabindex="-1" data-ws-go="2"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 03</span><strong>재생하기</strong><span class="ws-desc">내가 원하는 장소에서, 원하는 시간에 관람해요</span></button>
           </div>
-          <ol class="steps">
-            <li class="step is-active" data-pc="assets/img/watch-pc.jpg">
-              <span class="step-bar"><i></i></span>
-              <span class="step-no en">STEP 01</span>
-              <strong>작품 선택하기</strong>
-              <p>좋아하는 장르와 작품을 찾아봐요</p>
-            </li>
-            <li class="step" data-pc="assets/img/detail-pc.jpg">
-              <span class="step-bar"><i></i></span>
-              <span class="step-no en">STEP 02</span>
-              <strong>작품별로 결제하기</strong>
-              <p>구독 없이, 보고 싶은 작품 하나만 결제해요</p>
-            </li>
-            <li class="step" data-pc="assets/img/play-pc.jpg">
-              <span class="step-bar"><i></i></span>
-              <span class="step-no en">STEP 03</span>
-              <strong>재생하기</strong>
-              <p>내가 원하는 장소에서, 원하는 시간에 관람해요</p>
-            </li>
-          </ol>
+          <!-- 모바일: 고른 STEP의 설명을 탭 아래 전체 너비로 -->
+          <p class="ws-desc-mo" data-ws-desc aria-hidden="true">좋아하는 장르와 작품을 찾아봐요</p>
         </div>
       </div>
     </section>
