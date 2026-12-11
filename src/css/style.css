@@ -1845,22 +1845,17 @@ h3.sec-title,.cats-head h3,.ending-screen h3,.sc-stmt h4,.sc-card h4.en { margin
 .faq-link .ico-link { font-size: 1em; vertical-align: -0.1em; margin-left: 2px; }
 
 /* ===== WoW 섹션: 결제 흐름 3칸 (TICKET → WOW → OA SIGN) ===== */
-.wow-flow { margin-top: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; }
-.wow-flow li { padding: 32px 24px; border-radius: 20px; background: #F7F7F7; text-align: center; }
-.wow-flow .en { display: block; font-family: "Ordinary Artist", var(--font, sans-serif); font-weight: 400; font-size: 40px; line-height: 1.1; color: #9450E7; }
-.wow-flow p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: #676767; }
-@media (max-width: 1000px) { .wow-flow { gap: 16px; } .wow-flow li { padding: 28px 16px; } .wow-flow .en { font-size: 34px; } }
-@media (max-width: 767px) {
-  .wow-flow { grid-template-columns: 1fr; gap: 12px; }
-  .wow-flow li { padding: 24px 20px; border-radius: 16px; }
-  .wow-flow .en { font-size: 32px; }
-  .wow-flow p { font-size: 15px; }
-}
+
+
+
+
+
+
 /* 예시 시안처럼: 칸 배경 없이 보라 손글씨 + 설명만 */
-.wow-flow li { background: none !important; padding: 0 !important; border-radius: 0 !important; }
-.wow-flow p { margin-top: 8px; color: #212121; }
-@media (max-width: 767px) { .wow-flow { gap: 28px; } }
-.wow-flow { max-width: 960px; margin-left: auto; margin-right: auto; }
+
+
+
+
 
 /* ===== 아티스트 페이지 개편: 모집 섹션 + 흐르는 썸네일 / 기능 2×2 ===== */
 #artist .art-deck { margin-top: 24px; }
@@ -1914,23 +1909,17 @@ h3.sec-title,.cats-head h3,.ending-screen h3,.sc-stmt h4,.sc-card h4.en { margin
 body.no-role .sec.ending { display: none; }
 
 /* ===== WoW 3칸 → 카드 (ORDINARY ARTIST 카드 구조, 연회색 테두리 · 안은 비움) ===== */
-.wow-flow.wf-cards { max-width: 1128px; align-items: center; gap: 24px; }
-.wow-flow .wf-card { position: relative; display: flex !important; flex-direction: column; align-items: center; text-align: center;
-  border: 1px solid #ececf1; border-radius: 24px !important; background: #fff !important; overflow: hidden; padding: 0 24px 36px !important; }
-.wf-top { display: block; width: calc(100% + 48px); margin: 0 -24px; aspect-ratio: 16 / 9; border-bottom: 1px solid #ececf1; background: none; }
-.wf-mid .wf-top { aspect-ratio: 16 / 9; }
-.wf-icon { width: 64px; height: 64px; margin-top: -32px; border-radius: 18px; background: #fff; border: 1px solid #ececf1; display: grid; place-items: center; position: relative; z-index: 1; flex: none; }
-.wf-icon img { width: 70%; height: 70%; object-fit: contain; }
-.wf-card .en { margin-top: 16px; }
-.wf-card p { margin-top: 8px; }
-@media (max-width: 1000px) { .wow-flow .wf-card { padding: 0 16px 28px !important; } .wf-top { width: calc(100% + 32px); margin: 0 -16px; } }
-@media (max-width: 767px) {
-  .wow-flow.wf-cards { gap: 16px; }
-  .wow-flow .wf-card { padding: 0 20px 28px !important; border-radius: 20px !important; }
-  .wf-top, .wf-mid .wf-top { width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 16 / 9; }
-  .wf-icon { width: 56px; height: 56px; margin-top: -28px; border-radius: 16px; }
-}
-.wow-flow.wf-cards { align-items: stretch; }
+
+
+
+
+
+
+
+
+
+
+
 
 /* ===== 6주 흐름: 따라 내려오는 그림(디졸브) + 스크롤로 그려지는 보라 손그림 선 + 아티스트 손그림 ===== */
 .wkf { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 96px; max-width: 1000px; margin: 56px auto 0; }
@@ -2029,12 +2018,12 @@ body.no-role .sec.ending { display: none; }
 .wkf-step .en-label, .wkf-step b { color: #9450E7; }
 
 /* WoW 카드: 영문 타이틀과 설명 사이 간격 넓힘 */
-.wow-flow .wf-card p { margin-top: 16px; }
-@media (max-width: 767px) { .wow-flow .wf-card p { margin-top: 12px; } }
+
+
 
 /* WoW 카드 상단 사진: 16:9 칸에 꽉 차게, 카드 모서리에 맞춰 둥글게 */
-.wf-top.wf-photo { position: relative; overflow: hidden; }
-.wf-top.wf-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
 
 /* 스크롤 등장 보완
    · 자주 묻는 질문 물음표: 제목과 함께 아래에서 떠오르기 (흔들림 없이)
@@ -2046,8 +2035,8 @@ body.no-role .sec.ending { display: none; }
 @media (prefers-reduced-motion: reduce) { .faq-q-illust.reveal { translate: none; scale: none; }  }
 
 /* WoW 카드: 가운데 아이콘 제거 → 사진과 영문 타이틀 사이 간격 */
-.wow-flow .wf-card .en { margin-top: 32px; }
-@media (max-width: 767px) { .wow-flow .wf-card .en { margin-top: 24px; } }
+
+
 
 /* 04 오뗌극장: 큰 썸네일 카드 4개 (PC·태블릿 2×2, 모바일 1열) */
 .oth { max-width: 960px; margin: 0 auto; }
@@ -2282,3 +2271,29 @@ body.no-role .sec.ending { display: none; }
   .ws-time { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .ws-pane, .ws-pane.is-on { transition: none; } }
+
+/* ==========================================================================
+   03 WoW: 대표 일러스트 + 정의 (#wow 안에서만 적용 · 정적인 소개 영역)
+   .wow-art 크기는 '실제로 보이는 그림' 기준. 원본 PNG는 투명 여백이 있어서
+   그림 영역(1149×718, 캔버스 1536×1024의 x 195 · y 211)만 보이게 맞춰 둬요.
+   여백 없이 자른 파일로 바꾸면 --wow-w 100% · --wow-x 0% · --wow-y 0% · --wow-ratio 를 새 비율로 바꾸면 돼요
+   ========================================================================== */
+#wow .wow-art { --wow-ratio: 1149 / 718; --wow-w: 133.68%; --wow-x: -16.97%; --wow-y: -29.39%;
+  position: relative; width: 100%; max-width: 400px; aspect-ratio: var(--wow-ratio); margin: 0 auto; }
+#wow .wow-art picture, #wow .wow-art img { display: block; }
+#wow .wow-art img { position: absolute; left: var(--wow-x); top: var(--wow-y); width: var(--wow-w); max-width: none; height: auto; object-fit: contain; }
+#wow .wow-def { margin-top: 40px; text-align: center; word-break: keep-all; }
+#wow .wow-def-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; color: var(--brand-color-black, #212121); }
+#wow .wow-def-title em { font-style: normal; color: var(--brand-color, #9450e7); }
+#wow .wow-def-desc { margin: .75em auto 0; font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--brand-color-low, #676767); }
+@media (max-width: 1000px) {
+  #wow .wow-art { max-width: 340px; }
+  #wow .wow-def { margin-top: 30px; }
+  #wow .wow-def-title { font-size: 20px; }
+}
+@media (max-width: 540px) {
+  #wow .wow-art { max-width: 240px; }
+  #wow .wow-def { margin-top: 24px; }
+  #wow .wow-def-title { font-size: 16px; }
+  #wow .wow-def-desc { margin-top: .6em; font-size: 15px; line-height: 1.65; }
+}

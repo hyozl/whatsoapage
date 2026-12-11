@@ -90,6 +90,8 @@ src/
 | 맨 위 영상 | `assets/video/` | `hero.mp4`(영상), `hero.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="hv-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
 | 첫 화면 제목 | `index.html` | `class="hv-title"` |
 | 관람 단계 화면 (STEP 01 목록 · 02 결제창 배경) | `assets/img/` | `step1-list-pc.jpg` · `step1-list-mo.jpg` · `step2-detail-bg.jpg` · `step2-poster.jpg` 같은 이름으로 덮어쓰기 |
+| WoW 대표 일러스트 | `assets/illust/` | `wow-main.webp` · `wow-main.png` 같은 이름으로 덮어쓰기 (투명 여백이 다른 파일이면 `style.css`의 `#wow .wow-art` 안 `--wow-*` 값 수정) |
+| WoW 설명 문구 | `index.html` | `class="wow-def"` |
 | 관람 단계 결제창 글자 | `index.html` | `class="ws-pay-card"` |
 | 첫 화면 두 번째 문구 (영상이 화면 가득 찬 뒤 나오는 글) | `index.html` | `class="hv-copy"` |
 | 첫 화면 움직임 타이밍 | `js/main.js` | `01 히어로` 검색 (`render()` 안의 `seg(p, 시작, 끝)` 값) |

@@ -170,13 +170,19 @@
           <p class="sec-desc">아티스트·관객과 함께 지속 가능한<br class="mo" /> 공연예술 시장을 만들어 나가요</p>
         </header>
 
-        <!-- 결제 흐름 3칸: TICKET → WOW → OA SIGN (카드 3장 같은 크기 · 위 이미지 칸은 비워 둠 · 연회색 테두리만) -->
-        <!-- 순서: WOW · TICKET · OA SIGN / WOW 칸: assets/illust/wow-ticket.svg · TICKET 칸: data-random-thumbs의 연극 썸네일 중 하나가 새로고침마다 랜덤 · OA SIGN 칸: assets/illust/oasign.jpg -->
-        <ul class="wow-flow wf-cards">
-          <li class="wf-card"><span class="wf-top wf-photo"><img src="assets/illust/wow-ticket.svg" alt="오아라이브 WoW 티켓 10 WoW" loading="lazy" /></span><b class="en">WOW</b><p>티켓 가격 외에, 추가로<br /> WoW를 후원할 수 있어요</p></li>
-          <li class="wf-card wf-mid"><span class="wf-top wf-photo" data-random-thumbs="/20260805/bcc3a50cae63af9b456b8c0bee176401,/20250305/73e512581980696d5c54019ab1f3930d,/20251020/8cd98e7e33ac44762d580b140b0098ea,/20250305/5ef9b99f213f6acfa5d176003173e331,/20260916/fad4a0804c0487f9f8d04b64734c1498,/20260916/fd828347e9f482593ff3ae59c5f46b18,/20251020/694b2f86b8786d25cf41fb14e202dfd5,/20241021/03a17f2f1df70d367379d86fd60a69c5,/20241014/2a080601be830e9ae13f18015379ee4d,/20250718/1d09bb8b87f67fc344a4013ad0288148,/20251020/2b7cf92ec839e3437139d5a13a0b59fa,/20251020/cf1048805685ef82e904d0e3e5e487b0"><img alt="" /></span><b class="en">TICKET</b><p>아티스트가 직접 정한<br /> 티켓 가격으로 결제해요</p></li>
-          <li class="wf-card"><span class="wf-top wf-photo"><img src="assets/illust/oasign.jpg" alt="정당한 콘텐츠 수익 배분의 시작, 오아사인" loading="lazy" /></span><b class="en">OA SIGN</b><p>결제·후원한 WoW는<br /> 아티스트에게 직접 정산돼요</p></li>
-        </ul>
+        <!-- WoW 대표 일러스트 + 정의 (정적인 소개 영역 · 카드 없음)
+             일러스트: assets/illust/wow-main.webp (원본 PNG: wow-main.png) · 투명 배경, 그림은 캔버스 가운데 75%×70%
+             .wow-art 크기는 '보이는 그림' 기준 (PC 400 · 태블릿 340 · 모바일 240px). 여백 없이 자른 파일로 바꾸면 CSS의 --wow-* 값만 고치면 돼요 -->
+        <figure class="wow-art">
+          <picture>
+            <source srcset="assets/illust/wow-main.webp" type="image/webp" />
+            <img src="assets/illust/wow-main.png" width="1536" height="1024" alt="WoW 동전과 양쪽의 공연 티켓, 하트가 그려진 WoW 대표 일러스트" loading="lazy" decoding="async" />
+          </picture>
+        </figure>
+        <div class="wow-def">
+          <h4 class="wow-def-title"><em>WoW</em>는 오아라이브의 전용 결제 수단이에요</h4>
+          <p class="wow-def-desc">아티스트가 직접 정한 가격으로 공연을 관람하고,<br class="pc" /> 좋아하는 아티스트에게 추가로 후원할 수 있어요<br /> 결제·후원한 WoW는 아티스트에게 직접 정산돼요</p>
+        </div>
       </div>
     </section>
 

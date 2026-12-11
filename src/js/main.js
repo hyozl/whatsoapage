@@ -26,7 +26,7 @@
   /* ---------- 스크롤 등장 (섹션 제목, 카드, 목록이 아래에서 떠오름) ---------- */
   if (!REDUCE) {
     const groups = [
-      '.sec-head > *', '.ws-steps', '.modes li', '.wow-flow li', '.playlist .pl-item',
+      '.sec-head > *', '.ws-steps', '.modes li', '.wow-art', '.wow-def', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
@@ -789,15 +789,3 @@
   if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(box);
 })();
 
-/* WoW 카드 TICKET 칸: 연극 썸네일 랜덤 */
-(function () {
-  document.querySelectorAll('[data-random-thumbs]').forEach((box) => {
-    const list = box.dataset.randomThumbs.split(',').map((x) => x.trim()).filter(Boolean);
-    const img = box.querySelector('img');
-    if (!list.length || !img) return;
-    img.addEventListener('load', () => img.classList.remove('is-missing'));
-    const p = list[Math.floor(Math.random() * list.length)];
-    img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
-    img.src = 'https://api.oalive.kr/files/image' + p;
-  });
-})();
