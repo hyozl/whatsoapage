@@ -2190,3 +2190,6 @@ body.no-role .sec.ending { display: none; }
   .hv.hv-static .hv-play { margin: 0 32px 12px 0; }
 }
 .hv-noVideo .hv-play { display: none; }
+
+/* 예외: 첫 화면 글씨는 모두 가운데 정렬 (타이틀 · 영상 위 흰색 카피) */
+.hv-title, .hv-copy { text-align: center; }
