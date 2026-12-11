@@ -154,10 +154,11 @@
     <section class="sec" id="curated">
       <div class="container">
         <!-- 오뗌극장 (당근 "사용자 이야기" 구조): 공개 테마 중 4개를 무작위로 골라요
-             PC: 오른쪽 사진이 화면에 고정되고, 왼쪽 테마 글을 내릴 때마다 사진이 그 테마로 바뀌어요
+             PC: 섹션이 화면에 고정되고, 스크롤한 만큼 다음 테마로 넘어가요 (글은 위로 사라지고 아래에서 올라옴 · 사진은 아래에서 밀고 올라옴)
              모바일: 테마마다 사진 → 글 순서로 쌓여요
              테마 설명은 main.js의 THEME_DESC에 테마 번호(oathemeNo)별로 적으면 나와요 -->
         <div class="ots" data-oatheme>
+          <div class="ots-pin">
           <div class="ots-copy">
             <header class="ots-head">
               <p class="ots-label">오뗌극장</p>
@@ -167,6 +168,7 @@
             <ol class="ots-list" data-ots-list></ol>
           </div>
           <div class="ots-media" aria-hidden="true"><div class="ots-frame" data-ots-frame></div></div>
+          </div>
         </div>
       </div>
     </section>

@@ -218,18 +218,18 @@
     const API = 'https://api.oalive.kr';
     const localThumb = (p) => 'assets/thumbs/' + String(p).replace(/^\//, '').replace(/\//g, '-') + '.jpg';
     const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    // API를 못 불러올 때 쓰는 테마 목록 (2026.12.04 기준, 공개 테마 전체)
-    const SNAPSHOT = [{"title": "ACC 온라인 극장", "thumbnailPath": "/20260305/e6399abc898c11964bd7172261497a5e"}, {"title": "제4회 대한민국 국제뮤지컬콩쿠르", "thumbnailPath": "/20261006/f39e0db17ea98cfe37269ef9d36e54bb"}, {"title": "숏폼 드라마 <채워지는 날들>", "thumbnailPath": "/20260114/d67ac6e84fe81cd0f55e66d8644e7858"}, {"title": "서울연극제", "thumbnailPath": "/20260918/2e9673876acd2bcce66c1e4ab5af9828"}, {"title": "동아 콩쿠르", "thumbnailPath": "/20240419/117e89daf14219b94d2e569a0c547e51"}, {"title": "제1회 부산프린지 페스티벌", "thumbnailPath": "/20260519/bcdbef0d7db7a0947337debca0553e70"}, {"title": "신진연극인페스티벌", "thumbnailPath": "/20260313/5aa6707a2580fdaf7572fc6a71ec38ce"}, {"title": "1번출구 연극제", "thumbnailPath": "/20250718/f7b943942eaefc6713e30c7e175afa04"}, {"title": "[OA Originals] 웹뮤지컬 ‘골드보이’", "thumbnailPath": "/20221104/0444672b44588b8758035bb6effd5626"}, {"title": "창무국제공연예술제", "thumbnailPath": "/20241206/48f8100a9416cad8716bdb4210795519"}, {"title": "서울세계무용축제", "thumbnailPath": "/20240419/79f09611bb430586ab7bab0690779646"}, {"title": "극공작소 마방진", "thumbnailPath": "/20240419/5ae4e70fed67c59254583574a51692fa"}, {"title": "브리즈 뮤지컬 컴퍼니", "thumbnailPath": "/20220124/1f62fe21642fe7a08e63100d2534fc75"}, {"title": "섬나비 여름 극장", "thumbnailPath": "/20260519/63dcfbc6b8e9cb3a26e8f6d0597744be"}, {"title": "오아라이브 페스티벌", "thumbnailPath": "/20241030/1f40efa8485cae30b649018cbf55c472"}, {"title": "아이엠컬처 10주년", "thumbnailPath": "/20241227/6ca43c5400d82982ea2ed01e3869e8b8"}, {"title": "주다컬쳐를 다 주다", "thumbnailPath": "/20250819/6a80827f2f2af2bf81f9c6ebce5d5f97"}];
+    // API를 못 불러올 때 쓰는 테마 목록 (2026.12.11 기준, 공개 테마 전체)
+    const SNAPSHOT = [{"oathemeNo": 14, "title": "ACC 온라인 극장", "titleEn": "ACC ONLINVE STAGE", "thumbnailPath": "/20260305/e6399abc898c11964bd7172261497a5e", "url": "/oatheme/ACC-온라인-극장"}, {"oathemeNo": 17, "title": "제4회 대한민국 국제뮤지컬콩쿠르", "titleEn": "4th Korea International Musical Concours", "thumbnailPath": "/20261006/f39e0db17ea98cfe37269ef9d36e54bb", "url": "/oatheme/제4회-대한민국-국제뮤지컬콩쿠르"}, {"oathemeNo": 13, "title": "숏폼 드라마 <채워지는 날들>", "titleEn": "Filling Days", "thumbnailPath": "/20260114/d67ac6e84fe81cd0f55e66d8644e7858", "url": "/oatheme/숏폼-드라마-채워지는-날들-"}, {"oathemeNo": 7, "title": "서울연극제", "titleEn": "Seoul Theater Festival", "thumbnailPath": "/20260918/2e9673876acd2bcce66c1e4ab5af9828", "url": "/oatheme/서울연극제"}, {"oathemeNo": 1, "title": "동아 콩쿠르", "titleEn": "DONG-A Competion", "thumbnailPath": "/20240419/117e89daf14219b94d2e569a0c547e51", "url": "/oatheme/동아-콩쿠르"}, {"oathemeNo": 16, "title": "제1회 부산프린지 페스티벌", "titleEn": "The 1st Busan Fringe Festival", "thumbnailPath": "/20260519/bcdbef0d7db7a0947337debca0553e70", "url": "/oatheme/제1회-부산프린지-페스티벌"}, {"oathemeNo": 15, "title": "섬나비 여름 극장", "titleEn": "sumnavi", "thumbnailPath": "/20260519/63dcfbc6b8e9cb3a26e8f6d0597744be", "url": "/oatheme/섬나비-여름-극장"}, {"oathemeNo": 6, "title": "신진연극인페스티벌", "titleEn": "New Artists Festival", "thumbnailPath": "/20260313/5aa6707a2580fdaf7572fc6a71ec38ce", "url": "/oatheme/신진연극인페스티벌"}, {"oathemeNo": 8, "title": "오아라이브 페스티벌", "titleEn": "OALIVE Festival", "thumbnailPath": "/20241030/1f40efa8485cae30b649018cbf55c472", "url": "/oatheme/오아라이브-페스티벌"}, {"oathemeNo": 10, "title": "아이엠컬처 10주년", "titleEn": "imculture 10th", "thumbnailPath": "/20241227/6ca43c5400d82982ea2ed01e3869e8b8", "url": "/oatheme/아이엠컬처-10주년"}, {"oathemeNo": 12, "title": "주다컬쳐를 다 주다", "titleEn": "JOO:DA.zip", "thumbnailPath": "/20250819/6a80827f2f2af2bf81f9c6ebce5d5f97", "url": "/oatheme/주다컬쳐를-다-주다"}, {"oathemeNo": 11, "title": "1번출구 연극제", "titleEn": "exit1 theater festival", "thumbnailPath": "/20250718/f7b943942eaefc6713e30c7e175afa04", "url": "/oatheme/1번출구-연극제"}, {"oathemeNo": 3, "title": "[OA Originals] 웹뮤지컬 ‘골드보이’", "titleEn": "[OA Originals] Web Musical ‘GOLD BOY’", "thumbnailPath": "/20221104/0444672b44588b8758035bb6effd5626", "url": "/oatheme/OA-Originals-웹뮤지컬-‘골드보이’"}, {"oathemeNo": 9, "title": "창무국제공연예술제", "titleEn": "ChangMu International Performing Arts Festival", "thumbnailPath": "/20241206/48f8100a9416cad8716bdb4210795519", "url": "/oatheme/창무국제공연예술제"}, {"oathemeNo": 5, "title": "서울세계무용축제", "titleEn": "SIDance", "thumbnailPath": "/20240419/79f09611bb430586ab7bab0690779646", "url": "/oatheme/서울세계무용축제"}, {"oathemeNo": 4, "title": "극공작소 마방진", "titleEn": "Playfactory Mabangzen", "thumbnailPath": "/20240419/5ae4e70fed67c59254583574a51692fa", "url": "/oatheme/극공작소-마방진"}, {"oathemeNo": 2, "title": "브리즈 뮤지컬 컴퍼니", "titleEn": "BREEZE the active musical team", "thumbnailPath": "/20220124/1f62fe21642fe7a08e63100d2534fc75", "url": "/oatheme/브리즈-뮤지컬-컴퍼니"}];
     const SNAP_THUMBS = new Set(SNAPSHOT.map((t) => t.thumbnailPath));
     // 테마 설명: 테마 번호(oathemeNo)별로 적어 두면 테마 이름 아래에 나와요 (비워 두면 영문 이름만)
     const THEME_DESC = {};
     const listEl = $('[data-ots-list]', themeList), frame = $('[data-ots-frame]', themeList);
     let items = [], shots = [], active = -1;
+    const pin = $('.ots-pin', themeList);
     const setActive = (i) => {
       if (i === active || i < 0) return;
       active = i;
       items.forEach((el, n) => el.classList.toggle('is-active', n === i));
-      shots.forEach((el, n) => el.classList.toggle('is-active', n === i));
     };
     const render = (list) => {
       const open = list.slice();
@@ -240,7 +240,7 @@
       const linkOf = (t) => 'https://oalive.kr' + (t.url ? encodeURI(decodeURI(t.url)) : '/oatheme');
       const shot = (t, cls) => '<div class="' + cls + '"><span class="ots-img" style="background-image:' + bgOf(t) + '"></span>' +
         '<span class="ots-chip">오뗌극장</span>' +
-        '<a class="ots-more" href="' + linkOf(t) + '" target="_blank" rel="noopener" tabindex="-1">테마 보러 가기 <span class="oa-ico ico-link" aria-hidden="true">\ue90b</span></a></div>';
+        '<a class="ots-more" href="' + linkOf(t) + '" target="_blank" rel="noopener">테마 보러 가기 <span class="oa-ico ico-link" aria-hidden="true">\ue90b</span></a></div>';
       listEl.innerHTML = pick.map((t) => {
         const title = esc(String(t.title).trim()), en = esc(String(t.titleEn || '').trim()), desc = THEME_DESC[t.oathemeNo];
         return '<li class="ots-item">' + shot(t, 'ots-shot ots-shot-mo') +
@@ -249,15 +249,54 @@
       }).join('');
       frame.innerHTML = pick.map((t) => shot(t, 'ots-shot')).join('');
       items = $$('.ots-item', listEl); shots = $$('.ots-shot', frame);
-      active = -1; update();
+      active = -1; layout(); update();
     };
-    // 테마 글이 화면 60% 높이를 지나 올라오면 그 테마로 바뀌어요 (PC에서 오른쪽 사진도 같이)
+    /* 당근 "사용자 이야기" 모션 (about.daangn.com에서 측정)
+       - 섹션이 화면에 고정된 동안 스크롤한 만큼 다음 테마로 넘어가요 (멈추면 그 자리에서 멈춤)
+       - 테마 하나당 스크롤 0.8화면: 0.25화면 머무르고 0.55화면 동안 넘어감
+       - 글: 나가는 글은 위로 48px 올라가며 사라지고, 들어오는 글은 아래 48px에서 올라오며 나타남
+       - 사진: 다음 사진이 아래에서 밀고 올라오고 지금 사진은 위로 밀려 나감 */
+    const PC = () => innerWidth > 1000;
+    const HOLD = 0.25, TRANS = 0.55, SEG = HOLD + TRANS;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const easeOut = (v) => 1 - Math.pow(1 - v, 3);
+    const layout = () => {
+      if (!PC() || items.length < 2) { themeList.style.height = ''; return; }
+      const vh = innerHeight, pinH = pin ? pin.offsetHeight : 0;
+      themeList.style.height = Math.round(pinH + vh * (HOLD + (items.length - 1) * SEG + HOLD)) + 'px';
+    };
     const update = () => {
       if (!items.length) return;
-      const line = innerHeight * 0.6; let cur = 0;
-      items.forEach((el, n) => { const t = $('.ots-txt', el); if (t && t.getBoundingClientRect().top < line) cur = n; });
-      setActive(cur);
+      if (!PC()) {
+        items.forEach((el) => { const t = $('.ots-txt', el); if (t) t.style.cssText = ''; });
+        shots.forEach((el) => { el.style.transform = ''; });
+        setActive(0);
+        return;
+      }
+      const vh = innerHeight, r = themeList.getBoundingClientRect(), pinTop = pin ? parseFloat(getComputedStyle(pin).top) || 0 : 0;
+      const s = Math.max(0, pinTop - r.top) / vh;                        // 고정된 뒤 스크롤한 양 (화면 단위)
+      const k = Math.min(items.length - 1, Math.max(0, Math.floor((s - HOLD) / SEG)));
+      const t = s < HOLD ? 0 : clamp((s - HOLD - k * SEG) / TRANS);        // 지금 넘어가는 정도 0~1 (k → k+1)
+      const last = items.length - 1;
+      items.forEach((el, n) => {
+        const box = $('.ots-txt', el); if (!box) return;
+        let o = 0, y = 48;
+        if (n < k) { o = 0; y = -48; }
+        else if (n === k) { const v = k === last ? 0 : clamp(t / 0.6); o = 1 - easeOut(v); y = -48 * v; }
+        else if (n === k + 1) { const v = easeOut(clamp((t - 0.25) / 0.75)); o = v; y = 48 * (1 - v); }
+        box.style.opacity = o.toFixed(3);
+        box.style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
+      });
+      shots.forEach((el, n) => {
+        let y = 100;
+        if (n < k) y = -100;
+        else if (n === k) y = k === last ? 0 : -100 * t;
+        else if (n === k + 1) y = 100 * (1 - t);
+        el.style.transform = 'translate3d(0,' + y.toFixed(2) + '%,0)';
+      });
+      setActive(t > 0.5 && k < last ? k + 1 : k);
     };
+    addEventListener('resize', () => { layout(); update(); });
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', update);
     // 먼저 내장 목록으로 바로 보여주고, API가 되면 최신 목록으로 바꿔요

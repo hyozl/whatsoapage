@@ -2220,3 +2220,23 @@ body.no-role .sec.ending { display: none; }
   .ots-link { font-size: 15px; margin-top: 12px; }
 }
 @media (max-width: 1000px) { .ots-shot-mo .ots-more { display: none; } }
+
+/* 04 오뗌극장 · 당근 "사용자 이야기" 모션 (PC 1001px~)
+   섹션이 화면에 고정되고 스크롤한 만큼 다음 테마로: 글은 같은 자리에서 위로 사라지고 아래에서 올라오고, 사진은 아래에서 밀고 올라와요 */
+@media (min-width: 1001px) {
+  .ots { display: block; gap: 0; }
+  .ots-pin { position: sticky; top: 100px; height: min(680px, calc(100vh - 140px)); display: flex; gap: 80px; }
+  .ots-copy { flex: 1 1 0; position: relative; min-width: 0; }
+  .ots-head { position: absolute; top: 0; left: 0; right: 0; padding-bottom: 0; }
+  .ots-list { position: absolute; inset: 0; }
+  .ots-item, .ots-item:last-child { position: absolute; inset: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+  .ots-item .ots-txt { max-width: 460px; margin-top: 120px; opacity: 0; transform: translate3d(0, 48px, 0); transition: none; will-change: opacity, transform; }
+  .ots-item.is-active { pointer-events: auto; }
+  .ots-txt h4 { font-size: 28px; line-height: 1.43; }
+  .ots-link { display: none; }
+  .ots-media { flex: 0 0 min(560px, 50%); position: relative; }
+  .ots-frame { position: absolute; inset: 0; top: 0; max-height: none; aspect-ratio: auto; border-radius: 24px; overflow: hidden; }
+  .ots-frame .ots-shot { opacity: 1; transform: translate3d(0, 100%, 0); transition: none; will-change: transform; }
+  .ots-frame .ots-shot:first-child { transform: none; }
+  .ots-frame .ots-img, .ots-shot.is-active .ots-img { transform: none; transition: none; }
+}
