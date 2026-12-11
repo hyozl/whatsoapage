@@ -2163,3 +2163,60 @@ body.no-role .sec.ending { display: none; }
   .devices .step-next { right: max(2px, calc(10.55% - 36px)); }
 }
 @media (max-width: 400px) { .devices .step-arrow { width: 28px; height: 28px; } .devices .step-arrow svg { width: 14px; height: 14px; } .devices .step-prev { left: 2px; } .devices .step-next { right: 2px; } }
+
+/* 04 오뗌극장: 당근 "사용자 이야기" 구조
+   PC(1001px~): 왼쪽 글이 스크롤되고 오른쪽 사진은 화면에 고정 → 가운데에 온 테마로 사진이 바뀜
+   ~1000px: 테마마다 사진 → 글 순서로 쌓임 */
+.ots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; text-align: left; }
+.ots-head { padding-bottom: 40px; }
+.ots-head .sec-title, .ots-head .sec-desc { text-align: left; }
+.ots-label { font-size: 16px; font-weight: 600; color: #9450E7; margin-bottom: 12px; }
+.ots-head .sec-title { margin-top: 0; }
+.ots-head .sec-desc { margin-top: 16px; }
+.ots-list { list-style: none; margin: 0; padding: 0; }
+.ots-item { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; }
+.ots-item:last-child { min-height: 64vh; }
+.ots-txt { opacity: .25; transition: opacity .5s ease; }
+.ots-item.is-active .ots-txt { opacity: 1; }
+.ots-en { font-size: 16px; color: #9450E7; margin-bottom: 8px; letter-spacing: .01em; }
+.ots-txt h4 { font-size: 24px; font-weight: 600; line-height: 1.4; word-break: keep-all; }
+.ots-desc { margin-top: 12px; font-size: 16px; line-height: 1.75; color: var(--g700); word-break: keep-all; }
+.ots-link { display: inline-flex; margin-top: 20px; font-size: 16px; font-weight: 600; color: #9450E7; text-decoration: none; }
+.ots-link::after { content: "\e90b"; font-family: "OrdinaryArtist-ico"; font-size: 1.4em; line-height: .8; margin-left: 4px; }
+.ots-media { position: relative; }
+.ots-frame { position: sticky; top: calc(50vh - min(272px, 36vh) + 36px); aspect-ratio: 1 / 1; max-height: min(544px, 72vh); margin-left: auto; border-radius: 24px; overflow: hidden; background: #f2f2f6; }
+.ots-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.ots-shot.is-active { opacity: 1; }
+.ots-img { position: absolute; inset: 0; background: #f2f2f6 center / cover no-repeat; transform: scale(1.04); transition: transform 1.2s ease; }
+.ots-shot.is-active .ots-img { transform: scale(1); }
+.ots-chip, .ots-more { position: absolute; bottom: 24px; z-index: 1; display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 22px; background: rgba(33, 33, 33, .45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font-size: 16px; text-decoration: none; }
+.ots-chip { left: 24px; }
+.ots-more { right: 24px; pointer-events: auto; }
+.ots-more .ico-link { font-size: 1.5em; line-height: 1; margin-left: 4px; }
+.ots-shot:not(.is-active) .ots-more { pointer-events: none; }
+.ots-shot-mo { display: none; }
+@media (max-width: 1000px) {
+  .ots { grid-template-columns: 1fr; gap: 0; }
+  .ots-media { display: none; }
+  .ots-head { padding-bottom: 32px; }
+  .ots-item, .ots-item:last-child { min-height: 0; display: block; }
+  .ots-item + .ots-item { margin-top: 48px; }
+  .ots-txt { opacity: 1; margin-top: 20px; }
+  .ots-shot-mo { display: block; position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; opacity: 1; }
+  .ots-shot-mo .ots-img { transform: none; }
+}
+@media (max-width: 767px) {
+  .ots-label { font-size: 15px; margin-bottom: 8px; }
+  .ots-head { padding-bottom: 24px; }
+  .ots-head .sec-desc { margin-top: 12px; }
+  .ots-item + .ots-item { margin-top: 40px; }
+  .ots-shot-mo { border-radius: 16px; }
+  .ots-chip, .ots-more { bottom: 12px; height: 32px; padding: 0 12px; border-radius: 16px; font-size: 13px; }
+  .ots-chip { left: 12px; } .ots-more { right: 12px; }
+  .ots-en { font-size: 14px; margin-bottom: 6px; }
+  .ots-txt { margin-top: 16px; }
+  .ots-txt h4 { font-size: 18px; }
+  .ots-desc { font-size: 15px; }
+  .ots-link { font-size: 15px; margin-top: 12px; }
+}
+@media (max-width: 1000px) { .ots-shot-mo .ots-more { display: none; } }

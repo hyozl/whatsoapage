@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.curation .laptop', '.devices', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.oth-grid', '.oth-go', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.step-tabs', '.cats-head > *', '.art-cta > *',
+      '.cat-grid > li', '.ots-head > *', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.step-tabs', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -212,7 +212,7 @@
     }
   }
 
-  /* ---------- 04 오뗌극장: 테마 3개를 무작위로 불러와 정사각형 카드 한 줄로 ---------- */
+  /* ---------- 04 오뗌극장: 테마 4개 무작위 · 내릴 때마다 다음 테마 (당근 사용자 이야기 구조) ---------- */
   const themeList = $('[data-oatheme]');
   if (themeList) {
     const API = 'https://api.oalive.kr';
@@ -221,18 +221,45 @@
     // API를 못 불러올 때 쓰는 테마 목록 (2026.12.04 기준, 공개 테마 전체)
     const SNAPSHOT = [{"title": "ACC 온라인 극장", "thumbnailPath": "/20260305/e6399abc898c11964bd7172261497a5e"}, {"title": "제4회 대한민국 국제뮤지컬콩쿠르", "thumbnailPath": "/20261006/f39e0db17ea98cfe37269ef9d36e54bb"}, {"title": "숏폼 드라마 <채워지는 날들>", "thumbnailPath": "/20260114/d67ac6e84fe81cd0f55e66d8644e7858"}, {"title": "서울연극제", "thumbnailPath": "/20260918/2e9673876acd2bcce66c1e4ab5af9828"}, {"title": "동아 콩쿠르", "thumbnailPath": "/20240419/117e89daf14219b94d2e569a0c547e51"}, {"title": "제1회 부산프린지 페스티벌", "thumbnailPath": "/20260519/bcdbef0d7db7a0947337debca0553e70"}, {"title": "신진연극인페스티벌", "thumbnailPath": "/20260313/5aa6707a2580fdaf7572fc6a71ec38ce"}, {"title": "1번출구 연극제", "thumbnailPath": "/20250718/f7b943942eaefc6713e30c7e175afa04"}, {"title": "[OA Originals] 웹뮤지컬 ‘골드보이’", "thumbnailPath": "/20221104/0444672b44588b8758035bb6effd5626"}, {"title": "창무국제공연예술제", "thumbnailPath": "/20241206/48f8100a9416cad8716bdb4210795519"}, {"title": "서울세계무용축제", "thumbnailPath": "/20240419/79f09611bb430586ab7bab0690779646"}, {"title": "극공작소 마방진", "thumbnailPath": "/20240419/5ae4e70fed67c59254583574a51692fa"}, {"title": "브리즈 뮤지컬 컴퍼니", "thumbnailPath": "/20220124/1f62fe21642fe7a08e63100d2534fc75"}, {"title": "섬나비 여름 극장", "thumbnailPath": "/20260519/63dcfbc6b8e9cb3a26e8f6d0597744be"}, {"title": "오아라이브 페스티벌", "thumbnailPath": "/20241030/1f40efa8485cae30b649018cbf55c472"}, {"title": "아이엠컬처 10주년", "thumbnailPath": "/20241227/6ca43c5400d82982ea2ed01e3869e8b8"}, {"title": "주다컬쳐를 다 주다", "thumbnailPath": "/20250819/6a80827f2f2af2bf81f9c6ebce5d5f97"}];
     const SNAP_THUMBS = new Set(SNAPSHOT.map((t) => t.thumbnailPath));
+    // 테마 설명: 테마 번호(oathemeNo)별로 적어 두면 테마 이름 아래에 나와요 (비워 두면 영문 이름만)
+    const THEME_DESC = {};
+    const listEl = $('[data-ots-list]', themeList), frame = $('[data-ots-frame]', themeList);
+    let items = [], shots = [], active = -1;
+    const setActive = (i) => {
+      if (i === active || i < 0) return;
+      active = i;
+      items.forEach((el, n) => el.classList.toggle('is-active', n === i));
+      shots.forEach((el, n) => el.classList.toggle('is-active', n === i));
+    };
     const render = (list) => {
       const open = list.slice();
       for (let k = open.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [open[k], open[r]] = [open[r], open[k]]; }
-      const pick = open.slice(0, 3);
-      if (!pick.length) return;
-      themeList.innerHTML = pick.map((t) => {
-        // 내장 목록에 있는 테마는 저장해 둔 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
-        const bg = t.thumbnailPath ? "url('" + API + '/files/image' + t.thumbnailPath + "')" + (SNAP_THUMBS.has(t.thumbnailPath) ? ", url('" + localThumb(t.thumbnailPath) + "')" : '') : '';
-        return '<div class="oth-card"><span class="oth-thumb"' + (bg ? ' style="background-image:' + bg + '"' : '') + '></span>' +
-          '<b class="oth-title">' + esc(String(t.title).trim()) + '</b></div>';
+      const pick = open.slice(0, 4);
+      if (!pick.length || !listEl || !frame) return;
+      const bgOf = (t) => t.thumbnailPath ? "url('" + API + '/files/image' + t.thumbnailPath + "')" + (SNAP_THUMBS.has(t.thumbnailPath) ? ", url('" + localThumb(t.thumbnailPath) + "')" : '') : '';
+      const linkOf = (t) => 'https://oalive.kr' + (t.url ? encodeURI(decodeURI(t.url)) : '/oatheme');
+      const shot = (t, cls) => '<div class="' + cls + '"><span class="ots-img" style="background-image:' + bgOf(t) + '"></span>' +
+        '<span class="ots-chip">오뗌극장</span>' +
+        '<a class="ots-more" href="' + linkOf(t) + '" target="_blank" rel="noopener" tabindex="-1">테마 보러 가기 <span class="oa-ico ico-link" aria-hidden="true">\ue90b</span></a></div>';
+      listEl.innerHTML = pick.map((t) => {
+        const title = esc(String(t.title).trim()), en = esc(String(t.titleEn || '').trim()), desc = THEME_DESC[t.oathemeNo];
+        return '<li class="ots-item">' + shot(t, 'ots-shot ots-shot-mo') +
+          '<div class="ots-txt">' + (en ? '<p class="ots-en">' + en + '</p>' : '') + '<h4>' + title + '</h4>' + (desc ? '<p class="ots-desc">' + esc(desc) + '</p>' : '') +
+          '<a class="ots-link" href="' + linkOf(t) + '" target="_blank" rel="noopener">테마 보러 가기</a></div></li>';
       }).join('');
+      frame.innerHTML = pick.map((t) => shot(t, 'ots-shot')).join('');
+      items = $$('.ots-item', listEl); shots = $$('.ots-shot', frame);
+      active = -1; update();
     };
+    // 테마 글이 화면 60% 높이를 지나 올라오면 그 테마로 바뀌어요 (PC에서 오른쪽 사진도 같이)
+    const update = () => {
+      if (!items.length) return;
+      const line = innerHeight * 0.6; let cur = 0;
+      items.forEach((el, n) => { const t = $('.ots-txt', el); if (t && t.getBoundingClientRect().top < line) cur = n; });
+      setActive(cur);
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
     // 먼저 내장 목록으로 바로 보여주고, API가 되면 최신 목록으로 바꿔요
     render(SNAPSHOT);
     fetch(API + '/oatheme')

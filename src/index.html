@@ -153,18 +153,20 @@
     <!-- ===== 04 CURATED BY OA ===== -->
     <section class="sec" id="curated">
       <div class="container">
-        <header class="sec-head">
-          <h3 class="sec-title">작품을 고르기 어렵다면?<br class="mo" /> 오아가 골라드려요</h3>
-          <p class="sec-desc">오뗌극장에서<br class="mo" /> 인간지능의 매력에 빠져보세요</p>
-        </header>
-        <!-- 오뗌극장: api.oalive.kr/oatheme 에서 공개된 테마 3개를 무작위로 불러와 정사각형 썸네일 카드 한 줄로 보여줘요 (판매가 끝난 테마도 포함, 실패하면 내장 목록) -->
-        <div class="oth">
-          <div class="oth-grid" data-oatheme>
-              <div class="oth-card"><span class="oth-thumb"></span><b class="oth-title">오뗌극장 테마</b></div>
-              <div class="oth-card"><span class="oth-thumb"></span><b class="oth-title">오뗌극장 테마</b></div>
-              <div class="oth-card"><span class="oth-thumb"></span><b class="oth-title">오뗌극장 테마</b></div>
+        <!-- 오뗌극장 (당근 "사용자 이야기" 구조): 공개 테마 중 4개를 무작위로 골라요
+             PC: 오른쪽 사진이 화면에 고정되고, 왼쪽 테마 글을 내릴 때마다 사진이 그 테마로 바뀌어요
+             모바일: 테마마다 사진 → 글 순서로 쌓여요
+             테마 설명은 main.js의 THEME_DESC에 테마 번호(oathemeNo)별로 적으면 나와요 -->
+        <div class="ots" data-oatheme>
+          <div class="ots-copy">
+            <header class="ots-head">
+              <p class="ots-label">오뗌극장</p>
+              <h3 class="sec-title">작품을 고르기 어렵다면?<br /> 오아가 골라드려요</h3>
+              <p class="sec-desc">오뗌극장에서 인간지능의 매력에 빠져보세요</p>
+            </header>
+            <ol class="ots-list" data-ots-list></ol>
           </div>
-          <a class="btn btn-white oth-go" href="https://oalive.kr/oatheme" target="_blank" rel="noopener">오뗌극장 바로가기</a>
+          <div class="ots-media" aria-hidden="true"><div class="ots-frame" data-ots-frame></div></div>
         </div>
       </div>
     </section>
