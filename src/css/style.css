@@ -2130,3 +2130,10 @@ body.no-role .sec.ending { display: none; }
   .oth-title { margin-top: 12px; font-size: 16px; }
   .oth-go { margin-top: 32px; }
 }
+
+/* 04 오뗌극장: 정사각형 썸네일 3개 한 줄 (PC·모바일 같은 배치) */
+.oth { max-width: 960px; }
+.oth-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.oth-thumb { aspect-ratio: 1 / 1; }
+@media (max-width: 1000px) { .oth-grid { gap: 20px; } }
+@media (max-width: 767px) { .oth-grid { gap: 10px; } .oth-thumb { border-radius: 12px; } .oth-title { margin-top: 8px; font-size: 14px; } }

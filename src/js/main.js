@@ -209,7 +209,7 @@
     }
   }
 
-  /* ---------- 04 오뗌극장: 테마 4개를 무작위로 불러와 큰 썸네일 카드로 ---------- */
+  /* ---------- 04 오뗌극장: 테마 3개를 무작위로 불러와 정사각형 카드 한 줄로 ---------- */
   const themeList = $('[data-oatheme]');
   if (themeList) {
     const API = 'https://api.oalive.kr';
@@ -221,7 +221,7 @@
     const render = (list) => {
       const open = list.slice();
       for (let k = open.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [open[k], open[r]] = [open[r], open[k]]; }
-      const pick = open.slice(0, 4);
+      const pick = open.slice(0, 3);
       if (!pick.length) return;
       themeList.innerHTML = pick.map((t) => {
         // 내장 목록에 있는 테마는 저장해 둔 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
