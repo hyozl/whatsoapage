@@ -2141,3 +2141,25 @@ body.no-role .sec.ending { display: none; }
 /* 02 관람 단계: 휴대폰 목업 제거 → PC 화면만 가운데 */
 .devices .laptop { left: 17% !important; right: auto; }
 @media (max-width: 767px) { .devices .laptop { left: 10.55% !important; } }
+
+/* 02 관람 단계: 넘겨볼 수 있다는 표시 · PC 화면 양옆 이전/다음 화살표 */
+.devices .step-arrow { position: absolute; top: 50%; translate: 0 -50%; z-index: 3; width: 56px; height: 56px; border-radius: 50%; background: #fff; border: 1px solid #ececf1; box-shadow: 0 8px 24px rgba(30, 20, 60, .08); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .2s, border-color .2s, scale .2s; }
+.devices .step-arrow svg { width: 24px; height: 24px; fill: none; stroke: #9450E7; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.devices .step-prev { left: calc(17% - 104px); }
+.devices .step-next { right: calc(17% - 104px); }
+.devices .step-arrow:hover { background: #f6f0fd; border-color: #d9c4f7; scale: 1.06; }
+.devices .step-arrow:focus-visible { outline: 2px solid #9450E7; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .devices .step-next svg { animation: stepNudge 2.4s ease-in-out infinite; }
+  .devices .step-prev svg { animation: stepNudgeL 2.4s ease-in-out infinite; }
+}
+@keyframes stepNudge { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 4px 0; } }
+@keyframes stepNudgeL { 0%, 60%, 100% { translate: 0 0; } 30% { translate: -4px 0; } }
+@media (max-width: 1000px) { .devices .step-arrow { width: 44px; height: 44px; } .devices .step-arrow svg { width: 20px; height: 20px; } .devices .step-prev { left: calc(17% - 60px); } .devices .step-next { right: calc(17% - 60px); } }
+@media (max-width: 767px) {
+  .devices .step-arrow { width: 32px; height: 32px; box-shadow: 0 4px 12px rgba(30, 20, 60, .08); }
+  .devices .step-arrow svg { width: 16px; height: 16px; stroke-width: 2.6; }
+  .devices .step-prev { left: max(2px, calc(10.55% - 36px)); }
+  .devices .step-next { right: max(2px, calc(10.55% - 36px)); }
+}
+@media (max-width: 400px) { .devices .step-arrow { width: 28px; height: 28px; } .devices .step-arrow svg { width: 14px; height: 14px; } .devices .step-prev { left: 2px; } .devices .step-next { right: 2px; } }

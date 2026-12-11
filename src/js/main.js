@@ -154,6 +154,9 @@
       s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(n); } });
     });
     tabs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.stepGo)));
+    const prevBtn = $('[data-step-prev]', player), nextBtn = $('[data-step-next]', player);
+    if (prevBtn) prevBtn.addEventListener('click', () => go(idx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => go(idx + 1));
     // 모바일: 좌우로 밀어서 단계 이동
     let x0 = null;
     player.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
