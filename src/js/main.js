@@ -492,22 +492,30 @@
 /* ---------- 01 히어로: 당근식 첫 화면 (스크롤하면 영상이 화면 가득, 문구 등장) ---------- */
 (() => {
   /* ---------- 01 히어로: 스크롤하면 영상이 화면 가득 (당근 회사소개 첫 화면 방식) ----------
-     구조: .hv-track(스크롤 길이) > .hv-pin(sticky, 메뉴바 아래 한 화면) > 타이틀 · 영상 레이어 · 두 번째 카피
+     구조: .hv-track(스크롤 길이) > .hv-pin(sticky, 메뉴바 아래 한 화면) > 영상 레이어 · 글 영역(.hv-text) · 재생 버튼
      - 영상 레이어(.hv-media)는 처음부터 고정 영역 전체 크기. 보이는 부분만 clip-path: inset()으로 넓혀요
-       (영상 크기·비율은 그대로라서 확대 중에 피사체가 튀거나 영상이 다시 재생되지 않아요)
-     - 처음 마스크: 타이틀 아래 · 컨테이너 좌우 여백 · 라운드 (실제 요소 위치로 계산, 리사이즈 때 다시 계산)
-     - 끝 마스크: inset(0px round 0px)
-     - 진행률 p(0~1) = 고정된 뒤 내린 거리 / 고정되는 동안 내릴 수 있는 거리
-       0~40% 타이틀이 위로 빠짐 · 0~75% 마스크가 줄어 화면 가득 · 40~75% 라운드 → 0
-       45~75% 어두운 막 · 60~85% 두 번째 카피 · 85~100% 그대로 유지 */
+     - 글 영역(.hv-text) 안에 타이틀과 두 번째 카피가 '같은 중심점'에 겹쳐 있어요.
+       글 영역 하나가 스크롤을 따라 처음 타이틀 자리 → 영상 영역(메뉴바 아래) 정중앙까지 translate3d로 내려와요
+     - 영상과 텍스트 모두 같은 진행률 p(0~1)를 써요
+       0~80% 글 영역이 아래로 이동 (처음엔 천천히, 영상과 겹치는 40% 무렵부터 본격적으로) → 80~100% 정중앙에 머묾
+       0~75% 영상 마스크가 줄어 화면 가득 · 40~75% 라운드 → 0
+       검정 → 흰색: 영상 안쪽에 흰 글을 한 벌 더 두어, 영상이 덮은 부분만 흰색 (글자 중간에서도 정확히) + 어두운 막 (가독성)
+       55~75% 타이틀이 사라지고 60~80% 두 번째 카피가 같은 자리에서 나타남 (둘 다 안 보이는 구간 없음) */
   const hero = document.querySelector('.hv');
   if (!hero) return;
   const track = hero.querySelector('.hv-track'), pin = hero.querySelector('.hv-pin');
-  const head = hero.querySelector('.hv-head'), title = hero.querySelector('.hv-title');
+  const text = hero.querySelector('.hv-text'), title = hero.querySelector('.hv-title');
   const media = hero.querySelector('.hv-media'), video = hero.querySelector('.hv-video');
   const dim = hero.querySelector('.hv-dim'), copy = hero.querySelector('.hv-copy');
   const play = hero.querySelector('.hv-play');
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
+  // 영상 안쪽 글 영역: 같은 글을 흰색으로 한 벌 더 만들어 영상 레이어 안에 넣어요 (화면낭독기에는 숨김)
+  // → 영상과 함께 clip-path로 잘려서, 영상이 덮은 부분만 흰색 / 덮지 않은 부분은 검정으로 보여요 (글자 중간에서도 정확히)
+  const textOn = text.cloneNode(true);
+  textOn.classList.add('hv-text--on'); textOn.setAttribute('aria-hidden', 'true');
+  textOn.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+  media.appendChild(textOn);
+  const titleOn = textOn.querySelector('.hv-title'), copyOn = textOn.querySelector('.hv-copy');
 
   // 영상 재생 / 일시정지 (스크롤과 따로 움직여요)
   if (play && video) {
@@ -526,45 +534,52 @@
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);   // 천천히 시작 → 천천히 끝
+  const easeIn = (t) => t * t * t;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  let start = 0, dist = 1, T0 = 0, S0 = 0, R0 = 24, pinH = 0, pinW = 0, ready = false;
+  const mix = (a, b, t) => a + (b - a) * t;
+  let start = 0, dist = 1, T0 = 0, S0 = 0, R0 = 24, C0 = 0, C1 = 0, TH = 0, CH = 0, ready = false;
 
   // 위치·크기는 여기서만 재요 (처음 · 리사이즈 · 글꼴 로드 후). 스크롤할 때는 계산만 해요
   const measure = () => {
     hero.classList.toggle('hv-static', REDUCE.matches);
-    if (REDUCE.matches) { media.style.clipPath = ''; ready = false; return; }
-    const hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 0;
-    pinH = pin.offsetHeight; pinW = pin.offsetWidth;
-    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-gap')) || 40;   // 타이틀 ↔ 영상 (Head gap 40/30/24)
-    T0 = head.offsetTop + head.offsetHeight + gap;                         // 영상 윗변: 타이틀 아래 + 간격
-    S0 = head.offsetLeft;                                                  // 영상 좌우: 공통 컨테이너와 같은 여백
-    R0 = pinW > 1000 ? 24 : 16;
-    const top = track.getBoundingClientRect().top + scrollY;
-    start = top - hdr;                                                     // 고정이 시작되는 스크롤 위치
-    dist = Math.max(1, track.offsetHeight - pinH);                         // 고정되는 동안 내릴 수 있는 거리
+    if (REDUCE.matches) { media.style.clipPath = ''; text.style.transform = ''; [title, copy].forEach((el) => { el.style.opacity = ''; el.style.visibility = ''; }); ready = false; return; }
+    const root = getComputedStyle(document.documentElement);
+    const hdr = parseFloat(root.getPropertyValue('--hdr')) || 0;
+    const pad = parseFloat(root.getPropertyValue('--standard-padding')) || 64;   // 타이틀 위 여백
+    const gap = parseFloat(root.getPropertyValue('--head-gap')) || 40;           // 타이틀 ↔ 영상 (Head gap 40/30/24)
+    const pinH = pin.offsetHeight;
+    TH = title.offsetHeight; CH = copy.offsetHeight;                              // 두 문구 높이 (서로 달라요)
+    C0 = pad + TH / 2;                                                            // 시작: 처음 타이틀의 중심
+    C1 = pinH / 2;                                                                // 끝: 메뉴바 아래 영상 영역의 정중앙
+    T0 = pad + TH + gap;                                                          // 영상 윗변: 타이틀 아래 + 간격
+    S0 = text.offsetLeft;                                                         // 영상 좌우: 공통 컨테이너 여백
+    R0 = pin.offsetWidth > 1000 ? 24 : 16;
+    start = track.getBoundingClientRect().top + scrollY - hdr;                    // 고정이 시작되는 스크롤 위치
+    dist = Math.max(1, track.offsetHeight - pinH);                                // 고정되는 동안 내릴 수 있는 거리
     ready = true;
   };
 
   const render = () => {
     if (!ready) return;
     const p = clamp((scrollY - start) / dist);
-    // 영상 마스크: 0~75% (위·좌우 여백이 줄어 화면 가득) / 라운드: 40~75%
+    // 영상 마스크: 0~75% / 라운드: 40~75%
     const m = ease(seg(p, 0, 0.75));
     const r = R0 * (1 - seg(p, 0.40, 0.75));
-    const t = T0 * (1 - m), sd = S0 * (1 - m);
-    media.style.clipPath = 'inset(' + t.toFixed(2) + 'px ' + sd.toFixed(2) + 'px ' + (-r).toFixed(2) + 'px round ' + r.toFixed(2) + 'px)';
-    // 타이틀: 0~40% 위로 올라가며 사라짐
-    const h = ease(seg(p, 0, 0.40));
-    head.style.opacity = (1 - h).toFixed(3);
-    head.style.transform = 'translate3d(0,' + (-32 * h).toFixed(2) + 'px,0)';
-    head.style.visibility = h >= 1 ? 'hidden' : '';
-    // 어두운 막: 45~75% (영상이 너무 어두워지지 않게 최대 0.4)
-    dim.style.opacity = (0.4 * ease(seg(p, 0.45, 0.75))).toFixed(3);
-    // 두 번째 카피: 60~85% (투명도 + 아래 16px에서 올라옴)
-    const c = easeOut(seg(p, 0.60, 0.85));
-    copy.style.opacity = c.toFixed(3);
-    copy.style.transform = 'translate3d(0,' + (16 * (1 - c)).toFixed(2) + 'px,0)';
-    copy.style.visibility = c <= 0 ? 'hidden' : 'visible';
+    const vTop = T0 * (1 - m), sd = S0 * (1 - m);
+    media.style.clipPath = 'inset(' + vTop.toFixed(2) + 'px ' + sd.toFixed(2) + 'px ' + (-r).toFixed(2) + 'px round ' + r.toFixed(2) + 'px)';
+    // 글 영역: 0~80% 동안 처음 타이틀 중심 → 영상 정중앙 (처음엔 천천히 → 40% 무렵부터 영상 안으로)
+    const k = seg(p, 0, 0.80);
+    const c = mix(C0, C1, k < 0.5 ? 0.5 * easeIn(k * 2) : 0.5 + 0.5 * easeOut((k - 0.5) * 2));
+    const tf = 'translate3d(0,' + c.toFixed(2) + 'px,0)';
+    text.style.transform = tf; textOn.style.transform = tf;
+    // 검정 → 흰색: 영상이 덮은 부분은 영상 안쪽 흰 글(textOn)이 보여요. cover = 타이틀이 영상에 덮인 정도
+    const cover = clamp((c + TH / 2 - vTop) / TH);
+    // 어두운 막: 글이 영상과 겹치는 만큼 (최대 0.4, 영상이 너무 어두워지지 않게)
+    dim.style.opacity = (0.4 * Math.max(clamp(cover * 2), ease(seg(p, 0.40, 0.65)))).toFixed(3);   // 글이 영상에 반쯤 걸치면 막이 다 깔려요
+    // 같은 중심점에서 교차: 타이틀 55~75% 사라짐 / 카피 60~80% 나타남 (겹치는 구간이 있어 빈 화면 없음)
+    const tOut = ease(seg(p, 0.55, 0.75)), cIn = ease(seg(p, 0.60, 0.80));
+    [title, titleOn].forEach((el) => { el.style.opacity = (1 - tOut).toFixed(3); el.style.visibility = tOut >= 1 ? 'hidden' : 'visible'; });
+    [copy, copyOn].forEach((el) => { el.style.opacity = cIn.toFixed(3); el.style.visibility = cIn <= 0 ? 'hidden' : 'visible'; });
     // 재생 버튼: 영상 오른쪽 아래 안쪽에 붙어 다녀요
     if (play) play.style.transform = 'translate3d(' + (-sd).toFixed(2) + 'px,0,0)';
   };
@@ -578,7 +593,6 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reflow);
   addEventListener('load', reflow);
   if (REDUCE.addEventListener) REDUCE.addEventListener('change', reflow);
-  // 탭으로 아래 내용이 열리고 닫히면 위치가 바뀌지 않지만, 혹시 몰라 다시 재요
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(reflow, 100); }).observe(document.body);
 })();
 

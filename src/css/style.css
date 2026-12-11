@@ -2137,13 +2137,10 @@ body.no-role .sec.ending { display: none; }
 .hv { position: relative; background: #fff; }
 .hv-track { position: relative; height: calc(205vh - var(--hdr, 76px)); }
 .hv-pin { position: sticky; top: var(--hdr, 76px); height: calc(100vh - var(--hdr, 76px)); height: calc(100svh - var(--hdr, 76px)); overflow: hidden; }
-.hv-head { position: absolute; left: 0; right: 0; top: var(--standard-padding); z-index: 1; will-change: opacity, transform; }
-.hv-title { margin: 0; font-size: 36px; font-weight: 600; line-height: 1.35; letter-spacing: -0.02em; color: var(--brand-color-black, #212121); text-align: left; word-break: keep-all; }
 .hv-media { position: absolute; inset: 0; z-index: 2; background: var(--brand-color-black, #212121); clip-path: inset(100% 0 0 0); will-change: clip-path; }
 .hv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 .hv-noVideo .hv-video { display: none; }
 .hv-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
-.hv-copy { position: absolute; left: 0; right: 0; top: var(--standard-padding); z-index: 3; margin: 0 auto; font-size: 36px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em; color: #fff; text-align: left; word-break: keep-all; opacity: 0; visibility: hidden; will-change: opacity, transform; }
 .hv-play { position: absolute; right: 24px; bottom: 24px; z-index: 4; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .4); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .hv-play svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .hv-play .i-play { fill: currentColor; stroke-width: 1.6; display: none; }
@@ -2179,17 +2176,29 @@ body.no-role .sec.ending { display: none; }
 /* 움직임 줄이기: 고정·확대 없이 타이틀 → 영상(카피 포함) → 탭 순서로 그대로 보여줘요 */
 .hv.hv-static .hv-track { height: auto; }
 .hv.hv-static .hv-pin { position: relative; top: 0; height: auto; overflow: visible; display: grid; grid-template-areas: "head" "media"; row-gap: var(--head-gap, 40px); padding: var(--standard-padding) 0; }
-.hv.hv-static .hv-head { grid-area: head; position: relative; top: 0; opacity: 1 !important; transform: none !important; visibility: visible !important; }
 .hv.hv-static .hv-media { grid-area: media; position: relative; inset: auto; width: calc(100% - var(--standard-padding) * 2); justify-self: center; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; clip-path: none !important; }
 .hv.hv-static .hv-dim { opacity: .4 !important; }
-.hv.hv-static .hv-copy { grid-area: media; position: relative; top: 0; align-self: start; justify-self: center; padding: 32px; box-sizing: border-box; opacity: 1 !important; visibility: visible !important; transform: none !important; }
 .hv.hv-static .hv-play { grid-area: media; position: relative; right: auto; bottom: auto; align-self: end; justify-self: end; margin: 0 calc(var(--standard-padding) + 16px) 16px 0; transform: none !important; }
 @media (max-width: 1000px) {
   .hv.hv-static .hv-media { width: calc(100% - 40px); border-radius: 16px; }
-  .hv.hv-static .hv-copy { padding: 20px; }
+
   .hv.hv-static .hv-play { margin: 0 32px 12px 0; }
 }
 .hv-noVideo .hv-play { display: none; }
 
-/* 예외: 첫 화면 글씨는 모두 가운데 정렬 (타이틀 · 영상 위 흰색 카피) */
-.hv-title, .hv-copy { text-align: center; }
+
+/* 01 히어로 글 영역: 타이틀과 두 번째 카피가 같은 중심점에 겹쳐 있고, JS가 글 영역(.hv-text)을 translate3d로
+   처음 타이틀 자리 → 영상 영역 정중앙까지 내려요. 글씨는 가운데 정렬 (예외) */
+.hv-text { position: absolute; left: 0; right: 0; top: 0; height: 0; margin: 0 auto; z-index: 1; pointer-events: none; will-change: transform; }
+/* 영상 레이어 안쪽의 흰 글 (JS가 복제): 영상과 같이 잘려서 덮인 부분만 흰색으로 보여요 */
+.hv-text--on { z-index: 2; }
+.hv-text--on .hv-title, .hv-text--on .hv-copy { color: #fff; }
+.hv-title, .hv-copy { position: absolute; left: 0; right: 0; top: 0; margin: 0; transform: translateY(-50%); font-size: 36px; font-weight: 600; letter-spacing: -0.02em; text-align: center; word-break: keep-all; will-change: opacity; }
+.hv-title { line-height: 1.35; color: var(--brand-color-black, #212121); }
+.hv-copy { line-height: 1.45; color: #fff; opacity: 0; visibility: hidden; }
+@media (max-width: 540px) { .hv-title, .hv-copy { font-size: 24px; } .hv-copy { line-height: 1.5; } }
+/* 움직임 줄이기: 글 영역을 풀어서 타이틀은 영상 위, 카피는 영상 위쪽 가운데에 그대로 */
+.hv.hv-static .hv-text { display: contents; }
+.hv.hv-static .hv-text--on { display: none; }
+.hv.hv-static .hv-title { grid-area: head; position: relative; transform: none; }
+.hv.hv-static .hv-copy { grid-area: media; position: relative; align-self: center; justify-self: center; transform: none; padding: 0 32px; opacity: 1 !important; visibility: visible !important; z-index: 3; }

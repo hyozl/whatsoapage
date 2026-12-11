@@ -48,20 +48,22 @@
     <!-- ===== 01 히어로 =====
          스크롤에 따라 영상이 화면 가득 커져요 (당근 회사소개 첫 화면 방식)
          - 영상 레이어는 처음부터 화면 크기로 깔려 있고, 보이는 영역만 clip-path: inset()으로 넓혀요
-         - 타이틀은 위로 빠지고 → 영상이 화면을 채운 뒤 두 번째 카피가 왼쪽 위에 나타나요
+         - 글 영역(타이틀 → 두 번째 카피)이 스크롤을 따라 위에서 영상 가운데까지 내려오고, 영상과 겹치면 흰색이 돼요
          - 영상이 끝나면 바로 아래 관객 / 아티스트 탭으로 이어져요 -->
     <section class="hv" id="hero" aria-labelledby="hv-title">
       <div class="hv-track">
         <div class="hv-pin">
-          <div class="hv-head container">
-            <h2 class="hv-title" id="hv-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
-          </div>
+
           <!-- 영상: 오아라이브 작품 하이라이트 (assets/video/hero.mp4) 소리 없이 자동 반복 재생 -->
           <div class="hv-media">
             <video class="hv-video" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
             <div class="hv-dim" aria-hidden="true"></div>
           </div>
-          <p class="hv-copy container">보고 싶은 공연을 선택해 바로 관람하고<br class="pc" /> WoW로 좋아하는 아티스트를 응원해요</p>
+          <!-- 글 영역: 타이틀과 두 번째 카피가 같은 중심점에 겹쳐 있고, 스크롤에 따라 함께 위 → 영상 가운데로 내려와요 -->
+          <div class="hv-text container">
+            <h2 class="hv-title" id="hv-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
+            <p class="hv-copy">보고 싶은 공연을 선택해 바로 관람하고<br class="pc" /> WoW로 좋아하는 아티스트를 응원해요</p>
+          </div>
           <button type="button" class="hv-play" aria-label="영상 일시정지" aria-pressed="false">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
