@@ -2137,3 +2137,7 @@ body.no-role .sec.ending { display: none; }
 .oth-thumb { aspect-ratio: 1 / 1; }
 @media (max-width: 1000px) { .oth-grid { gap: 20px; } }
 @media (max-width: 767px) { .oth-grid { gap: 10px; } .oth-thumb { border-radius: 12px; } .oth-title { margin-top: 8px; font-size: 14px; } }
+
+/* 02 관람 단계: 휴대폰 목업 제거 → PC 화면만 가운데 */
+.devices .laptop { left: 17% !important; right: auto; }
+@media (max-width: 767px) { .devices .laptop { left: 10.55% !important; } }

@@ -303,8 +303,8 @@ Figma **`자료 · 캡처`** 페이지의 캡처를 PNG로 내보내 아래 이�
 | STEP 1 작품 선택하기 | `watch-pc.jpg` ✅ | `watch-mobile.jpg` ✅ |
 | STEP 2 작품별로 결제하기 | `detail-pc.jpg` ✅ | `detail-mobile.jpg` ✅ |
 | STEP 3 어디서나 관람하기 | `play-pc.jpg` ✅ | `play-mobile.jpg` ✅ |
+- 지금은 휴대폰 목업을 빼고 PC 화면만 가운데에 보여줘요 (모바일 캡처 파일은 남겨 뒀지만 페이지에서는 안 써요)
 - 모바일 캡처는 브라우저 주소창을 잘라내고 폭 640px, PC 캡처는 노트북 화면 비율(1.74:1)로 잘라 폭 1400px로 넣었어요. PC 캡처 오른쪽 위 프로필 사진은 흐리게 처리했어요
-- "고르기 어렵다면" 노트북 화면은 따로 `oatheme-pc.png` / `oatheme-mobile.png` (오뗌극장 화면)을 써요
 
 ## 손그림 일러스트 (assets/illust)
 - `question.svg` 물음표: 관객·아티스트 자주 묻는 질문 제목 오른쪽 위 (흔들림 없음, 스크롤하면 제목과 함께 아래에서 떠오름)
