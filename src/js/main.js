@@ -400,22 +400,58 @@
     box.appendChild(img);
   });
 
-  /* ---------- 06 아티스트 모집: 영상 썸네일 두 줄이 계속 흘러요 (윗줄 왼쪽, 아랫줄 오른쪽) ---------- */
-  $$('.mq-row[data-thumbs]').forEach((row) => {
-    const list = row.dataset.thumbs.split(',').map((x) => x.trim()).filter(Boolean);
-    if (!list.length) return;
-    const track = document.createElement('div'); track.className = 'mq-track';
-    // 같은 목록을 두 번 이어 붙여서, 절반만큼 움직이면 처음과 똑같아져 끊김 없이 반복돼요
-    for (let k = 0; k < 2; k++) list.forEach((p) => {
-      const card = document.createElement('span'); card.className = 'mq-card';
-      const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
-      img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
-      img.src = 'https://api.oalive.kr/files/image' + p;
-      card.appendChild(img); track.appendChild(card);
+  /* ---------- 06 아티스트 모집: 영상 썸네일 두 줄이 계속 흘러요 (윗줄 ←, 아랫줄 →, 초당 25px) ----------
+     같은 목록을 두 번 이어 붙이고 한 묶음 길이만큼 움직이면 처음과 똑같아져서 끊김 없이 반복
+     이미지가 끝내 안 열리면 그 작품은 두 묶음에서 함께 빼서 빈 칸이 안 생기고 반복도 안 어긋나요 */
+  const mq = $('[data-mq]');
+  if (mq) {
+    const SPEED = 25; // px/s
+    const tracks = [];
+    $$('.mq-row[data-thumbs]', mq).forEach((row, r) => {
+      const list = row.dataset.thumbs.split(',').map((x) => x.trim()).filter(Boolean);
+      if (!list.length) return;
+      const track = document.createElement('div'); track.className = 'mq-track';
+      const pairs = list.map(() => []);
+      for (let k = 0; k < 2; k++) list.forEach((p, n) => {
+        const card = document.createElement('span'); card.className = 'mq-card';
+        const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
+        img.onload = () => card.classList.add('is-loaded');
+        img.onerror = () => {
+          if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; return; }
+          pairs[n].forEach((c) => c.remove()); fit();
+        };
+        img.src = 'https://api.oalive.kr/files/image' + p;
+        card.appendChild(img); track.appendChild(card); pairs[n].push(card);
+      });
+      row.appendChild(track);
+      tracks.push({ track, offset: r ? 0.43 : 0 }); // 두 줄의 시작 위치를 다르게
     });
-    track.style.animationDuration = (list.length * 10) + 's';   // 썸네일 1장당 10초: 두 줄 속도가 같게
-    row.appendChild(track);
-  });
+    // 한 묶음 길이(카드 수 × (너비+간격)) ÷ 25px = 한 바퀴 시간
+    // 패널이 처음 보일 때·창 크기가 바뀔 때 다시 계산하고, 지금 위치 비율은 그대로 이어가요
+    const fit = () => tracks.forEach((t) => {
+      const first = t.track.firstElementChild;
+      const w = first ? first.offsetWidth : 0; // 등장 효과의 확대·축소와 무관한 실제 너비
+      if (!w) return; // 숨겨진 탭
+      const gap = parseFloat(getComputedStyle(t.track).columnGap) || 0;
+      const dur = Math.max(1, ((t.track.children.length / 2) * (w + gap)) / SPEED);
+      const anim = t.track.getAnimations ? t.track.getAnimations()[0] : null;
+      if (t.dur && Math.abs(dur - t.dur) < 0.01 && anim) return;
+      const frac = (anim && t.dur && anim.currentTime != null) ? ((anim.currentTime / 1000) % t.dur) / t.dur : t.offset;
+      t.track.style.animationDuration = dur + 's';
+      const a2 = t.track.getAnimations ? t.track.getAnimations()[0] : null;
+      if (a2) a2.currentTime = frac * dur * 1000;
+      else t.track.style.animationDelay = (-frac * dur) + 's';
+      t.dur = dur;
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mq);
+    else { fit(); addEventListener('resize', fit); }
+    const tg = $('[data-mq-toggle]', mq);
+    if (tg) tg.addEventListener('click', () => {
+      const paused = mq.classList.toggle('is-paused');
+      tg.setAttribute('aria-pressed', String(paused));
+      tg.setAttribute('aria-label', paused ? '작품 썸네일 움직임 재생' : '작품 썸네일 움직임 일시정지');
+    });
+  }
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */
   const showcase = $('.showcase');

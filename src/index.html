@@ -288,16 +288,21 @@
           <h3 class="sec-title">오아라이브와 함께할<br class="mo" /> 아티스트를 찾습니다</h3>
           <p class="sec-desc">세상 모든 Ordinary Artist에게<br class="mo" /> 더 넓은 무대를 제공합니다<br />오아라이브에서<br class="mo" /> 더 많은 관객을 만나보세요</p>
         </header>
+        <div class="art-cta">
+          <!-- 아티스트 소개서: 구글 드라이브 폴더 (data-deck 링크 2곳). 버튼 모양은 관객 페이지 '오뗌극장 둘러보기'와 같음 -->
+          <a class="btn btn-primary art-deck" href="https://drive.google.com/drive/folders/1pdNZ5bohfqqxvVEWRRyovb0xwIfM5Ofa" data-deck target="_blank" rel="noopener">아티스트 소개서 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
+        </div>
       </div>
-      <!-- 영상 썸네일 두 줄: 윗줄은 왼쪽으로, 아랫줄은 오른쪽으로 계속 흘러요 (data-thumbs: 오아라이브 썸네일 경로, 쉼표로)
-           비율: 연극 60% · 뮤지컬(국제뮤지컬콩쿠르) 20% · 오아플러스 20%, 줄마다 10장씩 섞어 적었어요 (무료 공연은 넣지 않아요) -->
-      <div class="art-marquee" aria-hidden="true">
-        <div class="mq-row mq-left" data-thumbs="/20260805/bcc3a50cae63af9b456b8c0bee176401,/20261006/47ea637e0ce9e3449e8e0cbf6d770dc1,/20250305/73e512581980696d5c54019ab1f3930d,/20230413/5f3377b1837657fdbbf54ce69338def2,/20251020/8cd98e7e33ac44762d580b140b0098ea,/20250305/5ef9b99f213f6acfa5d176003173e331,/20261006/2daa136074943664ece2455bc77c55b4,/20260916/fad4a0804c0487f9f8d04b64734c1498,/20230413/30d51c8f01195f8124279d5716c00788,/20260916/fd828347e9f482593ff3ae59c5f46b18"></div>
-        <div class="mq-row mq-right" data-thumbs="/20251020/694b2f86b8786d25cf41fb14e202dfd5,/20230413/ad15f8392ac79271288eab5dd4c01db3,/20241021/03a17f2f1df70d367379d86fd60a69c5,/20261006/fd9fd063c120c501facae99eeb195c04,/20241014/2a080601be830e9ae13f18015379ee4d,/20250718/1d09bb8b87f67fc344a4013ad0288148,/20230413/8d2fd41b0d0606f76bc6e8da2ef5fdf9,/20251020/2b7cf92ec839e3437139d5a13a0b59fa,/20261006/8964e8d6a5d870bb1e9edf1e6276144c,/20251020/cf1048805685ef82e904d0e3e5e487b0"></div>
-      </div>
-      <div class="container art-cta">
-        <!-- 아티스트 소개서: 구글 드라이브 폴더 (data-deck 링크 2곳) -->
-        <a class="btn btn-primary btn-deck art-deck" href="https://drive.google.com/drive/folders/1pdNZ5bohfqqxvVEWRRyovb0xwIfM5Ofa" data-deck target="_blank" rel="noopener">아티스트 소개서 보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
+      <!-- 영상 썸네일 두 줄: 윗줄은 왼쪽으로, 아랫줄은 오른쪽으로 초당 25px씩 계속 흘러요 (data-thumbs: 오아라이브 썸네일 경로, 쉼표로)
+           비율: 연극 60% · 뮤지컬(국제뮤지컬콩쿠르) 20% · 오아플러스 20%, 줄마다 10장씩 서로 다른 작품 (무료 공연은 넣지 않아요)
+           마우스를 올리거나 아래 버튼에 키보드로 오면 멈춰요. 버튼으로 멈춤/재생 -->
+      <div class="art-marquee" data-mq>
+        <div class="mq-row mq-left" aria-hidden="true" data-thumbs="/20260805/bcc3a50cae63af9b456b8c0bee176401,/20261006/47ea637e0ce9e3449e8e0cbf6d770dc1,/20250305/73e512581980696d5c54019ab1f3930d,/20230413/5f3377b1837657fdbbf54ce69338def2,/20251020/8cd98e7e33ac44762d580b140b0098ea,/20250305/5ef9b99f213f6acfa5d176003173e331,/20261006/2daa136074943664ece2455bc77c55b4,/20260916/fad4a0804c0487f9f8d04b64734c1498,/20230413/30d51c8f01195f8124279d5716c00788,/20260916/fd828347e9f482593ff3ae59c5f46b18"></div>
+        <div class="mq-row mq-right" aria-hidden="true" data-thumbs="/20251020/694b2f86b8786d25cf41fb14e202dfd5,/20230413/ad15f8392ac79271288eab5dd4c01db3,/20241021/03a17f2f1df70d367379d86fd60a69c5,/20261006/fd9fd063c120c501facae99eeb195c04,/20241014/2a080601be830e9ae13f18015379ee4d,/20250718/1d09bb8b87f67fc344a4013ad0288148,/20230413/8d2fd41b0d0606f76bc6e8da2ef5fdf9,/20251020/2b7cf92ec839e3437139d5a13a0b59fa,/20261006/8964e8d6a5d870bb1e9edf1e6276144c,/20251020/cf1048805685ef82e904d0e3e5e487b0"></div>
+        <button type="button" class="mq-toggle" data-mq-toggle aria-pressed="false" aria-label="작품 썸네일 움직임 일시정지">
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
       </div>
     </section>
 

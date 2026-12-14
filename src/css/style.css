@@ -1818,23 +1818,6 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 
 
 /* ===== 아티스트 페이지 개편: 모집 섹션 + 흐르는 썸네일 / 기능 2×2 ===== */
-#artist .art-deck { margin-top: 24px; }
-.art-marquee { display: grid; gap: 16px; overflow: hidden; }
-.mq-row { overflow: hidden; }
-.mq-track { display: flex; gap: 16px; width: max-content; animation: mq-left 150s linear infinite; }
-.mq-right .mq-track { animation-name: mq-right; }
-.mq-card { flex: none; width: 480px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: #F7F7F7; }
-.mq-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@keyframes mq-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 8px)); } }
-@keyframes mq-right { from { transform: translateX(calc(-50% - 8px)); } to { transform: translateX(0); } }
-@media (max-width: 1000px) { .mq-card { width: 360px; border-radius: 20px; } }
-@media (max-width: 767px) {
-  .art-marquee, .mq-track { gap: 10px; }
-  .mq-card { width: 240px; border-radius: 16px; }
-  @keyframes mq-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
-  @keyframes mq-right { from { transform: translateX(calc(-50% - 5px)); } to { transform: translateX(0); } }
-}
-@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
 
 .feat-grid { max-width: 1120px; margin: 0 auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 48px; }
 .feat-grid li { display: flex; align-items: center; gap: 32px; text-align: left; }
@@ -1845,11 +1828,7 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 @media (max-width: 1000px) { .feat-grid { gap: 32px 24px; } .feat-grid li { gap: 20px; } .ft-img { width: 140px; border-radius: 24px; } .feat-grid h4 { font-size: 20px; } }
 @media (max-width: 767px) { .feat-grid { grid-template-columns: 1fr; gap: 20px; } .feat-grid li { gap: 16px; } .ft-img { width: 88px; border-radius: 18px; } }
 @media (max-width: 540px) { .feat-grid h4 { font-size: 16px; } .feat-grid p { font-size: 15px; } }
-/* 아티스트 모집: 버튼은 썸네일 아래 / 기능 칸에 손그림 아이콘 */
-#artist .art-deck { margin-top: 0; }
-#artist .art-cta { display: flex; justify-content: center; margin-top: 40px; }
-@media (max-width: 1000px) { #artist .art-cta { margin-top: 30px; } }
-@media (max-width: 540px) { #artist .art-cta { margin-top: 24px; } }
+/* 기능 칸에 손그림 아이콘 */
 .ft-img { display: flex; align-items: center; justify-content: center; }
 .ft-img img { width: 64%; height: 64%; object-fit: contain; }
 /* 아티스트: YOU 칸 삭제 → OALIVE 칸 하나만 가운데 / 6주 타임라인 가운데 정렬 */
@@ -2422,4 +2401,43 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tv-line { display: none; }
   .tv-ready .tv-screen, .tv-ready .tv-glow, .tv-ready .tv-title, .tv-ready .tv-btn { clip-path: none; opacity: 1; transform: none; animation: none !important; }
+}
+
+/* ---------- 06 아티스트 모집 (아티스트 탭 첫 섹션) ----------
+   제목 ↓16 설명 ↓32 소개서 버튼 ↓48 썸네일 두 줄(화면 전체 너비). 모두 가운데
+   썸네일 16:9 · PC 320 / 1000px 이하 260 / 540px 이하 200, 간격 16 / 12, 라운드 16
+   초당 25px(JS가 길이에 맞춰 시간 계산), 양 끝은 오뗌극장처럼 mask 페이드 */
+#artist .sec-head { text-align: center; margin-bottom: 0 !important; }
+#artist .sec-title { font-size: 36px; font-weight: 600; }
+#artist .sec-desc { margin-top: 16px !important; font-size: 16px; }
+#artist .art-cta { display: flex; justify-content: center; margin-top: 32px !important; }
+#artist .art-marquee { --mq-w: 320px; --mq-gap: 16px; --mq-fade: 100px;
+  display: flex; flex-direction: column; align-items: center; gap: var(--mq-gap); margin-top: 48px; overflow: hidden; }
+#artist .mq-row { width: 100%; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.25) calc(var(--mq-fade) * .3), rgba(0,0,0,.7) calc(var(--mq-fade) * .65), #000 var(--mq-fade), #000 calc(100% - var(--mq-fade)), rgba(0,0,0,.7) calc(100% - var(--mq-fade) * .65), rgba(0,0,0,.25) calc(100% - var(--mq-fade) * .3), transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, rgba(0,0,0,.25) calc(var(--mq-fade) * .3), rgba(0,0,0,.7) calc(var(--mq-fade) * .65), #000 var(--mq-fade), #000 calc(100% - var(--mq-fade)), rgba(0,0,0,.7) calc(100% - var(--mq-fade) * .65), rgba(0,0,0,.25) calc(100% - var(--mq-fade) * .3), transparent 100%); }
+#artist .mq-track { display: flex; column-gap: var(--mq-gap); width: max-content; animation: mqLeft 128s linear infinite; will-change: transform; }
+#artist .mq-right .mq-track { animation-name: mqRight; }
+#artist .mq-card { flex: none; width: var(--mq-w); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: transparent; box-shadow: none; border: 0; }
+#artist .mq-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* 멈춤: 마우스를 올리거나, 버튼에 키보드 포커스, 또는 버튼으로 멈춤 */
+#artist .art-marquee:hover .mq-track, #artist .art-marquee:focus-within .mq-track, #artist .art-marquee.is-paused .mq-track { animation-play-state: paused; }
+#artist .mq-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: 8px; padding: 0; border: 1px solid #ededed; border-radius: 50%; background: #fff; color: var(--brand-color-black, #212121); cursor: pointer; }
+#artist .mq-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#artist .mq-toggle .i-play { fill: currentColor; stroke-width: 1.5; }
+#artist .mq-toggle .i-play, #artist .art-marquee.is-paused .mq-toggle .i-pause { display: none; }
+#artist .art-marquee.is-paused .mq-toggle .i-play { display: block; }
+#artist .mq-toggle:hover { color: var(--brand-color, #9450e7); }
+#artist .mq-toggle:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 3px; }
+@keyframes mqLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } }
+@keyframes mqRight { from { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } to { transform: translateX(0); } }
+@media (max-width: 1000px) { #artist .art-marquee { --mq-w: 260px; --mq-fade: 64px; } }
+@media (max-width: 540px) {
+  #artist .sec-title { font-size: 24px; }
+  #artist .sec-desc { font-size: 15px; }
+  #artist .art-marquee { --mq-w: 200px; --mq-gap: 12px; --mq-fade: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #artist .mq-track { animation: none !important; }
+  #artist .mq-toggle { display: none; }
 }
