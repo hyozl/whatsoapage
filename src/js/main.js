@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.oth-grid', '.oth-go', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
+      '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -269,37 +269,90 @@
     }
   }
 
-  /* ---------- 04 오뗌극장: 테마 3개를 무작위로 불러와 정사각형 카드 한 줄로 ---------- */
-  const themeList = $('[data-oatheme]');
-  if (themeList) {
-    const API = 'https://api.oalive.kr';
-    const localThumb = (p) => 'assets/thumbs/' + String(p).replace(/^\//, '').replace(/\//g, '-') + '.jpg';
-    const esc = (t) => String(t || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    // API를 못 불러올 때 쓰는 테마 목록 (2026.12.04 기준, 공개 테마 전체)
-    const SNAPSHOT = [{"title": "ACC 온라인 극장", "thumbnailPath": "/20260305/e6399abc898c11964bd7172261497a5e"}, {"title": "제4회 대한민국 국제뮤지컬콩쿠르", "thumbnailPath": "/20261006/f39e0db17ea98cfe37269ef9d36e54bb"}, {"title": "숏폼 드라마 <채워지는 날들>", "thumbnailPath": "/20260114/d67ac6e84fe81cd0f55e66d8644e7858"}, {"title": "서울연극제", "thumbnailPath": "/20260918/2e9673876acd2bcce66c1e4ab5af9828"}, {"title": "동아 콩쿠르", "thumbnailPath": "/20240419/117e89daf14219b94d2e569a0c547e51"}, {"title": "제1회 부산프린지 페스티벌", "thumbnailPath": "/20260519/bcdbef0d7db7a0947337debca0553e70"}, {"title": "신진연극인페스티벌", "thumbnailPath": "/20260313/5aa6707a2580fdaf7572fc6a71ec38ce"}, {"title": "1번출구 연극제", "thumbnailPath": "/20250718/f7b943942eaefc6713e30c7e175afa04"}, {"title": "[OA Originals] 웹뮤지컬 ‘골드보이’", "thumbnailPath": "/20221104/0444672b44588b8758035bb6effd5626"}, {"title": "창무국제공연예술제", "thumbnailPath": "/20241206/48f8100a9416cad8716bdb4210795519"}, {"title": "서울세계무용축제", "thumbnailPath": "/20240419/79f09611bb430586ab7bab0690779646"}, {"title": "극공작소 마방진", "thumbnailPath": "/20240419/5ae4e70fed67c59254583574a51692fa"}, {"title": "브리즈 뮤지컬 컴퍼니", "thumbnailPath": "/20220124/1f62fe21642fe7a08e63100d2534fc75"}, {"title": "섬나비 여름 극장", "thumbnailPath": "/20260519/63dcfbc6b8e9cb3a26e8f6d0597744be"}, {"title": "오아라이브 페스티벌", "thumbnailPath": "/20241030/1f40efa8485cae30b649018cbf55c472"}, {"title": "아이엠컬처 10주년", "thumbnailPath": "/20241227/6ca43c5400d82982ea2ed01e3869e8b8"}, {"title": "주다컬쳐를 다 주다", "thumbnailPath": "/20250819/6a80827f2f2af2bf81f9c6ebce5d5f97"}];
-    const SNAP_THUMBS = new Set(SNAPSHOT.map((t) => t.thumbnailPath));
-    const render = (list) => {
-      const open = list.slice();
-      for (let k = open.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [open[k], open[r]] = [open[r], open[k]]; }
-      const pick = open.slice(0, 3);
-      if (!pick.length) return;
-      themeList.innerHTML = pick.map((t) => {
-        // 내장 목록에 있는 테마는 저장해 둔 썸네일(assets/thumbs)을 아래에 깔아 둬요 (API 이미지가 막혀도 보이게)
-        const bg = t.thumbnailPath ? "url('" + API + '/files/image' + t.thumbnailPath + "')" + (SNAP_THUMBS.has(t.thumbnailPath) ? ", url('" + localThumb(t.thumbnailPath) + "')" : '') : '';
-        return '<div class="oth-card"><span class="oth-thumb"' + (bg ? ' style="background-image:' + bg + '"' : '') + '></span>' +
-          '<b class="oth-title">' + esc(String(t.title).trim()) + '</b></div>';
-      }).join('');
+  /* ---------- 04 오뗌극장: 직접 넘겨보는 가로 캐러셀 (자동으로 안 넘어감) ----------
+     - 목록 앞뒤에 같은 목록을 한 벌씩 복제해(화면낭독기·Tab에서는 숨김) 끝 ↔ 처음이 자연스럽게 이어져요
+     - 이전/다음 · 방향키 · 마우스 드래그 · 터치 스와이프로 한 칸씩, 0.35초 ease-out
+     - 드래그로 움직였으면 링크가 열리지 않고, 실제 클릭·탭일 때만 열려요 */
+  const otc = $('[data-otc]');
+  if (otc) {
+    const vp = $('[data-otc-viewport]', otc), track = $('[data-otc-track]', otc);
+    const real = $$('.otc-item', track), N = real.length;
+    const mk = (li) => { const c = li.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); c.inert = true; $$('a', c).forEach((a) => a.setAttribute('tabindex', '-1')); return c; };
+    real.slice().reverse().forEach((li) => track.insertBefore(mk(li), track.firstChild));   // 앞쪽 복제
+    real.forEach((li) => track.appendChild(mk(li)));                                         // 뒤쪽 복제
+    let pos = N, W = 0, G = 0, base = 0, anim = false;                                       // pos: 트랙 안 위치 (진짜 목록은 N ~ 2N-1)
+    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const xOf = (p) => base - p * (W + G);
+    const place = (p, smooth) => {
+      track.style.transition = smooth && !reduce() ? 'transform .35s cubic-bezier(.22, 1, .36, 1)' : 'none';
+      track.style.transform = 'translate3d(' + xOf(p).toFixed(2) + 'px,0,0)';
+      anim = smooth && !reduce();
+      if (!anim) normalize();
     };
-    // 먼저 내장 목록으로 바로 보여주고, API가 되면 최신 목록으로 바꿔요
-    render(SNAPSHOT);
-    fetch(API + '/oatheme')
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((res) => {
-        // 오뗌극장에 공개된 테마 전체에서 무작위 (판매가 끝난 테마도 포함)
-        const open = (res.data || []).filter((t) => t.isOpen);
-        if (open.length) render(open);
-      })
-      .catch(() => { /* 불러오기 실패: 내장 목록 유지 */ });
+    const normalize = () => {                                  // 복제 구간에 들어가면 같은 그림의 진짜 자리로 몰래 옮겨요
+      if (pos < N || pos >= 2 * N) {
+        pos = ((pos - N) % N + N) % N + N;
+        track.style.transition = 'none';
+        track.style.transform = 'translate3d(' + xOf(pos).toFixed(2) + 'px,0,0)';
+        void track.offsetWidth;
+      }
+    };
+    track.addEventListener('transitionend', (e) => { if (e.target === track) { anim = false; normalize(); } });
+    const measure = () => {
+      const first = $('.otc-item', track);
+      W = parseFloat(getComputedStyle(first).width) || first.offsetWidth;   // 소수점까지 (가운데 정확히 · 등장 효과의 크기 변화 영향 없음)
+      G = parseFloat(getComputedStyle(track).columnGap) || 0;
+      base = vp.clientWidth / 2 - W / 2;                      // 지금 칸의 가운데 = 화면 가운데
+      otc.style.setProperty('--otc-w', W + 'px');
+      place(pos, false);
+    };
+    const go = (d) => {
+      if (anim && (pos + d < 1 || pos + d > 3 * N - 2)) { anim = false; normalize(); }   // 빠르게 연달아 눌러도 끝을 넘지 않게
+      pos += d; place(pos, true);
+    };
+    $('[data-otc-prev]', otc).addEventListener('click', () => go(-1));
+    $('[data-otc-next]', otc).addEventListener('click', () => go(1));
+    vp.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+    // Tab으로 화면 밖 링크에 들어가면 그 칸을 가운데로
+    real.forEach((li, i) => li.addEventListener('focusin', () => {
+      if (pos - N !== i) { const cur = ((pos - N) % N + N) % N; let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d); }
+      vp.scrollLeft = 0;
+    }));
+    // 드래그 · 스와이프 (세로 스크롤은 그대로: touch-action: pan-y)
+    let sx = 0, sy = 0, dx = 0, down = false, moved = false, lock = null;
+    vp.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (anim) { anim = false; normalize(); }
+      down = true; moved = false; lock = null; sx = e.clientX; sy = e.clientY; dx = 0;
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      dx = e.clientX - sx; const dy = e.clientY - sy;
+      if (lock === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (lock !== 'x') return;
+      if (!moved) { moved = true; try { vp.setPointerCapture(e.pointerId); } catch (_) {} otc.classList.add('is-dragging'); }
+      track.style.transition = 'none';
+      track.style.transform = 'translate3d(' + (xOf(pos) + dx).toFixed(2) + 'px,0,0)';
+    });
+    const up = () => {
+      if (!down) return; down = false; otc.classList.remove('is-dragging');
+      if (!moved) return;
+      let steps = Math.round(-dx / (W + G));
+      if (steps === 0 && Math.abs(dx) > 40) steps = dx < 0 ? 1 : -1;     // 짧게 밀어도 한 칸
+      pos += steps; place(pos, true);
+    };
+    vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+    // 드래그였으면 링크 열지 않기
+    vp.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    $$('img', track).forEach((im) => im.addEventListener('dragstart', (e) => e.preventDefault()));
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 80); });
+    // 섹션이 가까워지면 썸네일을 미리 불러와요 (앞뒤 복제 칸이 회색으로 비어 보이지 않게 · 같은 12장이라 추가 다운로드 없음)
+    new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { $$('img', track).forEach((im) => { im.loading = 'eager'; }); ob.disconnect(); } }, { rootMargin: '800px 0px' }).observe(otc);
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   }
 
   /* ---------- 05 카테고리: 카테고리마다 추천 작품 한 편씩 ---------- */
@@ -402,22 +455,6 @@
     };
     showcase.addEventListener('click', (e) => { if (e.target.closest('.sc-card')) rotateLeft(); });
     showcase.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.sc-card')) { e.preventDefault(); rotateLeft(); } });
-  }
-
-  /* ---------- 04 오아가 골라드려요: 분석 보드 ---------- */
-  const aiBoard = $('[data-ai-board]');
-  if (aiBoard) {
-    const cnt = $('[data-ai-count]', aiBoard);
-    let played = false;
-    onView(aiBoard, (vis) => {
-      if (!vis || played) return;
-      played = true;
-      aiBoard.classList.add('is-on');
-      const t0 = performance.now(), dur = 1600;
-      if (!cnt) return;
-      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); cnt.textContent = Math.round(100 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    }, { threshold: 0.35 });
   }
 
   /* ---------- 07·10 펼침 목록: 부드럽게 열리고, 하나만 열림 ---------- */
