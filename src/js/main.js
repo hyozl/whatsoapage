@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
+      '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
@@ -445,6 +445,60 @@
     });
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mq);
     else { fit(); addEventListener('resize', fit); }
+  }
+
+  /* ---------- 08 지원: 스포트라이트 탭 (누를 때만 바뀜, 자동 전환 없음) ----------
+     패널 4개를 한 자리에 겹쳐 두고 is-on만 보여요 (CSS: 나가는 쪽 0.15초 → 들어오는 쪽 0.25초)
+     조명은 is-dim 동안 잠깐 60%로 → 원래대로. 빠르게 여러 번 눌러도 마지막 선택이 남아요 */
+  const spot = $('[data-spot]');
+  if (spot) {
+    const tabs = $$('[data-spot-tab]', spot), panels = $$('.spot-panel', spot), bar = $('.spot-bar', spot);
+    const tablist = $('.spot-tabs', spot);
+    const moveBar = () => {
+      const on = tabs.find((t) => t.classList.contains('is-on'));
+      if (!on || !bar) return;
+      bar.style.width = on.offsetWidth + 'px';
+      bar.style.transform = 'translateX(' + on.offsetLeft + 'px)';
+    };
+    let cur = 0;
+    const select = (n, focus) => {
+      if (n === cur) { if (focus) tabs[n].focus(); return; }
+      cur = n;
+      tabs.forEach((t, i) => {
+        const on = i === n;
+        t.classList.toggle('is-on', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((p, i) => {
+        const on = i === n;
+        p.classList.toggle('is-on', on);
+        if (on) { p.removeAttribute('aria-hidden'); p.inert = false; }
+        else { p.setAttribute('aria-hidden', 'true'); p.inert = true; }
+      });
+      if (focus) tabs[n].focus({ preventScroll: true });
+      moveBar();
+      if (!REDUCE) { spot.classList.remove('is-dim'); void spot.offsetWidth; spot.classList.add('is-dim'); }
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => select(i, false)));
+    tablist.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      let n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault(); select(n, true);
+    });
+    spot.addEventListener('animationend', (e) => { if (e.animationName === 'spotDim') spot.classList.remove('is-dim'); });
+    // 밑줄 위치: 처음엔 애니메이션 없이 놓고, 이후 창 크기·글꼴이 바뀌면 다시 맞춰요
+    if (bar) {
+      bar.style.transition = 'none'; moveBar();
+      requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = ''; }));
+      if ('ResizeObserver' in window) new ResizeObserver(() => { bar.style.transition = 'none'; moveBar(); requestAnimationFrame(() => { bar.style.transition = ''; }); }).observe(tablist);
+      if (document.fonts) document.fonts.ready.then(moveBar);
+    }
   }
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */

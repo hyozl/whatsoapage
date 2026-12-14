@@ -103,6 +103,8 @@ src/
 | 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
 | 아티스트 카드 위쪽 이미지 | `index.html` | `data-thumbs` 에 썸네일 경로를 쉼표로 (여러 개면 무작위, 비우면 연보라 칸) |
 | 아티스트 모집 흐르는 썸네일 | `index.html` | `id="artist"` 의 `mq-row` 두 줄 `data-thumbs` 에 썸네일 경로를 쉼표로. 두 줄에 같은 작품을 넣지 마세요 (위아래에 동시에 보일 수 있어요). 속도는 `main.js` 의 `SPEED = 25` |
+| 아티스트 기능 4칸 | `index.html` | `id="features"` 의 `.fx-item` (아이콘 `img`, 제목 `.fx-title`, 설명 `.fx-desc`) |
+| 아티스트 지원 탭 | `index.html` | `id="support"` 의 탭 `.spot-tab` 글자와, 같은 순서의 `.spot-panel` (캐릭터 `img`, 설명 `.spot-desc`). 캐릭터 그림을 바꾸면 `style.css` 의 `[data-char]` `--k`(크기)·`--off`(발끝) 값도 맞춰 주세요 |
 | 아티스트 카드 아이콘 | `assets/illust/` | `icon-plus.svg`, `icon-play.svg`, `icon-contract.svg` 같은 이름으로 덮어쓰기 |
 | 분석 보드 글자 (연극/뮤지컬, 러닝타임, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
 | WoW 바 문구 (원하는만큼) | `index.html` | `data-price-tip` |

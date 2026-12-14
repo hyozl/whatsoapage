@@ -302,35 +302,59 @@
       </div>
     </section>
 
-    <!-- ===== 07 FEATURES ===== -->
+    <!-- ===== 07 FEATURES: 4열 아이콘 (태블릿·모바일 2×2) ===== -->
     <section class="sec" id="features">
       <div class="container">
         <header class="sec-head">
           <h3 class="sec-title">온라인 공연에 필요한<br class="mo" /> 기능을 갖췄어요</h3>
         </header>
-        <!-- 이미지 칸(.ft-img): 손그림 아이콘 (assets/illust/feat-*.svg, 보라색) -->
-        <ul class="feat-grid">
-          <li><span class="ft-img"><img src="assets/illust/feat-play.svg" alt="" /></span><div class="ft-txt"><h4>VOD와 LIVE 이벤트</h4><p>VOD는 기본,<br />LIVE 이벤트도 운영 가능해요</p></div></li>
-          <li><span class="ft-img"><img src="assets/illust/feat-wow.svg" alt="" /></span><div class="ft-txt"><h4>실시간 채팅과 후원</h4><p>관람 중 관객과 채팅으로 만나고<br />WoW로 응원을 받아요</p></div></li>
-          <li><span class="ft-img"><img src="assets/illust/feat-contract.svg" alt="" /></span><div class="ft-txt"><h4>자율적인 가격 설정</h4><p>작품의 티켓 가격을<br />아티스트가 직접 정해요</p></div></li>
-          <li><span class="ft-img"><img src="assets/illust/feat-plus.svg" alt="" /></span><div class="ft-txt"><h4>큐레이션과 OA PLUS</h4><p>오뗌극장 큐레이션과<br />인터뷰·해설 영상으로 작품을 알려요</p></div></li>
+        <!-- 아이콘: 보라색 손그림 (assets/illust/feat-*.svg) -->
+        <ul class="fx-grid">
+          <li class="fx-item"><span class="fx-icon"><img src="assets/illust/feat-play.svg" alt="" /></span><h4 class="fx-title">VOD와 LIVE 이벤트</h4><p class="fx-desc">VOD는 기본, <br />LIVE 이벤트도 운영 가능해요</p></li>
+          <li class="fx-item"><span class="fx-icon fx-wow"><img src="assets/illust/feat-wow.svg" alt="" /></span><h4 class="fx-title">실시간 채팅과 후원</h4><p class="fx-desc">관람 중 관객과 채팅으로 만나고 <br />WoW로 응원을 받아요</p></li>
+          <li class="fx-item"><span class="fx-icon"><img src="assets/illust/feat-contract.svg" alt="" /></span><h4 class="fx-title">자율적인 가격 설정</h4><p class="fx-desc">작품의 티켓 가격을 <br />아티스트가 직접 정해요</p></li>
+          <li class="fx-item"><span class="fx-icon"><img src="assets/illust/feat-plus.svg" alt="" /></span><h4 class="fx-title">큐레이션과 OA PLUS</h4><p class="fx-desc">오뗌극장 큐레이션과 <br /><span class="nw">인터뷰·해설</span> 영상으로 작품을 알려요</p></li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== 08 SUPPORT ===== -->
+    <!-- ===== 08 SUPPORT: 와이드 스포트라이트 (탭을 누르면 무대 위 캐릭터가 바뀜) =====
+         캐릭터: assets/illust/support-web·camera·rating·contract.svg
+         조명·바닥 빛·그림자는 모두 CSS (이미지 없음). 자동 전환 없음 -->
     <section class="sec" id="support">
       <div class="container">
         <header class="sec-head">
           <h3 class="sec-title">오아라이브에서 어렵고<br /> 번거로운 과정을 도와드려요</h3>
         </header>
-        <!-- 지원 4칸: 왼쪽 글 + 오른쪽 손그림 (assets/illust/support-web·camera·rating·contract.svg) -->
-        <ul class="sp-grid">
-          <li class="sp-card"><div class="sp-txt"><h4>웹 이미지 제작</h4><p>작품 판매와 홍보에 필요한<br />웹 이미지를 만들어드려요</p></div><span class="sp-illust" aria-hidden="true"><img src="assets/illust/support-web.svg" alt="" loading="lazy" /></span></li>
-          <li class="sp-card"><div class="sp-txt"><h4>촬영·제작 투자</h4><p>공연 영상화가 어렵다면<br />작품 촬영과 제작을 지원해요</p></div><span class="sp-illust" aria-hidden="true"><img src="assets/illust/support-camera.svg" alt="" loading="lazy" /></span></li>
-          <li class="sp-card"><div class="sp-txt"><h4>영상물 등급심사 대행</h4><p>온라인 유통에 꼭 필요한<br />등급심사를 대신 진행해요</p></div><span class="sp-illust" aria-hidden="true"><img src="assets/illust/support-rating.svg" alt="" loading="lazy" /></span></li>
-          <li class="sp-card"><div class="sp-txt"><h4>계약·정산 지원</h4><p>어려운 계약서 작성과<br />정산을 함께 챙겨요</p></div><span class="sp-illust" aria-hidden="true"><img src="assets/illust/support-contract.svg" alt="" loading="lazy" /></span></li>
-        </ul>
+        <div class="spot" data-spot>
+          <div class="spot-tabs" role="tablist" aria-label="오아라이브 지원 서비스">
+          <button type="button" class="spot-tab is-on" role="tab" id="spot-tab-web" aria-controls="spot-panel-web" aria-selected="true" tabindex="0" data-spot-tab="0">웹 이미지 제작</button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-camera" aria-controls="spot-panel-camera" aria-selected="false" tabindex="-1" data-spot-tab="1">촬영·제작 투자</button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-rating" aria-controls="spot-panel-rating" aria-selected="false" tabindex="-1" data-spot-tab="2">영상물 등급심사 대행</button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-contract" aria-controls="spot-panel-contract" aria-selected="false" tabindex="-1" data-spot-tab="3">계약·정산 지원</button>
+            <span class="spot-bar" aria-hidden="true"></span>
+          </div>
+          <div class="spot-stage">
+            <span class="spot-light" aria-hidden="true"></span>
+            <span class="spot-floor" aria-hidden="true"></span>
+            <div class="spot-panel is-on" role="tabpanel" id="spot-panel-web" aria-labelledby="spot-tab-web" data-char="web">
+              <span class="spot-char" aria-hidden="true"><img src="assets/illust/support-web.svg" alt="" /></span>
+              <p class="spot-desc">작품 판매와 홍보에 필요한<br />웹 이미지를 만들어드려요</p>
+            </div>
+            <div class="spot-panel" role="tabpanel" id="spot-panel-camera" aria-labelledby="spot-tab-camera" data-char="camera" aria-hidden="true" inert>
+              <span class="spot-char" aria-hidden="true"><img src="assets/illust/support-camera.svg" alt="" /></span>
+              <p class="spot-desc">공연 영상화가 어렵다면<br />작품 촬영과 제작을 지원해요</p>
+            </div>
+            <div class="spot-panel" role="tabpanel" id="spot-panel-rating" aria-labelledby="spot-tab-rating" data-char="rating" aria-hidden="true" inert>
+              <span class="spot-char" aria-hidden="true"><img src="assets/illust/support-rating.svg" alt="" /></span>
+              <p class="spot-desc">온라인 유통에 꼭 필요한<br />등급심사를 대신 진행해요</p>
+            </div>
+            <div class="spot-panel" role="tabpanel" id="spot-panel-contract" aria-labelledby="spot-tab-contract" data-char="contract" aria-hidden="true" inert>
+              <span class="spot-char" aria-hidden="true"><img src="assets/illust/support-contract.svg" alt="" /></span>
+              <p class="spot-desc">어려운 계약서 작성과<br />정산을 함께 챙겨요</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
