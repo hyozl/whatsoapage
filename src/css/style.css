@@ -2420,15 +2420,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #artist .mq-right .mq-track { animation-name: mqRight; }
 #artist .mq-card { flex: none; width: var(--mq-w); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: transparent; box-shadow: none; border: 0; }
 #artist .mq-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* 멈춤: 마우스를 올리거나, 버튼에 키보드 포커스, 또는 버튼으로 멈춤 */
-#artist .art-marquee:hover .mq-track, #artist .art-marquee:focus-within .mq-track, #artist .art-marquee.is-paused .mq-track { animation-play-state: paused; }
-#artist .mq-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: 8px; padding: 0; border: 1px solid #ededed; border-radius: 50%; background: #fff; color: var(--brand-color-black, #212121); cursor: pointer; }
-#artist .mq-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-#artist .mq-toggle .i-play { fill: currentColor; stroke-width: 1.5; }
-#artist .mq-toggle .i-play, #artist .art-marquee.is-paused .mq-toggle .i-pause { display: none; }
-#artist .art-marquee.is-paused .mq-toggle .i-play { display: block; }
-#artist .mq-toggle:hover { color: var(--brand-color, #9450e7); }
-#artist .mq-toggle:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 3px; }
+/* 멈춤: 마우스를 올리면 */
+#artist .art-marquee:hover .mq-track { animation-play-state: paused; }
 @keyframes mqLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } }
 @keyframes mqRight { from { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } to { transform: translateX(0); } }
 @media (max-width: 1000px) { #artist .art-marquee { --mq-w: 260px; --mq-fade: 64px; } }
@@ -2439,5 +2432,4 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #artist .mq-track { animation: none !important; }
-  #artist .mq-toggle { display: none; }
 }

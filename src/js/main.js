@@ -445,12 +445,6 @@
     });
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mq);
     else { fit(); addEventListener('resize', fit); }
-    const tg = $('[data-mq-toggle]', mq);
-    if (tg) tg.addEventListener('click', () => {
-      const paused = mq.classList.toggle('is-paused');
-      tg.setAttribute('aria-pressed', String(paused));
-      tg.setAttribute('aria-label', paused ? '작품 썸네일 움직임 재생' : '작품 썸네일 움직임 일시정지');
-    });
   }
 
   /* ---------- 06 아티스트 카드: 누르면 왼쪽으로 한 칸씩 회전 ---------- */
