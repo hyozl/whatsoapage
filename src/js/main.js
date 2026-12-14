@@ -30,7 +30,7 @@
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
       '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
-      '.cat-grid', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
+      '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
     const items = new Set();
     groups.forEach((sel) => {
