@@ -82,7 +82,7 @@ src/
 |---|---|---|
 | 섹션 제목·설명 문구 | `index.html` | 바꿀 문구를 그대로 검색. 제목은 `class="sec-title"`, 설명은 `class="sec-desc"` |
 | 모바일에서만 줄바꿈 | `index.html` | `<br class="mo" />` (PC에서만은 `<br class="pc" />`) |
-| FAQ 질문·답변 | `index.html` | 관객은 `id="faq"`, 아티스트는 `id="faq-artist"`. 질문은 `<b>…</b>`, 답변은 `<div class="faq-a"><p>…</p>`, 굵게는 `<strong>…</strong>`, 줄바꿈은 `<br />` |
+| FAQ 질문·답변 | `index.html` | 관객은 `id="faq"`, 아티스트는 `id="faq-artist"`. 질문은 `<b>…</b>`, 답변은 `<div class="faq-a"><p>…</p>`, 굵게는 `<strong>…</strong>`, 줄바꿈은 `<br />`. 질문을 추가하면 `id`·`aria-controls`·`aria-labelledby` 번호를 이어서 붙여요 |
 | FAQ "자세히 보기" 링크 | `index.html` | `class="faq-link"` 의 `href` |
 | 오뗌극장 바로가기 버튼 | `index.html` | `class="btn btn-white pl-go"` 의 `href` |
 | 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 **2곳** 모두 |

@@ -2317,3 +2317,46 @@ body.no-role .sec.ending { display: none; }
   #curated .otc-thumb { border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #curated .otc-track { transition: none !important; } }
+
+/* ---------- 10 FAQ (관객·아티스트 공통) UI 정리 ----------
+   공통 컨테이너는 그대로, 안쪽 FAQ 영역만 최대 880px로 가운데
+   제목+물음표는 한 묶음으로 가운데, 질문·답변 글은 왼쪽 정렬 */
+#faq .sec-head.has-q, #faq-artist .sec-head.has-q { display: flex; justify-content: center; align-items: flex-start; gap: 14px; }
+#faq .sec-head.has-q > *, #faq-artist .sec-head.has-q > * { margin-left: 0; margin-right: 0; }
+#faq .sec-head.has-q .sec-title, #faq-artist .sec-head.has-q .sec-title { font-size: 36px; font-weight: 600; }
+#faq .faq-q-illust, #faq-artist .faq-q-illust { order: 2; position: relative !important; left: auto !important; top: auto !important; flex: none; width: 64px !important; margin-top: var(--faq-q-lift, -8px); }
+
+#faq .faq, #faq-artist .faq { width: 100%; max-width: 880px !important; margin-inline: auto !important; box-sizing: border-box; padding: 0; text-align: left; }
+
+#faq .faq-q, #faq-artist .faq-q { display: flex; justify-content: space-between; align-items: center !important; gap: 16px; padding: 24px 0 !important; text-align: left; }
+#faq .faq-q b, #faq-artist .faq-q b { flex: 1 1 auto; min-width: 0; font-size: 16px !important; font-weight: 600 !important; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Chevron: 기존 아래 화살표 SVG를 20px로, 테마 색 변수로 칠해요 */
+#faq .faq-q .pm, #faq-artist .faq-q .pm { flex: 0 0 20px; width: 20px !important; height: 20px !important; align-self: center !important; display: block; background: var(--brand-color-black) !important;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 20px 20px no-repeat;
+  transform: none; transition: transform 200ms ease; }
+#faq .faq-q .pm::before, #faq .faq-q .pm::after, #faq-artist .faq-q .pm::before, #faq-artist .faq-q .pm::after,
+#faq .faq li.is-open .faq-q .pm::before, #faq-artist .faq li.is-open .faq-q .pm::before { content: none !important; display: none !important; }
+#faq .faq li.is-open .faq-q .pm, #faq-artist .faq li.is-open .faq-q .pm { transform: rotate(180deg); }
+
+/* 답변: 실제 높이만큼 펼침 (Chevron과 같은 200ms), 닫히면 안쪽 링크로 탭 이동 안 됨 */
+#faq .faq-a, #faq-artist .faq-a { padding: 0 !important; transition: grid-template-rows 200ms ease, visibility 0s linear 200ms; visibility: hidden; }
+#faq .faq li.is-open .faq-a, #faq-artist .faq li.is-open .faq-a { padding: 0 !important; visibility: visible; transition: grid-template-rows 200ms ease, visibility 0s; }
+#faq .faq-a p, #faq-artist .faq-a p { font-size: 16px !important; font-weight: 400; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; text-align: left; }
+#faq .faq-link, #faq-artist .faq-link { margin-top: 16px; }
+#faq .acc-inner > :last-child, #faq-artist .acc-inner > :last-child { margin-bottom: 28px; }
+
+@media (max-width: 540px) {
+  #faq .sec-head.has-q, #faq-artist .sec-head.has-q { gap: 12px; }
+  #faq .sec-head.has-q .sec-title, #faq-artist .sec-head.has-q .sec-title { font-size: 24px; }
+  #faq .faq-q-illust, #faq-artist .faq-q-illust { width: 42px !important; --faq-q-lift: -6px; }
+  #faq .faq-q, #faq-artist .faq-q { padding: 20px 0 !important; }
+  #faq .faq-q b, #faq-artist .faq-q b { font-size: 15px !important; }
+  #faq .faq-a p, #faq-artist .faq-a p { font-size: 15px !important; }
+  #faq .faq-link, #faq-artist .faq-link { margin-top: 12px; }
+  #faq .acc-inner > :last-child, #faq-artist .acc-inner > :last-child { margin-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #faq .faq-q .pm, #faq-artist .faq-q .pm, #faq .faq-a, #faq-artist .faq-a, #faq .faq li.is-open .faq-a, #faq-artist .faq li.is-open .faq-a { transition: none !important; }
+}
