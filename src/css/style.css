@@ -2317,3 +2317,29 @@ body.no-role .sec.ending { display: none; }
   #curated .otc-thumb { border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #curated .otc-track { transition: none !important; } }
+
+/* ==========================================================================
+   05 콘텐츠별 바로가기 (#categories 안에서만 적용)
+   PC 3열 (간격 40/40) · 541~1000 2열 (20/30) · ~540 2열 (10/15) · 썸네일 16:9 · 라운드 16/12 (오뗌극장과 같게)
+   이미지 아래 '카테고리명 →' 가 가운데, 마우스를 올리거나 키보드로 오면 보라 + 화살표 4px 오른쪽
+   ========================================================================== */
+#categories .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; row-gap: 40px; max-width: none; margin: 0; padding: 0; list-style: none; }
+#categories .cat-card { display: flex; flex-direction: column; align-items: center; gap: 0 !important; color: var(--brand-color-black, #212121); text-decoration: none; transform: none; -webkit-tap-highlight-color: transparent; cursor: pointer; }
+#categories .cat-card:focus { outline: none; }
+#categories .cat-img { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9 !important; margin: 0 !important; border-radius: 16px; overflow: hidden; background: var(--brand-color-white, #f7f7f7); }
+#categories .cat-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: none !important; transition: none; }
+#categories .cat-name { display: inline-flex; align-items: center; gap: 6px; margin-top: 1em; font-size: 16px; font-weight: 600; line-height: 1.4; white-space: nowrap; color: inherit; transition: color .2s ease-out; }
+#categories .cat-arrow { font-size: 1.25em; line-height: 1; font-style: normal; transition: transform .2s ease-out; }
+#categories .cat-card:hover .cat-name, #categories .cat-card:focus-visible .cat-name { color: var(--brand-color, #9450e7); }
+#categories .cat-card:hover .cat-arrow, #categories .cat-card:focus-visible .cat-arrow { transform: translateX(4px); }
+#categories .cat-card:focus-visible .cat-img { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 3px; }
+#categories .cat-card:active .cat-name { color: var(--brand-color, #9450e7); }
+@media (max-width: 1000px) {
+  #categories .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 30px; }
+}
+@media (max-width: 540px) {
+  #categories .cat-grid { column-gap: 10px; row-gap: 15px; }
+  #categories .cat-img { border-radius: 12px; }
+  #categories .cat-name { font-size: 15px; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { #categories .cat-name, #categories .cat-arrow { transition: none; } }
