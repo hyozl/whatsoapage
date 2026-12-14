@@ -2420,8 +2420,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #artist .mq-right .mq-track { animation-name: mqRight; }
 #artist .mq-card { flex: none; width: var(--mq-w); aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: transparent; box-shadow: none; border: 0; }
 #artist .mq-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* 멈춤: 마우스를 올리면 */
-#artist .art-marquee:hover .mq-track { animation-play-state: paused; }
 @keyframes mqLeft { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } }
 @keyframes mqRight { from { transform: translateX(calc(-50% - var(--mq-gap) / 2)); } to { transform: translateX(0); } }
 @media (max-width: 1000px) { #artist .art-marquee { --mq-w: 260px; --mq-fade: 64px; } }
