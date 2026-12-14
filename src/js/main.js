@@ -28,7 +28,7 @@
     const groups = [
       '.sec-head > *', '.ws-steps', '.modes li', '.wow-art', '.wow-def', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
-      '.weeks-head > *', '.timeline li', '.faq > li', '.ending-screen > h3, .ending-screen > p, .ending-cta',
+      '.weeks-head > *', '.timeline li', '.faq > li',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
       '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.feat-grid > li', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
@@ -517,6 +517,7 @@
       p.hidden = p.dataset.rolePanel !== role;
     });
     document.body.classList.remove('no-role');
+    document.body.dataset.role = role === 'artist' ? 'artist' : 'audience';   // 엔딩 CTA 문구·링크 전환
     selectTab(role === 'artist' ? 'artist' : 'aud');   // FAQ 탭도 같이
     history.replaceState(null, '', role === 'artist' ? '#forArtist' : '#forAudience');
     if (scroll && roleBar) {
@@ -604,9 +605,26 @@
     onScroll();
   }
 
-  /* ---------- 11 엔딩: 화면에 들어오면 빛이 가운데로 모이고 선이 줄어듦 ---------- */
-  const ending = $('[data-ending]');
-  if (ending) onView(ending, (vis) => ending.classList.toggle('is-in', vis), { threshold: 0.5 });
+  /* ---------- 11 엔딩: TV 전원 ON (처음 들어올 때 한 번만) ----------
+     tv-ready = 꺼진 화면(내용 숨김) → tv-on = 0.8초 켜짐 → 끝나면 둘 다 빼서 정지 화면
+     JS가 없거나 움직임 줄이기면 tv-ready를 안 붙여서 완성 화면 그대로 */
+  const tv = $('[data-ending]');
+  if (tv && !REDUCE && 'IntersectionObserver' in window) {
+    tv.classList.add('tv-ready');
+    let done = false, timer = 0;
+    const finish = () => { if (done) return; done = true; clearTimeout(timer); tv.classList.remove('tv-ready', 'tv-on'); io.disconnect(); };
+    const play = () => {
+      if (done || tv.classList.contains('tv-on')) return;
+      tv.classList.add('tv-on');
+      timer = setTimeout(finish, 900);
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.intersectionRatio >= 0.28) play();
+      else if (e.boundingClientRect.bottom < 0) finish();   // 빠르게 지나쳐 위로 넘어갔으면 바로 완성 화면
+    }), { threshold: [0, 0.28] });
+    io.observe(tv);
+    tv.addEventListener('focusin', finish);                  // 키보드로 버튼에 오면 즉시 보이기
+  }
 })();
 
 

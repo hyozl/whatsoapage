@@ -345,14 +345,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 /* ---------- 11 ending ---------- */
 .ending { padding-top: 0; }
-.ending-screen { position: relative; overflow: hidden; background: var(--screen); color: #fff; border-radius: 24px; text-align: center; padding: 120px 24px 140px; }
-.ending-screen::before { content: ""; position: absolute; left: 50%; bottom: -160px; translate: -50% 0; width: 70%; height: 320px; background: radial-gradient(closest-side, rgba(148,80,231,.9), transparent); transition: width 1s ease, opacity 1s; }
-.ending-screen.is-in::before { width: 30%; opacity: .9; }
-.ending-screen > * { position: relative; }
-.ending-screen h3 { font-size: 48px; line-height: 1.3; }
-.ending-screen p { margin-top: 16px; font-size: 18px; opacity: .8; }
-.ending-cta { margin-top: 40px; display: flex; gap: 12px; justify-content: center; }
-.ending-line { position: absolute !important; left: 50%; bottom: 56px; translate: -50% 0; width: 60%; height: 2px; background: rgba(255,255,255,.7); }
 
 /* ---------- footer ---------- */
 .site-footer { background: var(--off); padding: 48px 0 56px; font-size: 13px; color: var(--g700); }
@@ -519,13 +511,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .faq-a p { font-size: 14px; line-height: 1.5; }
   .faq-more { margin-top: 28px; }
 
-  .ending-screen { padding: 56px 20px 72px; border-radius: 18px; }
-  .ending-screen h3 { font-size: 22px; }
-  .ending-screen p { font-size: 14px; }
-  .ending-cta { flex-direction: column; margin-top: 28px; }
-  .ending-cta .btn { width: 100%; }
-  .ending-line { bottom: 28px; }
-
   .site-footer { padding: 24px 0 32px; font-size: 12px; }
   .ft-top { flex-direction: column-reverse; align-items: flex-start; gap: 16px; }
   .ft-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -598,8 +583,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 @keyframes pop { 50% { transform: scale(1.3); } }
 
 /* 11 엔딩: 화면이 꺼지듯 선이 가운데로 줄어듦 */
-.ending-line { transition: width 1.2s ease .3s, opacity 1.2s ease .3s; }
-.ending-screen.is-in .ending-line { width: 12%; opacity: .5; }
 
 @media (max-width: 767px) {
   .reveal { transform: translateY(16px); }
@@ -676,9 +659,6 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   .faq-a p { font-size: 13px; }
   .faq-more { font-size: 13px; }
 
-  .ending-screen h3 { font-size: 20px; }
-  .ending-screen p { font-size: 13px; }
-
   .gnb, .quick-menu { font-size: 13px; }
 }
 
@@ -708,7 +688,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
   --border-l: #e5e8eb;
 }
 body { color: var(--ink); letter-spacing: -0.01em; }
-.sec-title,.cta-copy h2,.tile-stmt h3,.ending-screen h3 { letter-spacing: -0.02em; }
+.sec-title,.cta-copy h2,.tile-stmt h3 { letter-spacing: -0.02em; }
 .en-title { color: var(--primary-soft); -webkit-text-stroke: .012em currentColor; }
 .sec-off { background: var(--gray-bg-2); }
 
@@ -781,9 +761,7 @@ body { color: var(--ink); letter-spacing: -0.01em; }
   .tile, .you, .oa, .end-card { border-radius: 24px; }
   .weeks-head .en-title { font-size: 22px; }
   .weeks-head .sec-title { font-size: 26px; }
-  .cta-copy h2, .ending-screen h3 { font-size: 24px; }
-  .ending-screen { text-align: left; }
-  .ending-cta { align-items: stretch; }
+  .cta-copy h2 { font-size: 24px; }
   .tabs { margin-left: 0; }
 }
 
@@ -817,7 +795,6 @@ body { color: var(--ink); letter-spacing: -0.01em; }
   .weeks-head .sec-title { font-size: 40px; }
   .cta-copy h2 { font-size: 40px; }
   .cta-row { justify-content: space-between; }
-  .ending-screen h3 { font-size: 44px; }
 
   .container.narrow { max-width: var(--container); }
   .tracklist, .faq { max-width: 880px; }
@@ -869,7 +846,7 @@ body { color: var(--ink); letter-spacing: -0.01em; }
 /* 아이콘·정렬 정리 */
 .ec-play, .tile-sym.play { border-radius: 50%; }
 .ec-play svg,.tile-sym.play svg { translate: 1px 0; }
-@media (max-width:767px){ .ending-screen{text-align:center;} .ending-cta{justify-content:center;} }
+
 
 /* 회색 버튼 hover → 보라 */
 .btn-line, .btn-ghost { transition: background-color .2s, color .2s, transform .15s; }
@@ -1824,7 +1801,7 @@ body b, body strong, body h1, body h2, body h3, body h4, body h5, body h6 { font
 
 /* ===== 접근성 가이드(필더필): h1은 로고에 한 번, 섹션 제목 h3, 본문 제목 h4 ===== */
 h1.site-logo { display: flex; align-items: center; font-size: inherit; line-height: 0; font-weight: inherit; }
-h3.sec-title,.cats-head h3,.ending-screen h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
+h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 .faq-link .ico-link { font-size: 1em; vertical-align: -0.1em; margin-left: 2px; }
 
 /* ===== WoW 섹션: 결제 흐름 3칸 (TICKET → WOW → OA SIGN) ===== */
@@ -2385,4 +2362,66 @@ body.no-role .sec.ending { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   #faq .faq-q .pm, #faq-artist .faq-q .pm, #faq .faq-a, #faq-artist .faq-a, #faq .faq li.is-open .faq-a, #faq-artist .faq li.is-open .faq-a { transition: none !important; }
+}
+
+/* ---------- 11 엔딩 CTA: 미니멀 TV 화면 + 전원 ON ----------
+   .tv(겉 배너, 크기·라운드 고정) 안에 .tv-screen(켜지는 화면) · .tv-line(켜질 때만 잠깐) · .tv-body(타이틀+버튼)
+   지금 탭(body[data-role])에 맞는 .tv-body만 보여요. 기본(JS 없음)은 관객 */
+.tv { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; min-height: 320px; padding: 56px 64px; border-radius: 24px; background: #0c0a10; color: #fff; text-align: center; }
+.tv-screen { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #110d18 0%, #150f1f 50%, #1a1228 100%); clip-path: inset(0 0 0 0); }
+.tv-glow { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 100%, rgba(148,80,231,.30) 0%, rgba(148,80,231,.14) 42%, rgba(148,80,231,.04) 72%, rgba(148,80,231,0) 100%),
+    radial-gradient(ellipse 38% 34% at 50% 100%, rgba(148,80,231,.18) 0%, rgba(148,80,231,0) 100%);
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 100%, color-mix(in srgb, var(--brand-color) 30%, transparent) 0%, color-mix(in srgb, var(--brand-color) 14%, transparent) 42%, color-mix(in srgb, var(--brand-color) 4%, transparent) 72%, transparent 100%),
+    radial-gradient(ellipse 38% 34% at 50% 100%, color-mix(in srgb, var(--brand-color) 18%, transparent) 0%, transparent 100%); }
+.tv-line { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; z-index: 1; pointer-events: none; opacity: 0; transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(148,80,231,0) 0%, rgba(176,128,240,.9) 22%, rgba(176,128,240,.9) 78%, rgba(148,80,231,0) 100%);
+  box-shadow: 0 0 10px rgba(148,80,231,.45); }
+.tv-body { position: relative; z-index: 2; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.tv-body[data-for="artist"] { display: none; }
+body[data-role="artist"] .tv-body[data-for="artist"] { display: flex; }
+body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
+.tv-title { margin: 0; font-size: 36px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; color: #fff; word-break: keep-all; }
+.tv-br-s, .tv-br-t { display: none; }
+
+/* 버튼: 공통 드로잉 흰 버튼 그대로, 글자·화살표 한 묶음. hover는 화살표만 3px */
+.tv .tv-btn, .tv .tv-btn:hover, .tv .tv-btn:active, .tv .tv-btn:focus-visible {
+  border-image: url("../assets/ui/btn-white.svg") 16 26 fill / 18px 28px stretch !important; color: var(--brand-color-black, #212121) !important; transform: none !important; }
+.tv .tv-btn { height: 52px; padding: 0 32px !important; gap: 8px; font-size: 16px; font-weight: 600 !important; white-space: nowrap; }
+.tv .tv-btn .tv-arrow { font-size: 22px; line-height: 1; margin: 0; transition: transform .2s ease-out; }
+.tv .tv-btn:hover .tv-arrow, .tv .tv-btn:focus-visible .tv-arrow { transform: translateX(3px); }
+.tv .tv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* 전원 ON: 0~150 가운데 선 → 150~450 화면이 위아래로 열림 → 350~600 조명 → 450~700 타이틀 → 550~800 버튼 */
+.tv-ready .tv-screen { clip-path: inset(50% 0 50% 0); }
+.tv-ready .tv-glow { opacity: 0; }
+.tv-ready .tv-title { opacity: 0; transform: translateY(8px); }
+.tv-ready .tv-btn { opacity: 0; }
+.tv-on .tv-line { animation: tvLine 450ms ease-out both; }
+.tv-on .tv-screen { animation: tvOpen 300ms cubic-bezier(.22, 1, .36, 1) 150ms both; }
+.tv-on .tv-glow { animation: tvFade 250ms ease-out 350ms both; }
+.tv-on .tv-title { animation: tvRise 250ms ease-out 450ms both; }
+.tv-on .tv-btn { animation: tvFade 250ms ease-out 550ms both; }
+@keyframes tvLine { 0% { opacity: 0; transform: scaleX(0); } 33% { opacity: .9; transform: scaleX(1); } 70% { opacity: .35; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
+@keyframes tvOpen { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tvFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tvRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1000px) {
+  .tv { min-height: 280px; padding: 48px 40px; }
+  .tv-body { gap: 28px; }
+  .tv-br-t { display: inline; }
+}
+@media (max-width: 540px) {
+  .tv { min-height: 240px; padding: 40px 24px; border-radius: 16px; }
+  .tv-body { gap: 24px; }
+  .tv-title { font-size: 24px; }
+  .tv-br-s { display: inline; }
+  .tv .tv-btn { height: 48px; padding: 0 28px !important; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-line { display: none; }
+  .tv-ready .tv-screen, .tv-ready .tv-glow, .tv-ready .tv-title, .tv-ready .tv-btn { clip-path: none; opacity: 1; transform: none; animation: none !important; }
 }

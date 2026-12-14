@@ -403,16 +403,22 @@
     </div>
 
 
-    <!-- ===== 11 엔딩 ===== -->
-    <section class="sec ending">
+    <!-- ===== 11 엔딩 (TV 전원 ON) =====
+         관객/아티스트 문구와 버튼을 둘 다 두고, 지금 탭(body[data-role])에 맞는 것만 보여요
+         JS가 없으면 관객 쪽이 보여요 -->
+    <section class="sec ending" aria-label="오아라이브 시작하기">
       <div class="container">
-        <div class="ending-screen" data-ending>
-          <h3>다음 무대는<br class="mo" /> 당신의 화면에서</h3>
-          <div class="ending-cta">
-            <a class="btn btn-white" href="https://oalive.kr">관람하기</a>
-            <a class="btn btn-white" href="https://tally.so/r/0Q7VPB" target="_blank" rel="noopener">등록 문의하기</a>
+        <div class="tv" data-ending>
+          <span class="tv-screen" aria-hidden="true"><span class="tv-glow"></span></span>
+          <span class="tv-line" aria-hidden="true"></span>
+          <div class="tv-body" data-for="audience">
+            <h3 class="tv-title">다음 무대는<br class="tv-br-s" /> 당신의 화면에서</h3>
+            <a class="btn btn-white tv-btn" href="https://oalive.kr">공연 관람하기<i class="oa-ico tv-arrow" aria-hidden="true">&#xe90b;</i></a>
           </div>
-          <span class="ending-line"></span>
+          <div class="tv-body" data-for="artist">
+            <h3 class="tv-title">오아라이브에서<br class="tv-br-t" /> 더 넓은 세상을 만나보세요</h3>
+            <a class="btn btn-white tv-btn" href="https://tally.so/r/0Q7VPB" target="_blank" rel="noopener">공연영상화·유통 문의하기<i class="oa-ico tv-arrow" aria-hidden="true">&#xe90b;</i></a>
+          </div>
         </div>
       </div>
     </section>
