@@ -84,7 +84,7 @@
     const list = $('[data-ws-list]', ws), listImg = list && $('img', list);
     const motionBtn = $('[data-ws-motion]', ws);
     const pay = $('[data-ws-pay]', ws), payCard = pay && $('.ws-pay-card', pay);
-    const video = $('[data-ws-video]', ws), playBtn = $('[data-ws-play]', ws), muteBtn = $('[data-ws-mute]', ws);
+    const video = $('[data-ws-video]', ws), playBtn = $('[data-ws-play]', ws);
     const fullBtn = $('[data-ws-full]', ws), seek = $('[data-ws-seek]', ws), timeEl = $('[data-ws-time]', ws);
     let idx = 0, visible = false, userPaused = false;
 
@@ -126,9 +126,6 @@
       const p = !video.paused;
       ws.classList.toggle('is-playing', p);
       playBtn.setAttribute('aria-label', p ? '영상 일시정지' : '영상 재생');
-      muteBtn.setAttribute('aria-pressed', String(video.muted));
-      muteBtn.setAttribute('aria-label', video.muted ? '소리 켜기' : '소리 끄기');
-      ws.classList.toggle('is-muted', video.muted);
     };
     const syncTime = () => {
       if (!video || !video.duration) return;
@@ -146,7 +143,6 @@
       video.addEventListener('play', syncPlayer); video.addEventListener('pause', syncPlayer); video.addEventListener('volumechange', syncPlayer);
       video.addEventListener('error', () => ws.classList.add('ws-noVideo'));
       playBtn.addEventListener('click', () => { if (video.paused) { userPaused = false; playVideo(); } else { userPaused = true; video.pause(); } });
-      muteBtn.addEventListener('click', () => { video.muted = !video.muted; });
       seek.addEventListener('input', () => { if (video.duration) video.currentTime = (seek.value / 1000) * video.duration; });
       fullBtn.addEventListener('click', () => {
         const el = $('#ws-pane-2', ws);

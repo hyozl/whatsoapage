@@ -2164,8 +2164,6 @@ body.no-role .sec.ending { display: none; }
 .ws-pl-btn:hover { background: rgba(255, 255, 255, .14); }
 .ws-pl-btn .i-pause, .ws.is-playing .ws-pl-btn .i-play { display: none; }
 .ws.is-playing .ws-pl-btn .i-pause { display: block; }
-.ws-pl-btn .i-sound, .ws:not(.is-muted) .ws-pl-btn .i-muted { display: none; }
-.ws:not(.is-muted) .ws-pl-btn .i-sound { display: block; }
 .ws-time { flex: none; font-size: 12px; font-variant-numeric: tabular-nums; opacity: .9; }
 .ws-seek { --p: 0%; flex: 1 1 auto; min-width: 40px; height: 16px; margin: 0 4px; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .ws-seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--brand-color, #9450e7) var(--p), rgba(255, 255, 255, .35) var(--p)); }

@@ -89,7 +89,7 @@ src/
 | 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 **2곳** 모두 |
 | 등록 문의하기 (신청서) | `index.html` | `tally.so` |
 | 맨 위 영상 | `assets/video/` | `hero.mp4`(영상), `hero.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="hv-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
-| STEP 03 영상 | `assets/video/` | `step3.mp4`(영상), `step3.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="ws-video"` 주소 수정. **mp4(H.264), 1280×720, 5MB 이하** 권장 |
+| STEP 03 영상 | `assets/video/` | `step3.mp4`(영상), `step3.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="ws-video"` 주소 수정. **소리 없는 mp4(H.264), 1280×720, 5MB 이하** 권장 |
 | 첫 화면 제목 | `index.html` | `class="hv-title"` |
 | 관람 단계 화면 (STEP 01 목록 · 02 결제창 배경) | `assets/img/` | `step1-list-pc.jpg` · `step1-list-mo.jpg` · `step2-detail-bg.jpg` · `step2-poster.jpg` 같은 이름으로 덮어쓰기 |
 | WoW 대표 일러스트 | `assets/illust/` | `wow-main.webp` · `wow-main.png` 같은 이름으로 덮어쓰기 (투명 여백이 다른 파일이면 `style.css`의 `#wow .wow-art` 안 `--wow-*` 값 수정) |
