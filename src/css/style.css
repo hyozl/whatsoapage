@@ -2316,6 +2316,32 @@ body.no-role .sec.ending { display: none; }
   #curated .otc-title { margin-top: 12px; font-size: 15px; }
   #curated .otc-thumb { border-radius: 12px; }
 }
+
+/* 좌우 끝 페이드: 움직이지 않는 viewport에 mask (화살표는 viewport 밖 형제라 영향 없음)
+   --otc-peek = 양옆에 걸친 썸네일이 보이는 폭 → 페이드는 그 폭을 넘지 않아 가운데 썸네일은 원본 그대로
+   부드러운 곡선으로 줄어들게 여러 단계로 나눠 경계선이 보이지 않게 */
+#curated .otc-viewport {
+  --otc-peek: max(0px, calc((100% - (var(--otc-vis) * var(--otc-w, var(--otc-item)) + (var(--otc-vis) - 1) * var(--otc-gap))) / 2 - var(--otc-gap)));
+  --otc-fade-pref: clamp(80px, 8vw, 120px);
+  --otc-fade: min(var(--otc-fade-pref), var(--otc-peek));
+  --otc-mask: linear-gradient(to right,
+    rgba(0,0,0,0) 0,
+    rgba(0,0,0,.06) calc(var(--otc-fade) * .2),
+    rgba(0,0,0,.22) calc(var(--otc-fade) * .4),
+    rgba(0,0,0,.5) calc(var(--otc-fade) * .6),
+    rgba(0,0,0,.8) calc(var(--otc-fade) * .8),
+    #000 var(--otc-fade),
+    #000 calc(100% - var(--otc-fade)),
+    rgba(0,0,0,.8) calc(100% - var(--otc-fade) * .8),
+    rgba(0,0,0,.5) calc(100% - var(--otc-fade) * .6),
+    rgba(0,0,0,.22) calc(100% - var(--otc-fade) * .4),
+    rgba(0,0,0,.06) calc(100% - var(--otc-fade) * .2),
+    rgba(0,0,0,0) 100%);
+  -webkit-mask-image: var(--otc-mask); mask-image: var(--otc-mask);
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+@media (max-width: 1000px) { #curated .otc-viewport { --otc-fade-pref: clamp(48px, 7vw, 72px); } }
+@media (max-width: 540px)  { #curated .otc-viewport { --otc-fade-pref: clamp(24px, 8vw, 40px); } }
 @media (prefers-reduced-motion: reduce) { #curated .otc-track { transition: none !important; } }
 
 /* ---------- 10 FAQ (관객·아티스트 공통) UI 정리 ----------
