@@ -136,14 +136,12 @@
       seek.value = Math.round((video.currentTime / video.duration) * 1000);
       seek.style.setProperty('--p', (video.currentTime / video.duration * 100).toFixed(2) + '%');
     };
-    let started = false;
     const playVideo = () => {
       if (!video) return;
-      if (!started && video.readyState >= 1) { video.currentTime = Math.min(3.5, (video.duration || 4) - 0.5); started = true; }   // 맨 위 영상과 다른 장면부터
       const pr = video.play(); if (pr && pr.catch) pr.catch(() => syncPlayer());
     };
     if (video) {
-      video.addEventListener('loadedmetadata', () => { if (!started) { video.currentTime = Math.min(3.5, video.duration - 0.5); started = true; } syncTime(); });
+      video.addEventListener('loadedmetadata', syncTime);
       video.addEventListener('timeupdate', syncTime);
       video.addEventListener('play', syncPlayer); video.addEventListener('pause', syncPlayer); video.addEventListener('volumechange', syncPlayer);
       video.addEventListener('error', () => ws.classList.add('ws-noVideo'));
