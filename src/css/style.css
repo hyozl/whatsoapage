@@ -2366,7 +2366,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    그 안의 실제 콘텐츠(기능 사진 카드 · 지원 카드 · 6주 목록)는 모두 같은 최대 폭 · 같은 시작점·끝점
    (모집 섹션 썸네일 띠는 화면 전체를 쓰는 배경 영역이라 제외, FAQ·하단 배너는 기존 폭 유지) */
 [data-role-panel="artist"] { --art-w: 1180px; }
-#features .fc-grid, #support .sp-grid, #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
+#features .fc-grid, #support .sp-grid { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
 
 /* ---------- 01 히어로 역할 선택 버튼 (영상 안, 마지막 구간에 등장) ----------
    버튼은 맨 아래 CTA와 같은 흰 손그림 버튼(.tv-btn)을 그대로 써요
@@ -2439,3 +2439,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fc-desc { bottom: 24px; left: 20px; right: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { #features .fc-card { will-change: auto; } }
+
+/* 6주 일정: FAQ와 같은 폭(최대 880px, 가운데)으로 통일 */
+#weeks .wk-list { box-sizing: border-box; width: 100%; max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; }
