@@ -2404,7 +2404,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 /* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
 #features .fc-card[data-fc="live"]    { --fc-pos: 50% 50%; --fc-o2: .38; }
 #features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .36; }
-#features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .32; }
+#features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .50; }
 #features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .46; }
 #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }
 #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 50%; --fc-o2: .46; --fc-o3: .42; --fc-o4: .72; }
@@ -2427,7 +2427,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fc-desc { bottom: 28px; font-size: 15px; }
   #features .fc-card[data-fc="live"]    { --fc-pos: 50% 22%; }
   #features .fc-card[data-fc="support"] { --fc-pos: 50% 35%; --fc-o2: .40; }
-  #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; --fc-o2: .36; }
+  #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; --fc-o2: .55; }
   #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; --fc-o2: .52; }
   #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; --fc-o2: .26; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
   #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 70%; --fc-o2: .50; --fc-o3: .46; --fc-o4: .74; }
@@ -2442,3 +2442,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 
 /* 6주 일정: FAQ와 같은 폭(최대 880px, 가운데)으로 통일 */
 #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: 880px !important; margin-left: auto !important; margin-right: auto !important; }
+/* 6주 · FAQ: 제목 묶음과 목록 사이 간격 통일 (40 / 32 / 24) */
+#weeks .sec-head, #faq .sec-head, #faq-artist .sec-head, #faq .sec-head.has-q, #faq-artist .sec-head.has-q { margin-bottom: 40px !important; }
+@media (max-width: 1000px) { #weeks .sec-head, #faq .sec-head, #faq-artist .sec-head, #faq .sec-head.has-q, #faq-artist .sec-head.has-q { margin-bottom: 32px !important; } }
+@media (max-width: 540px)  { #weeks .sec-head, #faq .sec-head, #faq-artist .sec-head, #faq .sec-head.has-q, #faq-artist .sec-head.has-q { margin-bottom: 24px !important; } }
