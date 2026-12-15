@@ -2089,11 +2089,11 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 
 /* ==========================================================================
    03 WoW: 대표 일러스트 + 정의 (#wow 안에서만 적용 · 정적인 소개 영역)
-   .wow-art 그림: assets/illust/wow-main.svg (그려진 영역만 남기도록 viewBox를 잘라 둔 파일, 1254×589)
+   .wow-art 그림: assets/illust/wow-main.svg (그려진 영역만 남기도록 viewBox를 잘라 둔 파일, 1254×578)
    가로로 긴 그림이라 예전 그림과 높이가 비슷하도록 최대 폭 PC 520 · 1000px 이하 440 · 540px 이하 320
    다른 그림으로 바꿀 때 여백이 있으면 --wow-w / --wow-x / --wow-y 로 잘라 보이게, --wow-ratio 는 보이는 영역 비율
    ========================================================================== */
-#wow .wow-art { --wow-ratio: 1254 / 589; --wow-w: 100%; --wow-x: 0%; --wow-y: 0%;
+#wow .wow-art { --wow-ratio: 1254 / 578; --wow-w: 100%; --wow-x: 0%; --wow-y: 0%;
   position: relative; width: 100%; max-width: 520px; aspect-ratio: var(--wow-ratio); margin: 0 auto; }
 #wow .wow-art img { display: block; }
 #wow .wow-art img { position: absolute; left: var(--wow-x); top: var(--wow-y); width: var(--wow-w); max-width: none; height: auto; object-fit: contain; }
@@ -2393,17 +2393,21 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #features .fc-card:nth-child(3n+2) { transform: translate3d(0, var(--fc2), 0); }
 #features .fc-card:nth-child(3n)   { transform: translate3d(0, var(--fc3), 0); }
 #features .fc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fc-pos, 50% 50%); z-index: 0; }
+/* 토스처럼: 사진은 밝게 두고 옅게만 덮고, 아래쪽은 점점 흐려지는 블러 + 어둡게 (설명 글 자리) */
+#features .fc-card::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48%; z-index: 1; pointer-events: none;
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
 #features .fc-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .10)) 0%, rgba(0,0,0,var(--fc-o2, .25)) 45%, rgba(0,0,0,var(--fc-o3, .30)) 65%, rgba(0,0,0,var(--fc-o4, .60)) 100%); }
-#features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; }
+  background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .12)) 0%, rgba(0,0,0,var(--fc-o2, .22)) 45%, rgba(0,0,0,var(--fc-o3, .34)) 68%, rgba(0,0,0,var(--fc-o4, .62)) 100%); }
+#features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.25), 0 0 24px rgba(0,0,0,.4); }
 #features .fc-desc { position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 2; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.6; color: #fff; word-break: keep-all; }
 /* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
-#features .fc-card[data-fc="live"]    { --fc-pos: 50% 50%; --fc-o2: .55; --fc-o3: .42; }
-#features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .62; --fc-o3: .52; }
-#features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .40; --fc-o3: .36; }
-#features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .55; --fc-o3: .50; }
+#features .fc-card[data-fc="live"]    { --fc-pos: 50% 50%; --fc-o2: .38; }
+#features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .30; }
+#features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .32; }
+#features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .46; }
 #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }
-#features .fc-card[data-fc="sign"]    { --fc-pos: 50% 50%; }
+#features .fc-card[data-fc="sign"]    { --fc-pos: 50% 50%; --fc-o2: .46; --fc-o3: .42; --fc-o4: .72; }
 
 /* 태블릿: 2열 × 3행, 높이 차이·움직임 작게 */
 @media (max-width: 1000px) {
@@ -2422,11 +2426,11 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fc-title { font-size: 20px; top: 44%; }
   #features .fc-desc { bottom: 28px; font-size: 15px; }
   #features .fc-card[data-fc="live"]    { --fc-pos: 50% 8%; }
-  #features .fc-card[data-fc="support"] { --fc-pos: 50% 10%; --fc-o2: .66; --fc-o3: .55; }
-  #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; }
-  #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; }
-  #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
-  #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 70%; }
+  #features .fc-card[data-fc="support"] { --fc-pos: 50% 10%; --fc-o2: .40; }
+  #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; --fc-o2: .36; }
+  #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; --fc-o2: .52; }
+  #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; --fc-o2: .26; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
+  #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 70%; --fc-o2: .50; --fc-o3: .46; --fc-o4: .74; }
 }
 @media (max-width: 540px) {
   #features .sec-head { margin-bottom: 40px !important; }
