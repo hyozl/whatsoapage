@@ -1896,9 +1896,15 @@ body.no-role .sec.ending { display: none; }
 .wkf-img { transition: opacity .35s linear; }
 
 /* ===== 아티스트: 오아라이브가 도와드려요 (2×2 카드 · 왼쪽 글 + 오른쪽 손그림 자리) ===== */
-
-
-
+.sp-grid { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 28px; }
+.sp-card { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 224px; padding: 40px 36px 32px 40px; border: 1px solid #D1D1D1; border-radius: 32px; background: #fff; text-align: left; }
+.sp-txt h4 { font-size: 24px; line-height: 1.35; font-weight: 600; color: #212121; }
+.sp-txt p { margin-top: 16px; font-size: 16px; line-height: 1.6; color: #676767; }
+.sp-illust { flex: none; align-self: flex-end; width: 150px; aspect-ratio: 150 / 110; }
+.sp-illust img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (max-width: 1000px) { .sp-grid { gap: 16px; } .sp-card { min-height: 190px; padding: 28px 24px 24px 28px; border-radius: 24px; } .sp-txt h4 { font-size: 20px; } .sp-illust { width: 120px; } }
+@media (max-width: 767px) { .sp-grid { grid-template-columns: 1fr; gap: 12px; } .sp-card { min-height: 0; padding: 24px 20px 20px 24px; border-radius: 20px; } .sp-illust { width: 96px; } }
+@media (max-width: 540px) { .sp-txt h4 { font-size: 16px; } .sp-txt p { margin-top: 8px; font-size: 15px; } }
 /* 6주 흐름 · 모바일도 PC처럼: 왼쪽 그림(고정·디졸브) + 오른쪽 선·글자, 크기만 작게 */
 @media (max-width: 767px) {
   .wkf { grid-template-columns: 38% minmax(0, 1fr); column-gap: 8px; }
@@ -1921,13 +1927,15 @@ body.no-role .sec.ending { display: none; }
   .wkf-track { padding-left: 64px; }
 }
 /* 지원 카드 손그림: 원본 비율(거의 정사각형) */
-
-
+.sp-illust { width: 150px; aspect-ratio: 656 / 679; }
+@media (max-width: 1000px) { .sp-illust { width: 120px; } }
+@media (max-width: 767px) { .sp-illust { width: 92px; } }
 /* 지원 카드 손그림 크게 */
-
-
-
-
+.sp-illust { width: 190px; }
+@media (max-width: 1000px) { .sp-illust { width: 150px; } }
+@media (max-width: 767px) { .sp-illust { width: 116px; } }
+@media (max-width: 767px) { .sp-card { gap: 12px; } .sp-illust { width: 104px; } }
+@media (max-width: 400px) { .sp-illust { width: 84px; } }
 /* 6주 흐름: 디졸브 대신, 주차마다 그림이 차례로 나타나서 그대로 남아요 (따라 내려오지 않음) */
 .wkf-stage { position: relative; }
 .wkf-stage .wkf-stick { position: absolute !important; inset: 0; top: 0 !important; height: auto !important; aspect-ratio: auto !important; margin: 0 !important; max-width: none !important; background: none !important; }
@@ -2437,65 +2445,4 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fx-desc { margin-top: 8px; font-size: 15px; text-wrap: balance; }
   #features .fx-desc br { display: none; } /* 좁은 칸에서는 강제 줄바꿈 대신 고르게 나눠요 */
   #features .fx-title { text-wrap: balance; }
-}
-
-/* ---------- 08 지원: 와이드 스포트라이트 ----------
-   화면 전체 연라벤더 배경 · 제목 → 밑줄 탭 → 무대(조명·바닥 빛·캐릭터) → 설명, 한 중앙축
-   캐릭터는 그림마다 안쪽 여백이 달라서, 실제 그려진 크기(--k)와 발끝 위치(--off)를 재서 크기·바닥선을 맞췄어요 */
-#support { background: #F6F4FC; overflow-x: clip; }
-#support .container { display: block !important; }
-#support .spot { --sz: 200px; --area: 300px; --base: 262px; --light-w: 600px; }
-#support .spot-tabs { position: relative; display: flex; justify-content: center; gap: 44px; }
-#support .spot-tab { position: relative; height: 48px; padding: 0 2px; border: 0; background: none; font: inherit; font-size: 20px; font-weight: 400; color: var(--brand-color-low, #676767); white-space: nowrap; cursor: pointer; }
-#support .spot-tab:hover { color: var(--brand-color-black, #212121); }
-#support .spot-tab.is-on { color: var(--brand-color, #9450e7); font-weight: 600; }
-#support .spot-tab:focus { outline: none; }
-#support .spot-tab:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 2px; border-radius: 4px; }
-#support .spot-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; border-radius: 2px; background: var(--brand-color, #9450e7); pointer-events: none; transition: transform .3s ease-in-out, width .3s ease-in-out; }
-
-#support .spot-stage { position: relative; display: grid; }
-/* 조명: 탭 바로 아래 가운데에서 시작해 아래로 넓어지는 흰 빛. 모양은 ::before, 번짐은 부모의 blur */
-#support .spot-light { position: absolute; left: 50%; top: 0; width: var(--light-w); height: calc(var(--base) + 16px); translate: -50% 0; z-index: 0; pointer-events: none; filter: blur(14px); }
-#support .spot-light::before { content: ""; position: absolute; inset: 0; clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, rgba(255,255,255,.7) 55%, rgba(255,255,255,.35) 100%); }
-/* 바닥 빛: 발밑에 가로로 넓은 타원 */
-#support .spot-floor { position: absolute; left: 50%; top: calc(var(--base) - 48px); width: calc(var(--light-w) * 1.15); height: 96px; translate: -50% 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(255,255,255,1) 0%, rgba(255,255,255,.85) 45%, rgba(255,255,255,0) 100%); }
-#support .spot.is-dim .spot-light { animation: spotDim 400ms ease-in-out; }
-@keyframes spotDim { 0% { opacity: 1; } 37.5% { opacity: .6; } 100% { opacity: 1; } }
-
-/* 패널 4개를 한 칸에 겹침. 나가는 쪽 0~150ms, 들어오는 쪽 150~400ms */
-#support .spot-panel { grid-area: 1 / 1; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; opacity: 0; visibility: hidden; transition: opacity 150ms ease-in-out, visibility 0s linear 150ms; }
-#support .spot-panel.is-on { opacity: 1; visibility: visible; transition: opacity 250ms ease-in-out 150ms, visibility 0s linear 150ms; }
-#support .spot-char { position: relative; display: block; width: 100%; height: var(--area); pointer-events: none; }
-#support .spot-char img { position: absolute; left: 50%; translate: -50% 0; height: calc(var(--sz) * var(--k)); width: auto; max-width: none; bottom: calc(var(--area) - var(--base) - var(--sz) * var(--off)); }
-#support .spot-char::before { content: ""; position: absolute; left: 50%; top: calc(var(--base) - 9px); width: calc(var(--sz) * .8); height: 18px; translate: -50% 0;
-  border-radius: 50%; background: radial-gradient(closest-side, rgba(148,80,231,.2), rgba(148,80,231,0)); }
-#support .spot-panel[data-char="web"]      { --k: 1.195; --off: .147; }
-#support .spot-panel[data-char="camera"]   { --k: 1.282; --off: .146; }
-#support .spot-panel[data-char="rating"]   { --k: 1.493; --off: .296; }
-#support .spot-panel[data-char="contract"] { --k: 1.153; --off: .092; }
-#support .spot-desc { margin: 24px 0 0; font-size: 16px; line-height: 1.6; color: var(--brand-color-low, #676767); text-align: center; word-break: keep-all; }
-
-@media (max-width: 1000px) {
-  #support .spot { --sz: 168px; --area: 256px; --base: 222px; --light-w: 500px; }
-  #support .spot-tab { font-size: 16px; }
-  #support .spot-tabs { gap: 32px; }
-}
-/* 탭 4개가 한 줄에 안 들어가면 2×2 글자 탭. 밑줄은 고른 탭 아래에 바로 */
-@media (max-width: 700px) {
-  #support .spot-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; justify-items: center; }
-  #support .spot-tab { min-height: 44px; height: auto; }
-  #support .spot-tab.is-on::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 3px; border-radius: 2px; background: var(--brand-color, #9450e7); }
-  #support .spot-bar { display: none; }
-}
-@media (max-width: 540px) {
-  #support .spot { --sz: 132px; --area: 212px; --base: 184px; --light-w: 340px; }
-  #support .spot-tab { font-size: 15px; }
-  #support .spot-desc { margin-top: 20px; font-size: 15px; }
-}
-@media (max-width: 360px) { #support .spot { --sz: 118px; --area: 196px; --base: 170px; --light-w: 300px; } }
-@media (prefers-reduced-motion: reduce) {
-  #support .spot-panel, #support .spot-panel.is-on, #support .spot-bar { transition: none !important; }
-  #support .spot.is-dim .spot-light { animation: none; }
 }
