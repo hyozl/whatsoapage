@@ -792,13 +792,14 @@
 
 
 /* ---------- 09 6주: WEEK 6 OPEN 손그림 동그라미 ----------
+   동그라미는 붓 모양(채운 도형)이라, 중심을 따라가는 마스크 선(.wk-open-draw)을 그려서 드러내요
    화면에 들어오면 한 번만, 0.8초 동안 선이 그려지고 펜 끝이 선 끝을 따라가다 사라져요
    JS가 없거나 움직임 줄이기면 처음부터 다 그려진 상태 */
 (() => {
   const box = document.querySelector('[data-wk-open]');
   if (!box || !('IntersectionObserver' in window)) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const svg = box.querySelector('svg'), path = box.querySelector('path'), pen = box.querySelector('.wk-pen');
+  const svg = box.querySelector('svg'), path = box.querySelector('.wk-open-draw'), pen = box.querySelector('.wk-pen');
   const TIP = { x: 235 / 375.94, y: 662 / 685.09 }; // pen.svg에서 펜 끝(보라 촉)
   const DUR = 800;
   // pathLength=100 이라 대시는 100 기준, 펜 위치는 실제 길이로 (탭이 숨겨진 동안엔 길이를 재지 않아요)
@@ -808,8 +809,8 @@
   const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); // ease-in-out
   const place = (len) => {
     const pt = path.getPointAtLength(len);
-    const k = svg.clientWidth / 84; // viewBox 84×44
-    pen.style.transform = 'translate(' + (pt.x * k - pen.offsetWidth * TIP.x).toFixed(1) + 'px,' + (pt.y * k - pen.offsetHeight * TIP.y).toFixed(1) + 'px)';
+    const k = svg.clientWidth / 140; // viewBox 40 3 140 87
+    pen.style.transform = 'translate(' + ((pt.x - 40) * k - pen.offsetWidth * TIP.x).toFixed(1) + 'px,' + ((pt.y - 3) * k - pen.offsetHeight * TIP.y).toFixed(1) + 'px)';
   };
   const run = () => {
     let t0 = 0;

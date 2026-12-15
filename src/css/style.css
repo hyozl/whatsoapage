@@ -2353,11 +2353,13 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #weeks .wk-desc { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; overflow-wrap: anywhere; }
 #weeks .wk-cta { display: flex; justify-content: center; margin-top: 48px; }
 
-/* OPEN: 기울인 손글씨 + 손으로 그린 동그라미(SVG), 펜은 그리는 동안만 */
-#weeks .wk-open { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 84px; height: 44px; }
-#weeks .wk-open-txt { font-family: "Ordinary Artist", "Noto Sans KR", sans-serif; font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: .06em; color: var(--brand-color, #9450e7); transform: rotate(-7deg); }
-#weeks .wk-open-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-#weeks .wk-open-ring path { fill: none; stroke: var(--brand-color, #9450e7); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+/* OPEN: 보라 손글씨 open + 붓으로 그린 동그라미 (assets 원본 open.svg 디자인), 펜은 그리는 동안만 */
+#weeks .wk-open { position: relative; display: inline-block; flex: none; width: 96px; aspect-ratio: 140 / 87; margin: -14px 0; } /* 위아래로 줄 높이를 늘리지 않게 (제목 줄과 WEEK 줄 맞춤) */
+#weeks .wk-open-svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#weeks .wk-open-txt { font-family: "Ordinary Artist", "Noto Sans KR", sans-serif; fill: var(--brand-color, #9450e7); }
+#weeks .wk-open-ring { fill: var(--brand-color, #9450e7); }
+/* 마스크 선: 동그라미(붓 모양) 중심을 따라가는 굵은 흰 선. 이 선이 그려진 만큼 동그라미가 보여요 */
+#weeks .wk-open-draw { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
 #weeks .wk-pen { position: absolute; left: 0; top: 0; width: auto; height: 40px; opacity: 0; pointer-events: none; transition: opacity .25s ease-out; }
 #weeks .wk-open.is-drawing .wk-pen { opacity: 1; transition: none; }
 
@@ -2379,8 +2381,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #weeks .wk-title { font-size: 16px; line-height: 1.4; gap: 4px 10px; }
   #weeks .wk-desc { font-size: 15px; }
   #weeks .wk-week { width: 64px; font-size: 18px; line-height: 1.25; }
-  #weeks .wk-open { width: 64px; height: 34px; }
-  #weeks .wk-open-txt { font-size: 15px; }
+  #weeks .wk-open { width: 72px; margin: -14px 0 -4px; }
   #weeks .wk-pen { height: 32px; }
 }
 @media (max-width: 360px) { #weeks .wk-row { column-gap: 14px; } #weeks .wk-week { width: 58px; font-size: 16px; } }
