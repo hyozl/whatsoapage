@@ -1796,7 +1796,6 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 
 
 /* 아직 고르지 않았을 때는 아래 공통 섹션(마지막 행동 유도)도 숨겨요 */
-body.no-role .sec.ending { display: none; }
 
 /* ===== WoW 3칸 → 카드 (ORDINARY ARTIST 카드 구조, 연회색 테두리 · 안은 비움) ===== */
 
@@ -1937,17 +1936,7 @@ body.no-role .sec.ending { display: none; }
 }
 
 /* 관객 / 아티스트 탭: 언더라인 탭 (두 탭 같은 너비·높이, 고른 탭만 브랜드 퍼플 600 + 밑줄) */
-.rtabs { background: #fff; }
-.rtabs-inner { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--brand-color-border-light, #ededed); }
-.rtab { position: relative; height: 64px; padding: 0 12px; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 400; color: var(--brand-color-low, #676767); cursor: pointer; white-space: nowrap; }
-.rtab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: transparent; }
-.rtab:hover { color: var(--brand-color-black, #212121); }
-.rtab.is-on { color: var(--brand-color, #9450e7); font-weight: 600; }
-.rtab.is-on::after { background: var(--brand-color, #9450e7); }
-.rtab:focus { outline: none; }
-.rtab:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: -4px; border-radius: 4px; }
-@media (max-width: 1000px) { .rtab { height: 56px; } }
-@media (max-width: 540px) { .rtab { height: 52px; font-size: 15px; } }
+/* (영상 아래 관객 / 아티스트 탭은 없앴어요. 역할 선택은 영상 안 .hv-roles 버튼) */
 
 /* 움직임 줄이기: 고정·확대 없이 타이틀 → 영상(카피 포함) → 탭 순서로 그대로 보여줘요 */
 .hv.hv-static .hv-track { height: auto; }
@@ -2258,12 +2247,12 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 .tv-br-s, .tv-br-t { display: none; }
 
 /* 버튼: 공통 드로잉 흰 버튼 그대로, 글자·화살표 한 묶음. hover는 화살표만 3px */
-.tv .tv-btn, .tv .tv-btn:hover, .tv .tv-btn:active, .tv .tv-btn:focus-visible {
+:is(.tv, .hv-roles) .tv-btn, :is(.tv, .hv-roles) .tv-btn:hover, :is(.tv, .hv-roles) .tv-btn:active, :is(.tv, .hv-roles) .tv-btn:focus-visible {
   border-image: url("../assets/ui/btn-white.svg") 16 26 fill / 18px 28px stretch !important; color: var(--brand-color-black, #212121) !important; transform: none !important; }
-.tv .tv-btn { height: 52px; padding: 0 32px !important; gap: 8px; font-size: 16px; font-weight: 600 !important; white-space: nowrap; }
-.tv .tv-btn .tv-arrow { font-size: 22px; line-height: 1; margin: 0; transition: transform .2s ease-out; }
-.tv .tv-btn:hover .tv-arrow, .tv .tv-btn:focus-visible .tv-arrow { transform: translateX(3px); }
-.tv .tv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+:is(.tv, .hv-roles) .tv-btn { height: 52px; padding: 0 32px !important; gap: 8px; font-size: 16px; font-weight: 600 !important; white-space: nowrap; }
+:is(.tv, .hv-roles) .tv-btn .tv-arrow { font-size: 22px; line-height: 1; margin: 0; transition: transform .2s ease-out; }
+:is(.tv, .hv-roles) .tv-btn:hover .tv-arrow, :is(.tv, .hv-roles) .tv-btn:focus-visible .tv-arrow { transform: translateX(3px); }
+:is(.tv, .hv-roles) .tv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* 전원 ON: 0~150 가운데 선 → 150~450 화면이 위아래로 열림 → 350~600 조명 → 450~700 타이틀 → 550~800 버튼 */
 .tv-ready .tv-screen { clip-path: inset(50% 0 50% 0); }
@@ -2290,7 +2279,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .tv-body { gap: 24px; }
   .tv-title { font-size: 24px; }
   .tv-br-s { display: inline; }
-  .tv .tv-btn { height: 48px; padding: 0 28px !important; font-size: 15px; }
+  :is(.tv, .hv-roles) .tv-btn { height: 48px; padding: 0 28px !important; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tv-line { display: none; }
@@ -2402,3 +2391,17 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    (모집 섹션 썸네일 띠는 화면 전체를 쓰는 배경 영역이라 제외, FAQ·하단 배너는 기존 폭 유지) */
 [data-role-panel="artist"] { --art-w: 1180px; }
 #features .fx-grid, #support .sp-grid, #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
+
+/* ---------- 01 히어로 역할 선택 버튼 (영상 안, 마지막 구간에 등장) ----------
+   버튼은 맨 아래 CTA와 같은 흰 손그림 버튼(.tv-btn)을 그대로 써요
+   위치·투명도는 JS가 스크롤 진행률로 정해요 (82~94%: 카피가 살짝 올라가고 버튼이 24px 아래에서 올라옴) */
+.hv-roles { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 16px; padding: 0 20px; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.hv-roles.is-on { pointer-events: auto; }
+@media (max-width: 540px) {
+  .hv-roles { display: grid; grid-template-columns: max-content; justify-content: center; gap: 12px; }
+  .hv-roles .tv-btn { width: 100%; justify-content: center; }
+}
+/* 움직임 줄이기: 카피와 버튼을 영상 상자 안 가운데에 함께 (JS가 --hv-ch, --hv-bh 를 넣어줘요) */
+.hv.hv-static .hv-roles { grid-area: media; position: relative; top: auto; align-self: center; opacity: 1 !important; transform: none !important; pointer-events: auto; margin-top: calc(var(--hv-ch, 100px) + var(--hv-gap, 40px)); }
+.hv.hv-static .hv-copy { margin-bottom: calc(var(--hv-bh, 52px) + var(--hv-gap, 40px)); }
+.hv.hv-static .hv-media { min-height: calc(var(--hv-ch, 100px) + var(--hv-bh, 52px) + var(--hv-gap, 40px) + 64px); }

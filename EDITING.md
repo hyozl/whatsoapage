@@ -62,7 +62,7 @@ git push
 src/
 ├─ index.html          ← 모든 글·링크·섹션 순서 (대부분 여기만 고치면 돼요)
 ├─ css/style.css       ← 모양(색·크기·간격·모션). 맨 아래에 추가한 규칙일수록 우선 적용돼요
-├─ js/main.js          ← 움직임(탭 전환, STEP 자동 넘김, WoW 바, 카드 회전, 데이터 불러오기)
+├─ js/main.js          ← 움직임(관객/아티스트 전환, 히어로 버튼, WoW 바, 카드 회전, 데이터 불러오기)
 └─ assets/
    ├─ img/             ← 관람 단계 캡처, 아티스트 카드 이미지
    ├─ video/           ← 맨 위 영상 (hero.mp4 + 포스터 hero.jpg), STEP 03 영상 (step3.mp4 + 포스터 step3.jpg)
@@ -98,7 +98,7 @@ src/
 | 관람 단계 결제창 글자 | `index.html` | `class="ws-pay-card"` |
 | 첫 화면 두 번째 문구 (영상이 화면 가득 찬 뒤 나오는 글) | `index.html` | `class="hv-copy"` |
 | 첫 화면 움직임 타이밍 | `js/main.js` | `01 히어로` 검색 (`render()` 안의 `seg(p, 시작, 끝)` 값) |
-| 관객 / 아티스트 탭 글자 | `index.html` | `class="rtab"` |
+| 관객 / 아티스트 버튼 글자 | `index.html` | 히어로 안 `class="hv-roles"` 의 두 `<a>` (화살표 `<i>`는 그대로) |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
 | 6주 일정 문구 | `index.html` | `id="weeks"` 의 `li.wk-row` 6줄 (WEEK `.wk-week`, 제목 `.wk-title`, 설명 `.wk-desc`). WEEK 6 줄의 OPEN 손그림(`.wk-open`)은 그대로 두세요 |
 | 아티스트 카드 위쪽 이미지 | `index.html` | `data-thumbs` 에 썸네일 경로를 쉼표로 (여러 개면 무작위, 비우면 연보라 칸) |

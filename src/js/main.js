@@ -523,50 +523,48 @@
   tabs.forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.tab)));
   $$('[data-faq-tab]').forEach((a) => a.addEventListener('click', () => selectTab(a.dataset.faqTab)));
 
-  /* ---------- 관객 / 아티스트 탭: 고른 쪽 내용만 보여줘요 ---------- */
-  const roleTabs = $$('[data-role-tab]');
+  /* ---------- 관객 / 아티스트: 고른 쪽 내용만 보여줘요 ----------
+     기본은 관객 내용 (처음부터 보임, 자동 스크롤 없음). 영상 안 버튼 [data-role-go] 이나 주소 #forAudience / #forArtist 로 바꿔요
+     - 버튼: 내용 전환 + 그 쪽 첫 섹션(관객 #how · 아티스트 #artist)으로 부드럽게 이동, 주소는 바뀔 때만 기록 추가(같으면 덮어씀)
+     - 뒤로/앞으로: 주소에 맞는 쪽으로 전환 · 안 보이는 쪽은 hidden 이라 화면낭독기·키보드에서도 빠져요 */
   const rolePanels = $$('[data-role-panel]');
-  const roleBar = $('.rtabs');
   const headerEl = $('.site-header');
   const setHeaderVar = () => document.documentElement.style.setProperty('--hdr', (headerEl ? headerEl.offsetHeight : 0) + 'px');
   setHeaderVar(); window.addEventListener('resize', setHeaderVar);
-  const setRole = (role, scroll) => {
-    roleTabs.forEach((t) => {
-      const on = t.dataset.roleTab === role;
-      t.classList.toggle('is-on', on);
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-    });
-    rolePanels.forEach((p) => {
-      p.hidden = p.dataset.rolePanel !== role;
-    });
-    document.body.classList.remove('no-role');
-    document.body.dataset.role = role === 'artist' ? 'artist' : 'audience';   // 엔딩 CTA 문구·링크 전환
-    selectTab(role === 'artist' ? 'artist' : 'aud');   // FAQ 탭도 같이
-    history.replaceState(null, '', role === 'artist' ? '#forArtist' : '#forAudience');
-    if (scroll && roleBar) {
-      const panelEl = document.getElementById('panel-' + (role === 'artist' ? 'artist' : 'audience'));
-      const top = (panelEl || roleBar).getBoundingClientRect().top + window.scrollY - (headerEl ? headerEl.offsetHeight : 0);
-      window.scrollTo({ top, behavior: REDUCE ? 'auto' : 'smooth' });
-    }
+  const ROLE_FIRST = { audience: 'how', artist: 'artist' };
+  const roleOf = (hash) => {
+    if (/^#?forArtist$/i.test(hash)) return 'artist';
+    if (/^#?forAudience$/i.test(hash)) return 'audience';
+    const id = (hash || '').replace(/^#/, '');
+    const el = id && document.getElementById(id);
+    const panel = el && el.closest('[data-role-panel]');
+    return panel ? panel.dataset.rolePanel : null;
   };
-  // 탭을 눌러도 화면은 그 자리에 있어요 (맨 위로 가지 않음). 고른 쪽 내용이 탭 바로 아래에 열려요
-  roleTabs.forEach((t) => t.addEventListener('click', () => setRole(t.dataset.roleTab, false)));
-  // 키보드: ← → / Home End 로 탭 사이 이동 (WAI-ARIA 탭 패턴)
-  roleTabs.forEach((t, i) => t.addEventListener('keydown', (e) => {
-    let n = null;
-    if (e.key === 'ArrowRight') n = (i + 1) % roleTabs.length;
-    else if (e.key === 'ArrowLeft') n = (i - 1 + roleTabs.length) % roleTabs.length;
-    else if (e.key === 'Home') n = 0;
-    else if (e.key === 'End') n = roleTabs.length - 1;
-    if (n === null) return;
-    e.preventDefault();
-    roleTabs[n].focus();
-    setRole(roleTabs[n].dataset.roleTab, false);
-  }));
-  $$('[data-role-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); setRole(a.dataset.roleGo, true); }));
-  // 숨겨진 쪽 섹션으로 가는 링크(#artist 등)를 누르면 탭부터 바꿔요
+  let curRole = null;
+  const setRole = (role) => {
+    role = role === 'artist' ? 'artist' : 'audience';
+    if (role === curRole) return;
+    curRole = role;
+    rolePanels.forEach((p) => { p.hidden = p.dataset.rolePanel !== role; });
+    document.body.dataset.role = role;                     // 하단 CTA 문구·링크
+    selectTab(role === 'artist' ? 'artist' : 'aud');      // FAQ도 같이
+    window.dispatchEvent(new Event('resize'));             // 새로 보이는 섹션들이 크기를 다시 재도록
+  };
+  const scrollToEl = (el, smooth) => {
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - (headerEl ? headerEl.offsetHeight : 0);
+    window.scrollTo({ top: Math.max(0, top), behavior: smooth && !REDUCE ? 'smooth' : 'auto' });
+  };
+  const goRole = (role, push) => {
+    setRole(role);
+    const hash = role === 'artist' ? '#forArtist' : '#forAudience';
+    if (location.hash !== hash) history[push ? 'pushState' : 'replaceState']({ role }, '', hash);
+    requestAnimationFrame(() => scrollToEl(document.getElementById(ROLE_FIRST[curRole]), true));
+  };
+  $$('[data-role-go]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goRole(a.dataset.roleGo, true); }));
+  // 안 보이는 쪽 섹션으로 가는 링크(#weeks 등)를 누르면 그 쪽으로 바꾸고 이동
   $$('a[href^="#"]').forEach((a) => {
+    if (a.hasAttribute('data-role-go')) return;
     const id = a.getAttribute('href').slice(1);
     const target = id && document.getElementById(id);
     const panel = target && target.closest('[data-role-panel]');
@@ -574,18 +572,31 @@
     a.addEventListener('click', (e) => {
       if (!panel.hidden) return;
       e.preventDefault();
-      setRole(panel.dataset.rolePanel, false);
-      requestAnimationFrame(() => target.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth' }));
+      setRole(panel.dataset.rolePanel);
+      history.pushState({ role: panel.dataset.rolePanel }, '', '#' + id);
+      requestAnimationFrame(() => scrollToEl(target, true));
     });
   });
-  // 처음에는 아무 쪽도 열지 않아요: 첫 화면에서 관객 / 아티스트를 골라야 아래 섹션이 열려요
-  rolePanels.forEach((p) => { p.hidden = true; });
-  document.body.classList.add('no-role');
-  if (/forArtist|artist|weeks|features|support/i.test(location.hash)) setRole('artist', false);
-  else if (/forAudience|how|wow|curated|categories|faq/i.test(location.hash)) setRole('audience', false);
-  window.addEventListener('hashchange', () => {
-    if (/forArtist/i.test(location.hash)) setRole('artist', true);
-    else if (/forAudience/i.test(location.hash)) setRole('audience', true);
+  // 처음: 주소에 맞는 쪽 (없으면 관객). #forAudience / #forArtist 나 섹션 주소로 들어오면 그 섹션으로 이동
+  // 스크롤 위치는 브라우저가 되돌리지 않고 여기서 정해요 (전환 직후 높이가 바뀌어 엉뚱한 곳에 멈추지 않게)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const initRole = roleOf(location.hash);
+  setRole(initRole || 'audience');
+  if (initRole) {
+    const id = location.hash.slice(1);
+    const el = /^for(Audience|Artist)$/i.test(id) ? document.getElementById(ROLE_FIRST[curRole]) : document.getElementById(id);
+    const jump = () => scrollToEl(el, false);
+    requestAnimationFrame(jump);
+    window.addEventListener('load', jump, { once: true });
+  }
+  // 뒤로 / 앞으로: 주소에 맞는 쪽으로 (주소가 없으면 관객)
+  window.addEventListener('popstate', () => {
+    const r = roleOf(location.hash);
+    if (!r) { if (!location.hash) setRole('audience'); return; }   // #hero 같은 다른 앵커는 그대로 둬요
+    setRole(r);
+    const id = location.hash.slice(1);
+    const el = /^for(Audience|Artist)$/i.test(id) ? document.getElementById(ROLE_FIRST[curRole]) : document.getElementById(id);
+    requestAnimationFrame(() => scrollToEl(el, false));
   });
 
   /* ---------- 스크롤에 따라 채워지는 것들 ---------- */
@@ -671,6 +682,7 @@
   const media = hero.querySelector('.hv-media'), video = hero.querySelector('.hv-video');
   const dim = hero.querySelector('.hv-dim'), copy = hero.querySelector('.hv-copy');
   const play = hero.querySelector('.hv-play');
+  const roles = hero.querySelector('.hv-roles');   // 역할 선택 버튼 2개 (마지막 구간에 등장)
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)');
   // 영상 안쪽 글 영역: 같은 글을 흰색으로 한 벌 더 만들어 영상 레이어 안에 넣어요 (화면낭독기에는 숨김)
   // → 영상과 함께 clip-path로 잘려서, 영상이 덮은 부분만 흰색 / 덮지 않은 부분은 검정으로 보여요 (글자 중간에서도 정확히)
@@ -700,12 +712,15 @@
   const easeIn = (t) => t * t * t;
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   const mix = (a, b, t) => a + (b - a) * t;
-  let start = 0, dist = 1, T0 = 0, S0 = 0, R0 = 24, C0 = 0, C1 = 0, TH = 0, CH = 0, ready = false;
+  let start = 0, dist = 1, T0 = 0, S0 = 0, R0 = 24, C0 = 0, C1 = 0, TH = 0, CH = 0, BH = 0, GAP = 40, ready = false;
 
   // 위치·크기는 여기서만 재요 (처음 · 리사이즈 · 글꼴 로드 후). 스크롤할 때는 계산만 해요
   const measure = () => {
     hero.classList.toggle('hv-static', REDUCE.matches);
-    if (REDUCE.matches) { media.style.clipPath = ''; text.style.transform = ''; [title, copy].forEach((el) => { el.style.opacity = ''; el.style.visibility = ''; }); ready = false; return; }
+    // 카피 ↔ 버튼 간격: PC 40 · 540px 이하 28 / 높이는 움직임 줄이기 화면에서도 써요
+    GAP = pin.offsetWidth > 540 ? 40 : 28;
+    if (roles) { BH = roles.offsetHeight; hero.style.setProperty('--hv-bh', BH + 'px'); hero.style.setProperty('--hv-ch', copy.offsetHeight + 'px'); hero.style.setProperty('--hv-gap', GAP + 'px'); }
+    if (REDUCE.matches) { media.style.clipPath = ''; text.style.transform = ''; [title, copy].forEach((el) => { el.style.opacity = ''; el.style.visibility = ''; }); if (roles) { roles.style.opacity = ''; roles.style.transform = ''; roles.classList.add('is-on'); } ready = false; return; }
     const root = getComputedStyle(document.documentElement);
     const hdr = parseFloat(root.getPropertyValue('--hdr')) || 0;
     const pad = parseFloat(root.getPropertyValue('--standard-padding')) || 64;   // 타이틀 위 여백
@@ -733,19 +748,35 @@
     // 글 영역: 0~80% 동안 처음 타이틀 중심 → 영상 정중앙 (처음엔 천천히 → 40% 무렵부터 영상 안으로)
     const k = seg(p, 0, 0.80);
     const c = mix(C0, C1, k < 0.5 ? 0.5 * easeIn(k * 2) : 0.5 + 0.5 * easeOut((k - 0.5) * 2));
-    const tf = 'translate3d(0,' + c.toFixed(2) + 'px,0)';
+    // 마지막 구간 82~94%: 카피가 (간격+버튼 높이)/2 만큼 올라가고, 버튼이 24px 아래에서 올라오며 나타나요 → 카피+버튼 묶음이 영상 정중앙
+    const b = roles ? ease(seg(p, 0.82, 0.94)) : 0;
+    const up = ((GAP + BH) / 2) * b;
+    const tf = 'translate3d(0,' + (c - up).toFixed(2) + 'px,0)';
     text.style.transform = tf; textOn.style.transform = tf;
     // 검정 → 흰색: 영상이 덮은 부분은 영상 안쪽 흰 글(textOn)이 보여요. cover = 타이틀이 영상에 덮인 정도
     const cover = clamp((c + TH / 2 - vTop) / TH);
     // 어두운 막: 글이 영상과 겹치는 만큼 (최대 0.4, 영상이 너무 어두워지지 않게)
-    dim.style.opacity = (0.4 * Math.max(clamp(cover * 2), ease(seg(p, 0.40, 0.65)))).toFixed(3);   // 글이 영상에 반쯤 걸치면 막이 다 깔려요
+    dim.style.opacity = (0.4 * Math.max(clamp(cover * 2), ease(seg(p, 0.40, 0.65))) + 0.08 * b).toFixed(3);   // 버튼이 나올 때만 막을 조금 더 (0.4 → 0.48)   // 글이 영상에 반쯤 걸치면 막이 다 깔려요
     // 같은 중심점에서 교차: 타이틀 55~75% 사라짐 / 카피 60~80% 나타남 (겹치는 구간이 있어 빈 화면 없음)
     const tOut = ease(seg(p, 0.55, 0.75)), cIn = ease(seg(p, 0.60, 0.80));
     [title, titleOn].forEach((el) => { el.style.opacity = (1 - tOut).toFixed(3); el.style.visibility = tOut >= 1 ? 'hidden' : 'visible'; });
     [copy, copyOn].forEach((el) => { el.style.opacity = cIn.toFixed(3); el.style.visibility = cIn <= 0 ? 'hidden' : 'visible'; });
+    if (roles) {
+      roles.style.transform = 'translate3d(0,' + (c - up + CH / 2 + GAP + 24 * (1 - b)).toFixed(2) + 'px,0)';
+      roles.style.opacity = b.toFixed(3);
+      roles.classList.toggle('is-on', b > 0.6);   // 거의 다 나타났을 때만 누를 수 있어요
+    }
     // 재생 버튼: 영상 오른쪽 아래 안쪽에 붙어 다녀요
     if (play) play.style.transform = 'translate3d(' + (-sd).toFixed(2) + 'px,0,0)';
   };
+
+  // 키보드로 버튼에 오면 (스크롤하지 않아도) 바로 버튼이 다 보이는 마지막 상태로 옮겨요
+  if (roles) roles.addEventListener('focusin', () => {
+    if (!ready) return;
+    const end = start + dist;
+    // 브라우저의 포커스 스크롤이 끝난 다음 프레임에 맞춰요
+    requestAnimationFrame(() => { if (Math.abs(scrollY - end) > 1) window.scrollTo({ top: end, behavior: 'instant' }); render(); });
+  });
 
   let raf = 0;
   const onScroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };

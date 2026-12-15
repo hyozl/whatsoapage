@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body data-role="audience">
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
   <header class="site-header">
     <div class="header-bar container">
@@ -49,7 +49,8 @@
          스크롤에 따라 영상이 화면 가득 커져요 (당근 회사소개 첫 화면 방식)
          - 영상 레이어는 처음부터 화면 크기로 깔려 있고, 보이는 영역만 clip-path: inset()으로 넓혀요
          - 글 영역(타이틀 → 두 번째 카피)이 스크롤을 따라 위에서 영상 가운데까지 내려오고, 영상과 겹치면 흰색이 돼요
-         - 영상이 끝나면 바로 아래 관객 / 아티스트 탭으로 이어져요 -->
+         - 마지막 구간(82~94%)에 두 번째 카피가 살짝 올라가고, 바로 아래 역할 선택 버튼 2개가 올라오며 나타나요
+         - 영상이 끝나면 관객 섹션(기본)이 바로 이어져요 -->
     <section class="hv" id="hero" aria-labelledby="hv-title">
       <div class="hv-track">
         <div class="hv-pin">
@@ -64,23 +65,22 @@
             <h2 class="hv-title" id="hv-title">내 손 안의 극장,<br class="mo" /> 오아라이브</h2>
             <p class="hv-copy">보고 싶은 공연을 선택해 바로 관람하고<br class="pc" /> WoW로 좋아하는 아티스트를 응원해요</p>
           </div>
+          <!-- 역할 선택: 맨 아래 CTA와 같은 흰 손그림 버튼. 누르면 그 쪽 내용으로 바꾸고 첫 섹션으로 이동 -->
+          <div class="hv-roles" data-hv-roles>
+            <a class="btn btn-white tv-btn" href="#forAudience" data-role-go="audience">관객으로 둘러보기<i class="oa-ico tv-arrow" aria-hidden="true">&#xe90b;</i></a>
+            <a class="btn btn-white tv-btn" href="#forArtist" data-role-go="artist">아티스트로 참여하기<i class="oa-ico tv-arrow" aria-hidden="true">&#xe90b;</i></a>
+          </div>
           <button type="button" class="hv-play" aria-label="영상 일시정지" aria-pressed="false">
             <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
             <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
           </button>
         </div>
       </div>
-      <!-- 관객 / 아티스트 탭: 영상 바로 아래 (언더라인 탭) -->
-      <nav class="rtabs" id="roles" aria-label="관객 / 아티스트">
-        <div class="rtabs-inner container" role="tablist" aria-label="관객 / 아티스트">
-          <button type="button" class="rtab" role="tab" id="tab-audience" aria-controls="panel-audience" aria-selected="false" tabindex="0" data-role-tab="audience">관객으로 둘러보기</button>
-          <button type="button" class="rtab" role="tab" id="tab-artist" aria-controls="panel-artist" aria-selected="false" tabindex="-1" data-role-tab="artist">아티스트로 참여하기</button>
-        </div>
-      </nav>
     </section>
 
 
-    <div class="role-panel" id="panel-audience" role="tabpanel" aria-labelledby="tab-audience" data-role-panel="audience">
+    <!-- 관객 내용 (기본으로 보임) · 아티스트 내용 (#forArtist 또는 아티스트 버튼) — 안 보이는 쪽은 hidden -->
+    <div class="role-panel" id="panel-audience" data-role-panel="audience">
     <!-- ===== 02 HOW TO WATCH ===== -->
     <section class="sec" id="how">
       <div class="container">
@@ -280,7 +280,7 @@
 
     </div>
 
-    <div class="role-panel" id="panel-artist" role="tabpanel" aria-labelledby="tab-artist" data-role-panel="artist" hidden>
+    <div class="role-panel" id="panel-artist" data-role-panel="artist" hidden>
     <!-- ===== 06 ORDINARY ARTIST: 아티스트 모집 + 흐르는 영상 썸네일 ===== -->
     <section class="sec" id="artist">
       <div class="container">
