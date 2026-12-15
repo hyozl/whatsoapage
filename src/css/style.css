@@ -2089,25 +2089,25 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 
 /* ==========================================================================
    03 WoW: 대표 일러스트 + 정의 (#wow 안에서만 적용 · 정적인 소개 영역)
-   .wow-art 크기는 '실제로 보이는 그림' 기준. 원본 PNG는 투명 여백이 있어서
-   그림 영역(1149×718, 캔버스 1536×1024의 x 195 · y 211)만 보이게 맞춰 둬요.
-   여백 없이 자른 파일로 바꾸면 --wow-w 100% · --wow-x 0% · --wow-y 0% · --wow-ratio 를 새 비율로 바꾸면 돼요
+   .wow-art 그림: assets/illust/wow-main.svg (그려진 영역만 남기도록 viewBox를 잘라 둔 파일, 1254×589)
+   가로로 긴 그림이라 예전 그림과 높이가 비슷하도록 최대 폭 PC 520 · 1000px 이하 440 · 540px 이하 320
+   다른 그림으로 바꿀 때 여백이 있으면 --wow-w / --wow-x / --wow-y 로 잘라 보이게, --wow-ratio 는 보이는 영역 비율
    ========================================================================== */
-#wow .wow-art { --wow-ratio: 1149 / 718; --wow-w: 133.68%; --wow-x: -16.97%; --wow-y: -29.39%;
-  position: relative; width: 100%; max-width: 400px; aspect-ratio: var(--wow-ratio); margin: 0 auto; }
-#wow .wow-art picture, #wow .wow-art img { display: block; }
+#wow .wow-art { --wow-ratio: 1254 / 589; --wow-w: 100%; --wow-x: 0%; --wow-y: 0%;
+  position: relative; width: 100%; max-width: 520px; aspect-ratio: var(--wow-ratio); margin: 0 auto; }
+#wow .wow-art img { display: block; }
 #wow .wow-art img { position: absolute; left: var(--wow-x); top: var(--wow-y); width: var(--wow-w); max-width: none; height: auto; object-fit: contain; }
 #wow .wow-def { margin-top: 40px; text-align: center; word-break: keep-all; }
 #wow .wow-def-title { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; color: var(--brand-color-black, #212121); }
 #wow .wow-def-title em { font-style: normal; color: var(--brand-color, #9450e7); }
 #wow .wow-def-desc { margin: .75em auto 0; font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--brand-color-low, #676767); }
 @media (max-width: 1000px) {
-  #wow .wow-art { max-width: 340px; }
+  #wow .wow-art { max-width: 440px; }
   #wow .wow-def { margin-top: 30px; }
   #wow .wow-def-title { font-size: 20px; }
 }
 @media (max-width: 540px) {
-  #wow .wow-art { max-width: 240px; }
+  #wow .wow-art { max-width: 320px; }
   #wow .wow-def { margin-top: 24px; }
   #wow .wow-def-title { font-size: 16px; }
   #wow .wow-def-desc { margin-top: .6em; font-size: 15px; line-height: 1.65; }

@@ -92,7 +92,7 @@ src/
 | STEP 03 영상 | `assets/video/` | `step3.mp4`(영상), `step3.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="ws-video"` 주소 수정. **소리 없는 mp4(H.264), 1280×720, 5MB 이하** 권장 |
 | 첫 화면 제목 | `index.html` | `class="hv-title"` |
 | 관람 단계 화면 (STEP 01 목록 · 02 결제창 배경) | `assets/img/` | `step1-list-pc.jpg` · `step1-list-mo.jpg` · `step2-detail-bg.jpg` · `step2-poster.jpg` 같은 이름으로 덮어쓰기 |
-| WoW 대표 일러스트 | `assets/illust/` | `wow-main.webp` · `wow-main.png` 같은 이름으로 덮어쓰기 (투명 여백이 다른 파일이면 `style.css`의 `#wow .wow-art` 안 `--wow-*` 값 수정) |
+| WoW 대표 일러스트 | `assets/illust/` | `wow-main.svg` · `wow-main.svg` 같은 이름으로 덮어쓰기 (투명 여백이 다른 파일이면 `style.css`의 `#wow .wow-art` 안 `--wow-*` 값 수정) |
 | 오뗌극장 캐러셀 (극장 추가·교체) | `index.html` | `class="otc-item"` 한 줄이 극장 하나 (정사각형 이미지 + 극장명 · 링크는 https://oalive.kr/oatheme 그대로) |
 | WoW 설명 문구 | `index.html` | `class="wow-def"` |
 | 관람 단계 결제창 글자 | `index.html` | `class="ws-pay-card"` |
