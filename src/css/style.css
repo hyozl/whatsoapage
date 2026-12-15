@@ -2403,7 +2403,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #features .fc-desc { position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 2; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.6; color: #fff; word-break: keep-all; }
 /* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
 #features .fc-card[data-fc="live"]    { --fc-pos: 50% 50%; --fc-o2: .38; }
-#features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .30; }
+#features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .36; }
 #features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .32; }
 #features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .46; }
 #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }
@@ -2426,7 +2426,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fc-title { font-size: 20px; top: 44%; }
   #features .fc-desc { bottom: 28px; font-size: 15px; }
   #features .fc-card[data-fc="live"]    { --fc-pos: 50% 22%; }
-  #features .fc-card[data-fc="support"] { --fc-pos: 50% 10%; --fc-o2: .40; }
+  #features .fc-card[data-fc="support"] { --fc-pos: 50% 35%; --fc-o2: .40; }
   #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; --fc-o2: .36; }
   #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; --fc-o2: .52; }
   #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; --fc-o2: .26; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
