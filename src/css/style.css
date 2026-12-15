@@ -2397,8 +2397,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .10)) 0%, rgba(0,0,0,var(--fc-o2, .25)) 45%, rgba(0,0,0,var(--fc-o3, .30)) 65%, rgba(0,0,0,var(--fc-o4, .60)) 100%); }
 #features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; }
 #features .fc-desc { position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 2; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.6; color: #fff; word-break: keep-all; }
-/* 3열인데 카드가 좁은 구간(1001~1200px): 설명이 3줄로 넘치지 않게 */
-@media (min-width: 1001px) and (max-width: 1200px) { #features .fc-desc { left: 16px; right: 16px; font-size: 15px; } }
 /* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
 #features .fc-card[data-fc="live"]    { --fc-pos: 50% 50%; --fc-o2: .55; --fc-o3: .42; }
 #features .fc-card[data-fc="support"] { --fc-pos: 50% 50%; --fc-o2: .62; --fc-o3: .52; }
