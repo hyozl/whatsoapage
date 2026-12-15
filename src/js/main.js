@@ -28,7 +28,7 @@
     const groups = [
       '.sec-head > *', '.ws-steps', '.modes li', '.wow-art', '.wow-def', '.playlist .pl-item',
       '.cta-copy > *', '.end-card', '.bento .tile', '.tracklist .track', '.you', '.oa li',
-      '.weeks-head > *', '.timeline li', '.faq > li',
+      '.timeline li', '.faq > li',
       '.ws-stage', '.price-player', '.sec-cta', '.tabs', '.faq-more',
       '.cat-grid > li', '.otc', '.otc-cta', '.showcase', '.sc-stmt > *', '.art-marquee', '.sp-grid > li', '.split > *', '.cats-head > *', '.art-cta > *',
     ];
@@ -760,111 +760,43 @@
 })();
 
 
-/* ---------- 09 6주 흐름: 그림 디졸브 + 스크롤로 그려지는 손그림 선 + 펜 ---------- */
+/* ---------- 09 6주: WEEK 6 OPEN 손그림 동그라미 ----------
+   화면에 들어오면 한 번만, 0.8초 동안 선이 그려지고 펜 끝이 선 끝을 따라가다 사라져요
+   JS가 없거나 움직임 줄이기면 처음부터 다 그려진 상태 */
 (() => {
-  const box = document.querySelector('[data-wkf]');
-  if (!box) return;
-  const imgs = [...box.querySelectorAll('.wkf-img')];
-  const steps = [...box.querySelectorAll('.wkf-step')];
-  const svg = box.querySelector('.wkf-svg'), path = box.querySelector('.wkf-path');
-  const pen = box.querySelector('.wkf-pen'), artist = box.querySelector('.wkf-artist');
-  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // 펜 그림(pen.svg 375.94×685.09)에서 펜 끝(보라색 촉) 위치
-  const TIP = { x: 235 / 375.94, y: 662 / 685.09 };
-  // 선이 끝나는 자리(펜 끝): 아티스트 손그림 바로 옆 — PC는 오른쪽, 모바일은 왼쪽
-  const HAND_PC = { x: 1.12, y: 0.86 }, HAND_MO = { x: -0.12, y: 0.86 };
-  let L = 0, samples = [], centers = [], ready = false;
-
-  // 점들을 부드러운 곡선(캣멀-롬 → 베지어)으로 이어요
-  const SOFT = 1.3;                                        // 곡선 부드러움: 기본 대비 30% 더 둥글게 (손잡이 길이 ×1.3)
-  const WIG = 0.7;                                         // 중간점 흔들림 폭: 30% 줄임
-  const smooth = (pts) => {
-    let d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
-      const c1 = [p1[0] + (p2[0] - p0[0]) * SOFT / 6, p1[1] + (p2[1] - p0[1]) * SOFT / 6];
-      const c2 = [p2[0] - (p3[0] - p1[0]) * SOFT / 6, p2[1] - (p3[1] - p1[1]) * SOFT / 6];
-      d += ' C' + c1.map((v) => v.toFixed(1)).join(' ') + ' ' + c2.map((v) => v.toFixed(1)).join(' ') + ' ' + p2.map((v) => v.toFixed(1)).join(' ');
-    }
-    return d;
+  const box = document.querySelector('[data-wk-open]');
+  if (!box || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const svg = box.querySelector('svg'), path = box.querySelector('path'), pen = box.querySelector('.wk-pen');
+  const TIP = { x: 235 / 375.94, y: 662 / 685.09 }; // pen.svg에서 펜 끝(보라 촉)
+  const DUR = 800;
+  // pathLength=100 이라 대시는 100 기준, 펜 위치는 실제 길이로 (탭이 숨겨진 동안엔 길이를 재지 않아요)
+  path.style.strokeDasharray = '100';
+  path.style.strokeDashoffset = '100';
+  box.classList.add('is-ready');
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2); // ease-in-out
+  const place = (len) => {
+    const pt = path.getPointAtLength(len);
+    const k = svg.clientWidth / 84; // viewBox 84×44
+    pen.style.transform = 'translate(' + (pt.x * k - pen.offsetWidth * TIP.x).toFixed(1) + 'px,' + (pt.y * k - pen.offsetHeight * TIP.y).toFixed(1) + 'px)';
   };
-
-  const layout = () => {
-    const b = box.getBoundingClientRect();
-    if (!b.width) return;
-    const mobile = innerWidth < 768;
-    svg.setAttribute('viewBox', '0 0 ' + b.width.toFixed(1) + ' ' + b.height.toFixed(1));
-    const pts = [];
-    centers = [];
-    steps.forEach((li, i) => {
-      const r = li.querySelector('.en-label').getBoundingClientRect();
-      const lr = li.getBoundingClientRect();
-      const x = r.left - b.left - (mobile ? 14 : 52);              // 선(펜)과 글자 사이: PC 52px
-      const y = lr.top - b.top + lr.height / 2;
-      centers.push(lr.top + lr.height / 2 - b.top);
-      if (i === 0) pts.push([x + 6, r.top - b.top - (mobile ? 10 : 24)]);
-      else {                                                  // 단계 사이에 살짝 흔들리는 중간점 (손으로 그린 느낌)
-        const prev = pts[pts.length - 1];
-        pts.push([(prev[0] + x) / 2 + (i % 2 ? 22 : -18) * (mobile ? 0.5 : 1) * WIG, (prev[1] + y) / 2]);
-      }
-      pts.push([x, y]);
-    });
-    // 왼쪽 그림 6장: 각 주차 글자와 같은 높이에 하나씩 놓아요 (고정·디졸브 없음)
-    const st = box.querySelector('.wkf-stick').getBoundingClientRect();
-    imgs.forEach((im, i) => {
-      const lr = steps[i].getBoundingClientRect();
-      const h = im.offsetHeight || st.height;
-      im.style.top = (lr.top - st.top + lr.height / 2 - h / 2).toFixed(1) + 'px';
-    });
-    const a = artist.getBoundingClientRect();
-    const HAND = HAND_PC;                                  // 모바일도 PC와 같은 배치: 펜은 아티스트 오른쪽
-    const end = [a.left - b.left + a.width * HAND.x, a.top - b.top + a.height * HAND.y];
-    const last = pts[pts.length - 1];
-    pts.push([(last[0] + end[0]) / 2 + (mobile ? 8 : 24) * WIG, (last[1] + end[1]) / 2]);
-    pts.push(end);
-    path.setAttribute('d', smooth(pts));
-    L = path.getTotalLength();
-    path.style.strokeDasharray = L.toFixed(1);
-    samples = [];
-    for (let k = 0; k <= 240; k++) { const l = (L * k) / 240; samples.push([l, path.getPointAtLength(l).y]); }
-    ready = true;
+  const run = () => {
+    let t0 = 0;
+    const L = path.getTotalLength();
+    box.classList.add('is-drawing');
+    const step = (now) => {
+      if (!t0) t0 = now;
+      const p = Math.min(1, (now - t0) / DUR), e = ease(p), len = L * e;
+      path.style.strokeDashoffset = (100 - 100 * e).toFixed(2);
+      place(len);
+      if (p < 1) requestAnimationFrame(step);
+      else { path.style.strokeDashoffset = '0'; box.classList.remove('is-drawing'); box.classList.add('is-done'); }
+    };
+    requestAnimationFrame(step);
   };
-
-  const ease = (t) => t * t * (3 - 2 * t);
-  const update = () => {
-    if (!ready) return;
-    const b = box.getBoundingClientRect();
-    const probe = innerHeight * 0.58 - b.top;                 // 화면의 이 높이까지 선이 그려져요
-    // 1) 선: probe 높이에 해당하는 길이만큼만 보이게
-    let drawn = 0;
-    if (REDUCE) drawn = L;
-    else if (probe >= samples[samples.length - 1][1]) drawn = L;
-    else for (let k = 1; k < samples.length; k++) {
-      if (samples[k][1] >= probe) {
-        const [l0, y0] = samples[k - 1], [l1, y1] = samples[k];
-        drawn = probe <= y0 ? l0 : l0 + (l1 - l0) * ((probe - y0) / Math.max(1, y1 - y0));
-        break;
-      }
-    }
-    path.style.strokeDashoffset = (L - drawn).toFixed(1);
-    // 2) 펜: 선 끝을 따라가며 그리는 것처럼
-    const pt = path.getPointAtLength(Math.max(0.1, drawn));
-    const pw = pen.offsetWidth, ph = pen.offsetHeight;
-    pen.style.transform = 'translate(' + (pt.x - pw * TIP.x).toFixed(1) + 'px,' + (pt.y - ph * TIP.y).toFixed(1) + 'px)';
-    pen.style.opacity = drawn > 2 ? 1 : 0;
-    // 3) 마지막에 아티스트 손그림이 디졸브로 나타나요
-    artist.style.opacity = REDUCE ? 1 : ease(Math.max(0, Math.min(1, (drawn / L - 0.82) / 0.18))).toFixed(3);
-    // 4) 왼쪽 그림: 내려가면서 주차 그림이 하나씩 차례로 나타나고, 그대로 남아요
-    imgs.forEach((im, i) => { if (REDUCE || probe >= centers[i] - innerHeight * 0.15) im.classList.add('is-on'); });
-  };
-
-  const relayout = () => { layout(); update(); };
-  let raf = 0;
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 150); });
-  artist.complete ? relayout() : artist.addEventListener('load', relayout);
-  addEventListener('load', relayout);
-  // 아티스트 탭을 눌러 섹션이 열릴 때(숨김 → 보임) 다시 계산
-  if ('ResizeObserver' in window) new ResizeObserver(relayout).observe(box);
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { io.disconnect(); run(); }
+  }), { threshold: 1, rootMargin: '0px 0px -10% 0px' });
+  io.observe(box);
 })();
 

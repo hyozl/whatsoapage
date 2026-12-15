@@ -100,7 +100,7 @@ src/
 | 첫 화면 움직임 타이밍 | `js/main.js` | `01 히어로` 검색 (`render()` 안의 `seg(p, 시작, 끝)` 값) |
 | 관객 / 아티스트 탭 글자 | `index.html` | `class="rtab"` |
 | 관람 단계 캡처 | `assets/img/` | `watch-` `detail-` `play-` + `pc.jpg` / `mobile.jpg` 이름으로 덮어쓰기. PC는 가로:세로 약 1.74:1, 모바일은 폭 640px 정도 |
-| 6주 타임라인 손그림 | `assets/illust/` | `week1.svg` ~ `week6.svg` 같은 이름으로 덮어쓰기 (가로:세로 600:454.6) |
+| 6주 일정 문구 | `index.html` | `id="weeks"` 의 `li.wk-row` 6줄 (WEEK `.wk-week`, 제목 `.wk-title`, 설명 `.wk-desc`). WEEK 6 줄의 OPEN 손그림(`.wk-open`)은 그대로 두세요 |
 | 아티스트 카드 위쪽 이미지 | `index.html` | `data-thumbs` 에 썸네일 경로를 쉼표로 (여러 개면 무작위, 비우면 연보라 칸) |
 | 아티스트 모집 흐르는 썸네일 | `index.html` | `id="artist"` 의 `mq-row` 두 줄 `data-thumbs` 에 썸네일 경로를 쉼표로. 두 줄에 같은 작품을 넣지 마세요 (위아래에 동시에 보일 수 있어요). 속도는 `main.js` 의 `SPEED = 25` |
 | 아티스트 기능 4칸 | `index.html` | `id="features"` 의 `.fx-item` (아이콘 `img`, 제목 `.fx-title`, 설명 `.fx-desc`) |
