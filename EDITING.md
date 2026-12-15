@@ -86,7 +86,7 @@ src/
 | FAQ "자세히 보기" 링크 | `index.html` | `class="faq-link"` 의 `href` |
 | 하단 CTA 문구·링크 | `index.html` | 맨 아래 `class="tv"` 안에 `data-for="audience"`(관객) / `data-for="artist"`(아티스트) 두 묶음. 제목은 `.tv-title`, 버튼은 `.tv-btn` 의 글자와 `href` (화살표 `<i>`는 그대로) |
 | 오뗌극장 바로가기 버튼 | `index.html` | `class="btn btn-white pl-go"` 의 `href` |
-| 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 **2곳** 모두 |
+| 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 1곳 (아티스트 모집 섹션) |
 | 등록 문의하기 (신청서) | `index.html` | `tally.so` |
 | 맨 위 영상 | `assets/video/` | `hero.mp4`(영상), `hero.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="hv-video"` 주소 수정. **소리 없는 mp4, 10~20초, 5MB 이하** 권장 |
 | STEP 03 영상 | `assets/video/` | `step3.mp4`(영상), `step3.jpg`(첫 화면) 같은 이름으로 덮어쓰기. 다른 이름이면 `index.html`의 `class="ws-video"` 주소 수정. **소리 없는 mp4(H.264), 1280×720, 5MB 이하** 권장 |
