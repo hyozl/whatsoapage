@@ -2315,30 +2315,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #artist .mq-track { animation: none !important; }
 }
 
-/* ---------- 07 기능: 4열 아이콘 (1100px 이하 2×2) ----------
-   카드·배경·테두리 없음. 아이콘 88 → 24 → 제목 → 12 → 설명, 모두 가운데. 정보만 보여 주는 정적인 섹션 */
-#features .container { display: block !important; }
-#features .sec-head { margin-bottom: 56px !important; max-width: none; }
-#features .fx-grid { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 40px; }
-#features .fx-item { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: default; }
-#features .fx-icon { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; background: none; }
-#features .fx-icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
-#features .fx-wow img { transform: scale(1.08); } /* 가로로 납작한 WoW 아이콘의 무게를 다른 셋과 맞춤 */
-#features .fx-title { margin: 24px 0 0; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--brand-color-black, #212121); word-break: keep-all; }
-#features .fx-desc .nw { white-space: nowrap; }
-#features .fx-desc { margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; }
-@media (max-width: 1100px) { #features .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; gap: 48px 24px; } }
-@media (max-width: 1000px) { #features .sec-head { margin-bottom: 48px !important; } #features .fx-title { font-size: 20px; } }
-@media (max-width: 540px) {
-  #features .sec-head { margin-bottom: 40px !important; }
-  #features .fx-grid { gap: 40px 12px; }
-  #features .fx-icon { width: 64px; height: 64px; }
-  #features .fx-title { margin-top: 20px; font-size: 16px; }
-  #features .fx-desc { margin-top: 8px; font-size: 15px; text-wrap: balance; }
-  #features .fx-desc br { display: none; } /* 좁은 칸에서는 강제 줄바꿈 대신 고르게 나눠요 */
-  #features .fx-title { text-wrap: balance; }
-}
-
 /* ---------- 09 6주: 제작 일정표 (Production Note) ----------
    제목 ↓16 설명 ↓56 일정 6줄(최대 960, 3열 17/30/53) ↓48 소개서 버튼. 카드·배경·세로선 없음, 줄 사이에만 1px 회색 선
    767px 이하: 왼쪽 WEEK, 오른쪽 제목 ↓8 설명 */
@@ -2349,18 +2325,18 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #weeks .wk-row { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 30fr) minmax(0, 53fr); align-items: center; column-gap: 16px; padding: 24px 0; text-align: left; }
 #weeks .wk-row + .wk-row { border-top: 1px solid #ededed; }
 #weeks .wk-week { font-family: "Ordinary Artist", "Noto Sans KR", sans-serif; font-size: 26px; line-height: 1.1; letter-spacing: .04em; color: var(--brand-color, #9450e7); white-space: nowrap; }
-#weeks .wk-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--brand-color-black, #212121); word-break: keep-all; }
+#weeks .wk-title { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: 24px; font-weight: 600; line-height: 1.35; color: var(--brand-color-black, #212121); word-break: keep-all; }
 #weeks .wk-desc { margin: 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; overflow-wrap: anywhere; }
 #weeks .wk-cta { display: flex; justify-content: center; margin-top: 48px; }
 
 /* OPEN: 보라 손글씨 open + 붓으로 그린 동그라미 (assets 원본 open.svg 디자인), 펜은 그리는 동안만 */
-#weeks .wk-open { position: relative; display: inline-block; flex: none; width: 96px; aspect-ratio: 140 / 87; margin: -14px 0; } /* 위아래로 줄 높이를 늘리지 않게 (제목 줄과 WEEK 줄 맞춤) */
+#weeks .wk-open { position: relative; display: inline-block; flex: none; width: 48px; aspect-ratio: 140 / 87; }
 #weeks .wk-open-svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 #weeks .wk-open-txt { font-family: "Ordinary Artist", "Noto Sans KR", sans-serif; fill: var(--brand-color, #9450e7); }
 #weeks .wk-open-ring { fill: var(--brand-color, #9450e7); }
 /* 마스크 선: 동그라미(붓 모양) 중심을 따라가는 굵은 흰 선. 이 선이 그려진 만큼 동그라미가 보여요 */
 #weeks .wk-open-draw { fill: none; stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
-#weeks .wk-pen { position: absolute; left: 0; top: 0; width: auto; height: 40px; opacity: 0; pointer-events: none; transition: opacity .25s ease-out; }
+#weeks .wk-pen { position: absolute; left: 0; top: 0; width: auto; height: 24px; opacity: 0; pointer-events: none; transition: opacity .25s ease-out; }
 #weeks .wk-open.is-drawing .wk-pen { opacity: 1; transition: none; }
 
 @media (max-width: 1000px) {
@@ -2378,20 +2354,20 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #weeks .sec-head { margin-bottom: 40px !important; }
   #weeks .sec-title { font-size: 24px; }
   #weeks .sec-desc { font-size: 15px; text-wrap: balance; }
-  #weeks .wk-title { font-size: 16px; line-height: 1.4; gap: 4px 10px; }
+  #weeks .wk-title { font-size: 16px; line-height: 1.4; gap: 4px 8px; }
   #weeks .wk-desc { font-size: 15px; }
   #weeks .wk-week { width: 64px; font-size: 18px; line-height: 1.25; }
-  #weeks .wk-open { width: 72px; margin: -14px 0 -4px; }
-  #weeks .wk-pen { height: 32px; }
+  #weeks .wk-open { width: 36px; }
+  #weeks .wk-pen { height: 18px; }
 }
 @media (max-width: 360px) { #weeks .wk-row { column-gap: 14px; } #weeks .wk-week { width: 58px; font-size: 16px; } }
 
 /* ---------- 아티스트 페이지 공통 콘텐츠 폭 ----------
    좌우 여백은 공통 .container(Standard Padding / 1000px 이하 20px) 그대로,
-   그 안의 실제 콘텐츠(기능 4칸 · 지원 카드 · 6주 목록)는 모두 같은 최대 폭 · 같은 시작점·끝점
+   그 안의 실제 콘텐츠(기능 사진 카드 · 지원 카드 · 6주 목록)는 모두 같은 최대 폭 · 같은 시작점·끝점
    (모집 섹션 썸네일 띠는 화면 전체를 쓰는 배경 영역이라 제외, FAQ·하단 배너는 기존 폭 유지) */
 [data-role-panel="artist"] { --art-w: 1180px; }
-#features .fx-grid, #support .sp-grid, #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
+#features .fc-grid, #support .sp-grid, #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
 
 /* ---------- 01 히어로 역할 선택 버튼 (영상 안, 마지막 구간에 등장) ----------
    버튼은 맨 아래 CTA와 같은 흰 손그림 버튼(.tv-btn)을 그대로 써요
@@ -2406,3 +2382,57 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 .hv.hv-static .hv-roles { grid-area: media; position: relative; top: auto; align-self: center; opacity: 1 !important; transform: none !important; pointer-events: auto; margin-top: calc(var(--hv-ch, 100px) + var(--hv-gap, 40px)); }
 .hv.hv-static .hv-copy { margin-bottom: calc(var(--hv-bh, 52px) + var(--hv-gap, 40px)); }
 .hv.hv-static .hv-media { min-height: calc(var(--hv-ch, 100px) + var(--hv-bh, 52px) + var(--hv-gap, 40px) + 64px); }
+
+/* ---------- 07 기능: 사진 카드 6장 + 열별 세로 패럴랙스 ----------
+   PC 3열 × 2행 (DOM 순서 01~06 그대로 → 왼쪽 01·04 · 가운데 02·05 · 오른쪽 03·06), 카드 4:5 · 라운드 32 · 간격 24
+   제목은 카드 위에서 46% 위치 가운데, 설명은 아래 40px에 두 줄. 사진 위 그라데이션은 카드마다 조금씩 (--fc-ov)
+   열 위치는 --fc1 / --fc2 / --fc3 (JS가 스크롤 진행률로 바꿔요). JS가 없거나 움직임 줄이기면 시작 위치에 고정 */
+#features .sec-head { margin-bottom: 64px !important; }
+#features .fc-grid { --fc1: 32px; --fc2: 80px; --fc3: 0px; list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+#features .fc-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; background: #1c1714; color: #fff; cursor: default; isolation: isolate; will-change: transform; }
+#features .fc-card:nth-child(3n+1) { transform: translate3d(0, var(--fc1), 0); }
+#features .fc-card:nth-child(3n+2) { transform: translate3d(0, var(--fc2), 0); }
+#features .fc-card:nth-child(3n)   { transform: translate3d(0, var(--fc3), 0); }
+#features .fc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fc-pos, 50% 50%); z-index: 0; }
+#features .fc-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .10)) 0%, rgba(0,0,0,var(--fc-o2, .25)) 45%, rgba(0,0,0,var(--fc-o3, .30)) 65%, rgba(0,0,0,var(--fc-o4, .60)) 100%); }
+#features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; }
+#features .fc-desc { position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 2; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.6; color: #fff; word-break: keep-all; }
+/* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
+#features .fc-card[data-fc="live"]    { --fc-pos: 62% 30%; }
+#features .fc-card[data-fc="support"] { --fc-pos: 50% 55%; }
+#features .fc-card[data-fc="price"]   { --fc-pos: 62% 30%; --fc-o2: .48; --fc-o3: .42; }
+#features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .55; --fc-o3: .50; }
+#features .fc-card[data-fc="plus"]    { --fc-pos: 55% 30%; }
+#features .fc-card[data-fc="sign"]    { --fc-pos: 45% 25%; }
+
+/* 태블릿: 2열 × 3행, 높이 차이·움직임 작게 */
+@media (max-width: 1000px) {
+  #features .sec-head { margin-bottom: 48px !important; }
+  #features .fc-grid { --fc1: 8px; --fc2: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-bottom: 24px; }
+  #features .fc-card { border-radius: 24px; }
+  #features .fc-card:nth-child(n) { transform: translate3d(0, var(--fc1), 0); }
+  #features .fc-card:nth-child(2n) { transform: translate3d(0, var(--fc2), 0); }
+  #features .fc-title { font-size: 20px; }
+  #features .fc-desc { bottom: 32px; }
+}
+/* 모바일: 2열에서는 설명이 너무 잘게 끊겨서 1열 가로형(4:3) 카드. 움직임·높이 차이 없음 */
+@media (max-width: 700px) {
+  #features .fc-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-bottom: 0; }
+  #features .fc-card, #features .fc-card:nth-child(n), #features .fc-card:nth-child(2n) { transform: none; aspect-ratio: 4 / 3; border-radius: 20px; will-change: auto; }
+  #features .fc-title { font-size: 20px; top: 44%; }
+  #features .fc-desc { bottom: 28px; font-size: 15px; }
+  #features .fc-card[data-fc="live"]    { --fc-pos: 60% 22%; }
+  #features .fc-card[data-fc="support"] { --fc-pos: 50% 60%; --fc-o2: .42; --fc-o3: .36; }
+  #features .fc-card[data-fc="price"]   { --fc-pos: 60% 25%; }
+  #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; }
+  #features .fc-card[data-fc="plus"]    { --fc-pos: 55% 22%; }
+  #features .fc-card[data-fc="sign"]    { --fc-pos: 40% 18%; --fc-o2: .45; --fc-o3: .38; }
+}
+@media (max-width: 540px) {
+  #features .sec-head { margin-bottom: 40px !important; }
+  #features .fc-card, #features .fc-card:nth-child(n), #features .fc-card:nth-child(2n) { border-radius: 16px; }
+  #features .fc-title { font-size: 16px; }
+  #features .fc-desc { bottom: 24px; left: 20px; right: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { #features .fc-card { will-change: auto; } }
