@@ -2395,3 +2395,10 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #weeks .wk-pen { height: 32px; }
 }
 @media (max-width: 360px) { #weeks .wk-row { column-gap: 14px; } #weeks .wk-week { width: 58px; font-size: 16px; } }
+
+/* ---------- 아티스트 페이지 공통 콘텐츠 폭 ----------
+   좌우 여백은 공통 .container(Standard Padding / 1000px 이하 20px) 그대로,
+   그 안의 실제 콘텐츠(기능 4칸 · 지원 카드 · 6주 목록)는 모두 같은 최대 폭 · 같은 시작점·끝점
+   (모집 섹션 썸네일 띠는 화면 전체를 쓰는 배경 영역이라 제외, FAQ·하단 배너는 기존 폭 유지) */
+[data-role-panel="artist"] { --art-w: 1180px; }
+#features .fx-grid, #support .sp-grid, #weeks .wk-list { box-sizing: border-box; width: 100%; max-width: var(--art-w, 1180px) !important; margin-left: auto !important; margin-right: auto !important; padding-left: 0; padding-right: 0; }
