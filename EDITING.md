@@ -82,8 +82,6 @@ src/
 |---|---|---|
 | 섹션 제목·설명 문구 | `index.html` | 바꿀 문구를 그대로 검색. 제목은 `class="sec-title"`, 설명은 `class="sec-desc"` |
 | 모바일에서만 줄바꿈 | `index.html` | `<br class="mo" />` (PC에서만은 `<br class="pc" />`) |
-| FAQ 질문·답변 | `index.html` | 관객은 `id="faq"`, 아티스트는 `id="faq-artist"`. 질문은 `<b>…</b>`, 답변은 `<div class="faq-a"><p>…</p>`, 굵게는 `<strong>…</strong>`, 줄바꿈은 `<br />`. 질문을 추가하면 `id`·`aria-controls`·`aria-labelledby` 번호를 이어서 붙여요 |
-| FAQ "자세히 보기" 링크 | `index.html` | `class="faq-link"` 의 `href` |
 | 하단 CTA 문구·링크 | `index.html` | 맨 아래 `class="tv"` 안에 `data-for="audience"`(관객) / `data-for="artist"`(아티스트) 두 묶음. 제목은 `.tv-title`, 버튼은 `.tv-btn` 의 글자와 `href` (화살표 `<i>`는 그대로) |
 | 오뗌극장 바로가기 버튼 | `index.html` | `class="btn btn-white pl-go"` 의 `href` |
 | 아티스트 소개서 링크 | `index.html` | `data-deck` 이 붙은 링크 1곳 (아티스트 모집 섹션) |
@@ -118,7 +116,7 @@ src/
 
 ## 6. 지켜주세요 (디자인 규칙)
 
-- **문구 끝에 마침표를 찍지 않아요.** 단, FAQ 답변은 문장이라 마침표·느낌표를 써요
+- **문구 끝에 마침표를 찍지 않아요.**
 - **가운데 정렬**: 섹션 제목·설명·버튼은 PC·모바일 모두 가운데
 - **모바일은 PC와 같은 내용**으로, 크기만 줄여요
 - 콘텐츠 폭은 화면 폭에서 좌우 여백을 뺀 만큼이에요 (최대 폭 제한 없음)
