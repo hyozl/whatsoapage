@@ -866,3 +866,13 @@
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', () => { if (on) req(); else render(); });
 })();
+
+/* 흰 손그림 버튼: 터치 기기에서 누르는 순간 보라 + 살짝 작아지게 (.is-pressed)
+   iOS 사파리는 :active가 잘 안 먹어서 손가락이 닿고 떨어지는 걸 직접 표시해요 */
+(() => {
+  const SEL = '.hv-roles .tv-btn, .tv .tv-btn';
+  const clear = () => document.querySelectorAll('.tv-btn.is-pressed').forEach((b) => b.classList.remove('is-pressed'));
+  document.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; const b = e.target.closest && e.target.closest(SEL); if (b) b.classList.add('is-pressed'); }, { passive: true });
+  ['pointerup', 'pointercancel', 'pointerleave', 'scroll'].forEach((t) => document.addEventListener(t, clear, { passive: true, capture: t === 'scroll' }));
+  document.addEventListener('touchstart', () => {}, { passive: true }); // iOS에서 :active 켜기
+})();

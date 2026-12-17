@@ -2337,3 +2337,14 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #hero { --hv-top: 40px; --hv-below: 64px; }
 @media (max-width: 1000px) { #hero { --hv-top: 40px; --hv-below: 48px; } }
 @media (max-width: 540px)  { #hero { --hv-top: 32px; --hv-below: 32px; } }
+
+/* 흰 손그림 버튼(히어로 역할 버튼 · 하단 배너): 웹은 마우스를 올리면 보라, 모바일은 누르는 순간 보라 + 살짝 작아졌다 돌아와요
+   같은 모양의 보라 버튼(btn-purple.svg)으로 바꿔 끼워요. 처음 올릴 때 깜빡이지 않게 미리 받아 둬요 */
+.hv-roles, .tv-body { background-image: url("../assets/ui/btn-purple.svg"); background-repeat: no-repeat; background-position: -9999px -9999px; background-size: 1px 1px; }
+:is(.tv, .hv-roles) .tv-btn { -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out, color .15s ease-out; }
+@media (hover: hover) {
+  :is(.tv, .hv-roles) .tv-btn:hover { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; }
+}
+:is(.tv, .hv-roles) .tv-btn:focus-visible { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; }
+:is(.tv, .hv-roles) .tv-btn:is(:active, .is-pressed) { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; transform: scale(.97) !important; }
+@media (prefers-reduced-motion: reduce) { :is(.tv, .hv-roles) .tv-btn:is(:active, .is-pressed) { transform: none !important; } }
