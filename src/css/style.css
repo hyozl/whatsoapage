@@ -2348,3 +2348,10 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 :is(.tv, .hv-roles) .tv-btn:focus-visible { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; }
 :is(.tv, .hv-roles) .tv-btn:is(:active, .is-pressed) { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; transform: scale(.97) !important; }
 @media (prefers-reduced-motion: reduce) { :is(.tv, .hv-roles) .tv-btn:is(:active, .is-pressed) { transform: none !important; } }
+
+/* '오뗌극장 둘러보기' · '아티스트 소개서 보기'도 흰 손그림 버튼: 웹 hover · 모바일 누름 → 보라 (히어로 버튼과 같은 반응) */
+@media (hover: hover) { :is(#curated, #artist) .btn-white:hover { color: #fff !important; transform: none !important; } }
+:is(#curated, #artist) .btn-white:focus-visible { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; }
+:is(#curated, #artist) .btn-white { -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out, color .15s ease-out; }
+:is(#curated, #artist) .btn-white:is(:active, .is-pressed) { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; transform: scale(.97) !important; }
+@media (prefers-reduced-motion: reduce) { :is(#curated, #artist) .btn-white:is(:active, .is-pressed) { transform: none !important; } }
