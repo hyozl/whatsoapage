@@ -2281,10 +2281,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #features .fc-card:nth-child(3n+2) { transform: translate3d(0, var(--fc2), 0); }
 #features .fc-card:nth-child(3n)   { transform: translate3d(0, var(--fc3), 0); }
 #features .fc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fc-pos, 50% 50%); z-index: 0; }
-/* 토스처럼: 사진은 밝게 두고 옅게만 덮고, 아래쪽은 점점 흐려지는 블러 + 어둡게 (설명 글 자리) */
-#features .fc-card::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48%; z-index: 1; pointer-events: none;
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 55%); mask-image: linear-gradient(180deg, transparent 0%, #000 55%); }
+/* 사진은 밝게 두고 옅게만 덮고, 아래쪽은 그라데이션으로 설명 글 자리를 어둡게 (블러는 모바일에서 무거워서 뺐어요) */
 #features .fc-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .12)) 0%, rgba(0,0,0,var(--fc-o2, .22)) 45%, rgba(0,0,0,var(--fc-o3, .34)) 68%, rgba(0,0,0,var(--fc-o4, .62)) 100%); }
 #features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.25), 0 0 24px rgba(0,0,0,.4); }

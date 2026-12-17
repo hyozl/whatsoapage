@@ -101,7 +101,7 @@ src/
 | 6주 일정 문구 | `index.html` | `id="weeks"` 의 `li.wk-row` 6줄 (WEEK `.wk-week`, 제목 `.wk-title`, 설명 `.wk-desc`). WEEK 6 줄의 OPEN 손그림(`.wk-open`, PC 48px · 540px 이하 36px)은 그대로 두세요 |
 | 아티스트 카드 위쪽 이미지 | `index.html` | `data-thumbs` 에 썸네일 경로를 쉼표로 (여러 개면 무작위, 비우면 연보라 칸) |
 | 아티스트 모집 흐르는 썸네일 | `index.html` | `id="artist"` 의 `mq-row` 두 줄 `data-thumbs` 에 썸네일 경로를 쉼표로. 두 줄에 같은 작품을 넣지 마세요 (위아래에 동시에 보일 수 있어요). 속도는 `main.js` 의 `SPEED = 25` |
-| 아티스트 기능 카드 6장 | `index.html` | `id="features"` 의 `li.fc-card` (사진 `img`, 제목 `h4.fc-title`, 설명 `.fc-desc`). 사진 교체는 `assets/photo/feature-{live,support,price,theater,plus,sign}-480·800.webp` 같은 이름으로 덮어쓰기(세로 4:5 권장). 사진은 보정 없이 밝게 쓰고, 아래쪽은 블러(`.fc-card::before`)와 그라데이션(`::after`)으로 설명 글을 받쳐요. 사진 초점·어둡기는 `style.css` 의 `[data-fc=…]` 에서 `--fc-pos`, `--fc-o2`(제목 자리)·`--fc-o3`·`--fc-o4`(설명 자리). OA PLUS 카드만 모바일(700px 이하) 4:3 전용 사진 `feature-plus-m-480·800.webp` 을 `<picture>` 로 따로 써요 |
+| 아티스트 기능 카드 6장 | `index.html` | `id="features"` 의 `li.fc-card` (사진 `img`, 제목 `h4.fc-title`, 설명 `.fc-desc`). 사진 교체는 `assets/photo/feature-{live,support,price,theater,plus,sign}-480·800.webp` 같은 이름으로 덮어쓰기(세로 4:5 권장). 사진은 보정 없이 밝게 쓰고, 아래쪽은 그라데이션(`::after`)으로 설명 글을 받쳐요 (블러는 모바일에서 무거워서 쓰지 않아요). 사진 초점·어둡기는 `style.css` 의 `[data-fc=…]` 에서 `--fc-pos`, `--fc-o2`(제목 자리)·`--fc-o3`·`--fc-o4`(설명 자리). OA PLUS 카드만 모바일(700px 이하) 4:3 전용 사진 `feature-plus-m-480·800.webp` 을 `<picture>` 로 따로 써요 |
 | 아티스트 카드 아이콘 | `assets/illust/` | `icon-plus.svg`, `icon-play.svg`, `icon-contract.svg` 같은 이름으로 덮어쓰기 |
 | 분석 보드 글자 (연극/뮤지컬, 러닝타임, 해시태그) | `index.html` | `class="ai-t` 검색. `x`, `y` 숫자가 위치예요 |
 | WoW 바 문구 (원하는만큼) | `index.html` | `data-price-tip` |

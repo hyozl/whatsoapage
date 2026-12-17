@@ -368,7 +368,7 @@
       if (!w) return;
       let img = card.querySelector('.cat-img img');
       if (!img) { img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; card.querySelector('.cat-img').prepend(img); }
-      img.loading = 'eager'; img.alt = '';
+      img.loading = 'lazy'; img.decoding = 'async'; img.alt = ''; // 화면 가까이 왔을 때만 받아요
       // API 이미지가 안 열리면 저장해 둔 작은 썸네일(assets/thumbs)로 바꿔요
       img.onerror = () => { img.onerror = null; img.src = localThumb(w.thumbnail); };
       img.src = API + '/files/image' + w.thumbnail;
@@ -392,10 +392,10 @@
     const list = box.dataset.thumbs.split(',').map((x) => x.trim()).filter(Boolean);
     if (!list.length) return; // 비워 두면 연보라 칸 그대로
     const p = list[Math.floor(Math.random() * list.length)];
-    const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
-    if (p.startsWith('/')) { // 오아라이브 썸네일 경로
-      img.onerror = () => { img.onerror = null; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; };
-      img.src = 'https://api.oalive.kr/files/image' + p;
+    const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+    if (p.startsWith('/')) { // 오아라이브 썸네일 경로: 작은 썸네일 먼저, 없으면 원본
+      img.onerror = () => { img.onerror = null; img.src = 'https://api.oalive.kr/files/image' + p; };
+      img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg';
     } else img.src = p; // 사이트 안 이미지 파일
     box.appendChild(img);
   });
@@ -414,13 +414,15 @@
       const pairs = list.map(() => []);
       for (let k = 0; k < 2; k++) list.forEach((p, n) => {
         const card = document.createElement('span'); card.className = 'mq-card';
-        const img = document.createElement('img'); img.alt = ''; img.decoding = 'async';
+        // 저장해 둔 작은 썸네일(assets/thumbs, 560px)을 먼저 쓰고, 없을 때만 오아라이브 원본을 받아요
+        // loading=lazy: 아티스트 화면이 숨겨져 있는 동안(관객 화면)에는 받지 않아요
+        const img = document.createElement('img'); img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
         img.onload = () => card.classList.add('is-loaded');
         img.onerror = () => {
-          if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg'; return; }
+          if (!img.dataset.fb) { img.dataset.fb = '1'; img.src = 'https://api.oalive.kr/files/image' + p; return; }
           pairs[n].forEach((c) => c.remove()); fit();
         };
-        img.src = 'https://api.oalive.kr/files/image' + p;
+        img.src = 'assets/thumbs/' + p.replace(/^\//, '').replace(/\//g, '-') + '.jpg';
         card.appendChild(img); track.appendChild(card); pairs[n].push(card);
       });
       row.appendChild(track);
@@ -428,7 +430,9 @@
     });
     // 한 묶음 길이(카드 수 × (너비+간격)) ÷ 25px = 한 바퀴 시간
     // 패널이 처음 보일 때·창 크기가 바뀔 때 다시 계산하고, 지금 위치 비율은 그대로 이어가요
-    const fit = () => tracks.forEach((t) => {
+    // 아티스트 화면이 보이면(크기가 생기면) 나머지 썸네일도 바로 받아요: 흘러 들어오는 카드가 빈 칸으로 보이지 않게
+    const fit = () => { if (mq.offsetWidth) mq.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }); fitTracks(); };
+    const fitTracks = () => tracks.forEach((t) => {
       const first = t.track.firstElementChild;
       const w = first ? first.offsetWidth : 0; // 등장 효과의 확대·축소와 무관한 실제 너비
       if (!w) return; // 숨겨진 탭
