@@ -2336,7 +2336,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 @media (max-width: 540px)  { #weeks .sec-head { margin-bottom: 24px !important; } }
 
 /* 01 히어로 제목 위·아래 간격: 흰 메뉴바 아래라 위가 넓어 보여서, 위는 줄이고 아래(제목↔영상)는 넓혀 눈 균형을 맞춰요
-   PC 48 / 64 · 태블릿(1000px 이하) 40 / 48 · 모바일(540px 이하) 32 / 32 (모바일은 메뉴바가 회색이라 위아래 같게) */
-#hero { --hv-top: 48px; --hv-below: 64px; }
+   PC 40 / 64 (head gap · Standard-padding) · 태블릿(1000px 이하) 40 / 48 · 모바일(540px 이하) 32 / 32 (모바일은 메뉴바가 회색이라 위아래 같게) */
+#hero { --hv-top: 40px; --hv-below: 64px; }
 @media (max-width: 1000px) { #hero { --hv-top: 40px; --hv-below: 48px; } }
 @media (max-width: 540px)  { #hero { --hv-top: 32px; --hv-below: 32px; } }
