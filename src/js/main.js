@@ -723,8 +723,10 @@
     if (REDUCE.matches) { media.style.clipPath = ''; text.style.transform = ''; [title, copy].forEach((el) => { el.style.opacity = ''; el.style.visibility = ''; }); if (roles) { roles.style.opacity = ''; roles.style.transform = ''; roles.classList.add('is-on'); } ready = false; return; }
     const root = getComputedStyle(document.documentElement);
     const hdr = parseFloat(root.getPropertyValue('--hdr')) || 0;
-    const pad = parseFloat(root.getPropertyValue('--standard-padding')) || 64;   // 타이틀 위 여백
-    const gap = parseFloat(root.getPropertyValue('--head-gap')) || 40;           // 타이틀 ↔ 영상 (Head gap 40/30/24)
+    const hs = getComputedStyle(hero);
+    // 타이틀 위 여백 · 타이틀 ↔ 영상 간격: 히어로 전용 값(--hv-top / --hv-below)이 있으면 그걸, 없으면 공통 값
+    const pad = parseFloat(hs.getPropertyValue('--hv-top')) || parseFloat(root.getPropertyValue('--standard-padding')) || 64;
+    const gap = parseFloat(hs.getPropertyValue('--hv-below')) || parseFloat(root.getPropertyValue('--head-gap')) || 40;
     const pinH = pin.offsetHeight;
     TH = title.offsetHeight; CH = copy.offsetHeight;                              // 두 문구 높이 (서로 달라요)
     C0 = pad + TH / 2;                                                            // 시작: 처음 타이틀의 중심
