@@ -2355,3 +2355,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 :is(#curated, #artist) .btn-white { -webkit-tap-highlight-color: transparent; transition: transform .12s ease-out, color .15s ease-out; }
 :is(#curated, #artist) .btn-white:is(:active, .is-pressed) { border-image: url("../assets/ui/btn-purple.svg") 16 26 fill / 18px 28px stretch !important; color: #fff !important; transform: scale(.97) !important; }
 @media (prefers-reduced-motion: reduce) { :is(#curated, #artist) .btn-white:is(:active, .is-pressed) { transform: none !important; } }
+
+/* '오뗌극장 둘러보기' · '아티스트 소개서 보기' 글자 굵기를 히어로·하단 버튼과 같게 */
+:is(#curated, #artist) .btn-white { font-weight: 600 !important; }
