@@ -2374,3 +2374,63 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .cat-card strong { font-size: 20px; }
 }
 @media (max-width: 540px) { .cat-card strong { font-size: 16px; } }
+
+/* ==========================================================================
+   02 관람 방법(STEP) · 모바일(767px 이하) 전용 재구성 — PC는 위 규칙 그대로
+   순서: 섹션 제목 · 설명 → STEP 번호 → [이전] STEP 제목 [다음] → STEP 설명 → 화면(1:1) → 단계 점 3개
+   여백: 섹션 설명~STEP 번호 40 · 번호~제목 5 · 제목~설명 10 · 설명~화면 24 · 화면~점 24
+   글자: 번호 14/600/#9450E7 · 제목 20/600/#212121 · 설명 16/400/#676767/1.6 (두 줄 높이 확보 → 화면·점이 움직이지 않음)
+   화살표: 보이는 원 32 · 아이콘 16 · 누르는 영역 44 · 흰 배경 · #D1D1D1 테두리 · 보라 꺾쇠
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ws { display: flex; flex-direction: column; }
+  .ws-nav { order: 1; margin-top: calc(40px - var(--head-gap, 24px)); align-items: end; }   /* 섹션 머리 아래 여백(head gap)과 합쳐 40 */
+  .ws-desc-mo { order: 2; }
+  .ws-stage { order: 3; margin-top: 24px; }
+  .ws-dots { order: 4; margin-top: 24px; }
+
+  .ws-bar { display: none; }
+  .ws-step { padding: 0; }
+  .ws-step .ws-no { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--brand-color, #9450e7); }
+  .ws-step strong { margin-top: 5px; font-size: 20px; font-weight: 600; line-height: 1.4; color: var(--brand-color-black, #212121); }
+  .ws-desc-mo { margin: 10px 0 0; min-height: 3.2em; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; text-align: center; }
+
+  /* 화살표: 제목 줄 세로 가운데 (제목 높이 28 · 버튼 44 → 아래로 8 내려 맞춤) */
+  .ws-nav .ws-arrow { position: relative; width: 44px; height: 44px; margin-bottom: -8px; border: 0; border-radius: 50%; background: transparent; }
+  .ws-nav .ws-arrow::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid var(--brand-color-border, #d1d1d1); background: #fff; transition: border-color .2s; }
+  .ws-nav .ws-arrow svg { position: relative; width: 16px; height: 16px; }
+  .ws-nav .ws-arrow:hover { background: transparent; }
+  .ws-nav .ws-arrow:hover::before, .ws-nav .ws-arrow:active::before { border-color: var(--brand-color, #9450e7); }
+
+  /* STEP 02: PC 결제창을 줄이지 않고, 모바일 결제 화면처럼 프레임 너비에 맞춰 세로로 (JS가 STEP 01처럼 천천히 내려요) */
+  #ws-pane-1 { background: var(--brand-color-white, #f7f7f7); }
+  #ws-pane-1 .ws-detail, #ws-pane-1 .ws-dim { display: none; }
+  .ws-pay { inset: 0 0 auto 0; padding: 16px 16px 24px; will-change: transform; }
+  .ws-pay-card { position: relative; left: auto; top: auto; width: 100%; padding: 16px 16px 24px; border: 1px solid var(--brand-color-black, #212121); background: #fff; transform: none !important; -webkit-mask: none; mask: none; }
+  .ws-pay-poster { margin-top: 0; border-radius: 4px; }
+  .ws-pay-meta { margin-top: 16px; font-size: 14px; }
+  .ws-pay-vod { font-size: 12px; }
+  .ws-pay-title { font-size: 18px; }
+  .ws-pay-cut { margin: 20px -16px; }
+  .ws-pay-label { font-size: 14px; }
+  .ws-pay-price b { font-size: 24px; }
+  .ws-pay-price .ws-pay-step { font-size: 22px; }
+  .ws-pay-price em { font-size: 14px; }
+  .ws-pay-note { font-size: 14px; line-height: 1.5; word-break: keep-all; }
+  .ws-pay-note span { white-space: nowrap; }
+  .ws-pay-row { padding: 14px 16px; font-size: 14px; }
+  .ws-pay-use { font-size: 14px; }
+  .ws-pay-btn { height: 48px; margin-top: 24px; font-size: 16px; font-weight: 600; }
+
+  /* STEP 03: 영상 16:9 그대로 정사각형 프레임 세로 가운데 · 위아래 검은 여백 없음 · 재생 바는 영상 아래쪽에
+     (1:1 프레임에서 영상 아래 끝 = 프레임 아래에서 (1 - 9/16) / 2 = 21.875%) */
+  .ws-pane-play { background: transparent; }
+  .ws-video { inset: auto 0; top: 50%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
+  .ws-player { bottom: 21.875%; }
+  .ws-pane-play:fullscreen .ws-video { inset: 0; height: 100%; aspect-ratio: auto; transform: none; }
+  .ws-pane-play:fullscreen .ws-player { bottom: 0; }
+}
+/* 움직임 줄이기 · 모바일: 자동 스크롤 대신 화면 안에서 직접 올리고 내려 봐요 */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  #ws-pane-0, #ws-pane-1 { overflow-y: auto; overscroll-behavior: contain; }
+}

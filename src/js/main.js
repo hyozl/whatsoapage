@@ -88,8 +88,11 @@
     let idx = 0, visible = false, userPaused = false;
 
     // STEP 02 결제창: 화면 높이에 맞춰 최대한 크게 (결제 버튼까지 잘리지 않게, 너비는 화면의 70%까지)
+    const isMo = () => matchMedia('(max-width: 767px)').matches;
     const fitPay = () => {
       if (!pay || !payCard || !screen.clientWidth) return;
+      if (isMo()) { payCard.style.transform = ''; return; }          // 모바일: 줄이지 않고 프레임 너비 그대로 (CSS) · 세로로 천천히 내려요
+      pay.style.transform = '';
       const w = payCard.offsetWidth, h = payCard.offsetHeight + 15;                    // +15: 위로 살짝 튀어나온 포스터
       const s = Math.min((screen.clientWidth * 0.70) / w, (screen.clientHeight * 0.92) / h);
       payCard.style.transform = 'translate(-50%,-50%) translateY(' + (7.5 * s).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
@@ -97,11 +100,13 @@
     };
 
     // STEP 01 작품 목록 자동 스크롤 (이동 거리 = 목록 높이 - 화면 높이)
+    // 모바일 STEP 02 결제 화면도 같은 속도·움직임으로 (마지막 결제 버튼에서 1초 멈춤)
     let raf = 0, t0 = 0, travel = 0;
+    const scroller = () => (idx === 1 && isMo() ? pay : list);
     const CYCLE = 8000;
     const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    const measureList = () => { travel = list ? Math.max(0, list.offsetHeight - screen.clientHeight) : 0; };
-    const listAt = (y) => { if (list) list.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)'; };
+    const measureList = () => { const el = scroller(); travel = el ? Math.max(0, el.offsetHeight - screen.clientHeight) : 0; };
+    const listAt = (y) => { const el = scroller(); if (el) el.style.transform = 'translate3d(0,' + (-y).toFixed(1) + 'px,0)'; };
     const tick = (now) => {
       if (!t0) t0 = now;
       const t = ((now - t0) % CYCLE) / 1000;                       // 0~8초
@@ -155,7 +160,7 @@
     // 지금 켜진 STEP + 화면에 보이는지 → 움직임 켜고 끄기
     const updateMotion = () => {
       const active = visible && !REDUCE;
-      runList(active && idx === 0 && !userPaused);
+      runList(active && (idx === 0 || (idx === 1 && isMo())) && !userPaused);
       if (video) {
         if (active && idx === 2 && !userPaused) playVideo();
         else if (!video.paused) video.pause();
@@ -179,7 +184,8 @@
       if (descMo) descMo.textContent = $('.ws-desc', tabs[idx]).textContent;
       $$('[data-ws-dots] span', ws).forEach((d, n) => d.classList.toggle('is-on', n === idx));
       if (focus) tabs[idx].focus();
-      if (idx === 0) listAt(0);
+      if (list) list.style.transform = 'translate3d(0,0,0)';
+      if (pay && isMo()) pay.style.transform = 'translate3d(0,0,0)';
       if (idx === 1) requestAnimationFrame(fitPay);
       updateMotion();
     };
@@ -202,7 +208,8 @@
       else { stage.insertBefore(prevBtn, monitor); stage.appendChild(nextBtn); }
     };
     placeArrows();
-    if (moNav.addEventListener) moNav.addEventListener('change', placeArrows); else moNav.addListener(placeArrows);
+    const onMoChange = () => { placeArrows(); fitPay(); listAt(0); updateMotion(); };
+    if (moNav.addEventListener) moNav.addEventListener('change', onMoChange); else moNav.addListener(onMoChange);
     $('[data-ws-prev]', ws).addEventListener('click', () => show(idx - 1));
     $('[data-ws-next]', ws).addEventListener('click', () => show(idx + 1));
     // 모바일: 좌우로 밀어서 STEP 이동 (세로 스크롤은 그대로)
@@ -218,7 +225,7 @@
     new IntersectionObserver((en) => { visible = en[0].isIntersecting; updateMotion(); }, { threshold: 0.25 }).observe(stage);
     let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { measureList(); if (idx === 1) fitPay(); }, 120); });
     if (listImg) listImg.addEventListener('load', measureList);
-    if (payCard) $$('img', payCard).forEach((im) => im.addEventListener('load', fitPay));
+    if (payCard) $$('img', payCard).forEach((im) => im.addEventListener('load', () => { fitPay(); measureList(); }));
     show(0);
   }
 
