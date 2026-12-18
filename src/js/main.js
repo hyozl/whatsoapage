@@ -82,7 +82,6 @@
     const panes = $$('[data-ws-pane]', ws), tabs = $$('[data-ws-go]', ws);
     const descMo = $('[data-ws-desc]', ws);
     const list = $('[data-ws-list]', ws), listImg = list && $('img', list);
-    const motionBtn = $('[data-ws-motion]', ws);
     const pay = $('[data-ws-pay]', ws), payCard = pay && $('.ws-pay-card', pay);
     const video = $('[data-ws-video]', ws), playBtn = $('[data-ws-play]', ws);
     const fullBtn = $('[data-ws-full]', ws), seek = $('[data-ws-seek]', ws), timeEl = $('[data-ws-time]', ws);
@@ -157,12 +156,6 @@
     const updateMotion = () => {
       const active = visible && !REDUCE;
       runList(active && idx === 0 && !userPaused);
-      if (motionBtn) {
-        const paused = !(active && idx === 0 && !userPaused);
-        motionBtn.classList.toggle('is-paused', paused);
-        motionBtn.setAttribute('aria-pressed', String(userPaused));
-        motionBtn.setAttribute('aria-label', userPaused ? '작품 목록 자동 스크롤 재생' : '작품 목록 자동 스크롤 일시정지');
-      }
       if (video) {
         if (active && idx === 2 && !userPaused) playVideo();
         else if (!video.paused) video.pause();
@@ -212,7 +205,6 @@
     if (moNav.addEventListener) moNav.addEventListener('change', placeArrows); else moNav.addListener(placeArrows);
     $('[data-ws-prev]', ws).addEventListener('click', () => show(idx - 1));
     $('[data-ws-next]', ws).addEventListener('click', () => show(idx + 1));
-    if (motionBtn) motionBtn.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
     // 모바일: 좌우로 밀어서 STEP 이동 (세로 스크롤은 그대로)
     let sx = null, sy = 0;
     stage.addEventListener('touchstart', (e) => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });

@@ -1903,12 +1903,9 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 /* STEP 01 작품 목록 (실제 oalive.kr/watch 캡처) */
 .ws-list { position: absolute; left: 0; right: 0; top: 0; padding: 4% 5% 0; will-change: transform; }
 .ws-list img { display: block; width: 100%; height: auto; }
-.ws-motion, .ws-pl-btn { display: grid; place-items: center; padding: 0; border: 0; color: #fff; cursor: pointer; background: none; }
-.ws-motion { position: absolute; right: 16px; bottom: 16px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; background: rgba(0, 0, 0, .45); }
-.ws-motion svg, .ws-pl-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.ws-motion .i-play, .ws-pl-btn .i-play { fill: currentColor; stroke-width: 1.6; }
-.ws-motion .i-play, .ws-motion.is-paused .i-pause { display: none; }
-.ws-motion.is-paused .i-play { display: block; }
+.ws-pl-btn { display: grid; place-items: center; padding: 0; border: 0; color: #fff; cursor: pointer; background: none; }
+.ws-pl-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ws-pl-btn .i-play { fill: currentColor; stroke-width: 1.6; }
 
 /* STEP 02 작품 상세(흐리게) + 결제창 (실제 결제창을 HTML로 다시 그림 · 크기는 JS가 화면에 맞춰 조절) */
 .ws-detail { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
@@ -1962,7 +1959,7 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 .ws-prev { grid-column: 1; grid-row: 1; }
 .ws-next { grid-column: 3; grid-row: 1; }
 .ws-monitor { grid-row: 1; }
-.ws-arrow:focus-visible, .ws-step:focus-visible, .ws-motion:focus-visible, .ws-pl-btn:focus-visible, .ws-seek:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 3px; }
+.ws-arrow:focus-visible, .ws-step:focus-visible, .ws-pl-btn:focus-visible, .ws-seek:focus-visible { outline: 2px solid var(--brand-color, #9450e7); outline-offset: 3px; }
 
 /* STEP 01~03: 같은 너비 3열, 보라 바 가운데 기준으로 모두 가운데 정렬 */
 .ws-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; max-width: 1048px; margin: var(--head-gap, 40px) auto 0; }
