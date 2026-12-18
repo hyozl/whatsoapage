@@ -2377,17 +2377,17 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 
 /* ==========================================================================
    02 관람 방법(STEP) · 모바일(767px 이하) 전용 재구성 — PC는 위 규칙 그대로
-   순서: 섹션 제목 · 설명 → STEP 번호 → [이전] STEP 제목 [다음] → STEP 설명 → 화면(1:1) → 단계 점 3개
-   여백: 섹션 설명~STEP 번호 40 · 번호~제목 5 · 제목~설명 10 · 설명~화면 24 · 화면~점 24
+   순서: 섹션 제목 · 설명 → 화면(1:1) → STEP 번호 → [이전] STEP 제목 [다음] → STEP 설명 → 단계 점 3개
+   여백: 섹션 설명~화면 head gap · 화면~STEP 번호 24 · 번호~제목 5 · 제목~설명 10 · 설명~점 16
    글자: 번호 14/600/#9450E7 · 제목 20/600/#212121 · 설명 16/400/#676767/1.6 (두 줄 높이 확보 → 화면·점이 움직이지 않음)
    화살표: 보이는 원 32 · 아이콘 16 · 누르는 영역 44 · 흰 배경 · #D1D1D1 테두리 · 보라 꺾쇠
    ========================================================================== */
 @media (max-width: 767px) {
   .ws { display: flex; flex-direction: column; }
-  .ws-nav { order: 1; margin-top: calc(40px - var(--head-gap, 24px)); align-items: end; }   /* 섹션 머리 아래 여백(head gap)과 합쳐 40 */
-  .ws-desc-mo { order: 2; }
-  .ws-stage { order: 3; margin-top: 24px; }
-  .ws-dots { order: 4; margin-top: 24px; }
+  .ws-stage { order: 1; margin-top: 0; }
+  .ws-nav { order: 2; margin-top: 24px; align-items: end; }
+  .ws-desc-mo { order: 3; }
+  .ws-dots { order: 4; margin-top: 16px; }
 
   .ws-bar { display: none; }
   .ws-step { padding: 0; }
@@ -2422,9 +2422,9 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .ws-pay-use { font-size: 14px; }
   .ws-pay-btn { height: 48px; margin-top: 24px; font-size: 16px; font-weight: 600; }
 
-  /* STEP 03: 영상 16:9 그대로 정사각형 프레임 세로 가운데 · 위아래 검은 여백 없음 · 재생 바는 영상 아래쪽에
+  /* STEP 03: 영상 16:9 그대로 정사각형 프레임 세로 가운데 · 위아래 여백은 검정 · 재생 바는 영상 아래쪽에
      (1:1 프레임에서 영상 아래 끝 = 프레임 아래에서 (1 - 9/16) / 2 = 21.875%) */
-  .ws-pane-play { background: transparent; }
+  .ws-pane-play { background: #000; }
   .ws-video { inset: auto 0; top: 50%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
   .ws-player { bottom: 21.875%; }
   .ws-pane-play:fullscreen .ws-video { inset: 0; height: 100%; aspect-ratio: auto; transform: none; }
