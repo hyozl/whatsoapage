@@ -2418,8 +2418,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 /* ==========================================================================
    11 엔딩 배너: 화면 전체 너비 (Full Bleed) · 아래는 푸터와 바로 맞닿음
    ▼ 배경 이미지 바꾸는 곳: 아래 --cta-bg-audience(관객) · --cta-bg-artist(아티스트)
-     예) url("../assets/img/cta-audience.webp") · url("../assets/img/cta-artist.webp") (파일을 src/assets/img/ 에 올린 뒤)
-     지금은 공연 사진(cta-audience.webp, 배너 톤에 맞춰 채도를 낮추고 #16121D 쪽으로 보정한 2000×886)을 관객·아티스트 모두 써요
+     예) url("../assets/img/cta-audience.webp?v=2") · url("../assets/img/cta-artist.webp") (파일을 src/assets/img/ 에 올린 뒤)
+     지금은 공연 사진(cta-audience.webp, 배너 톤에 맞춰 채도를 낮추고 #16121D 쪽으로 보정한 2000×886)을 관객·아티스트 모두 써요 · PC 위치 center 40%
    ▼ 오버레이(검정) 진하기: --cta-overlay (0 = 없음 · 1 = 완전 검정, 지금 .45)
    ▼ 이미지에서 보일 위치: --cta-pos-pc (541px 이상) · --cta-pos-mo (540px 이하)  예) center / 50% 30% / left center
    ▼ 이미지가 없거나 못 불러오면: --cta-bg-color (#16121D)
@@ -2427,10 +2427,10 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    고정 높이 없음: 위아래 여백 + 내용으로 높이가 정해져요 · 정적 배너 (TV 전원·가로선·글로우 없음)
    ========================================================================== */
 .ending {
-  --cta-bg-audience: url("../assets/img/cta-audience.webp");
-  --cta-bg-artist: url("../assets/img/cta-audience.webp");   /* 아티스트 전용 사진이 생기면 cta-artist.webp 로 */
+  --cta-bg-audience: url("../assets/img/cta-audience.webp?v=2");
+  --cta-bg-artist: url("../assets/img/cta-audience.webp?v=2");   /* 아티스트 전용 사진이 생기면 cta-artist.webp 로 */
   --cta-overlay: .45;
-  --cta-pos-pc: center 35%;
+  --cta-pos-pc: center 40%;
   --cta-pos-mo: center;
   --cta-bg-color: #16121D;
 }
