@@ -1998,7 +1998,7 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
   .ws-step { width: 100%; }
   .ws-step:not(.is-on) { display: none; }
   .ws-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
-  .ws-screen { aspect-ratio: 4 / 5; }
+  .ws-screen { aspect-ratio: 1 / 1; }
   .ws-list { padding: 4% 4% 0; }
   .ws-step .ws-desc { display: none; }
   .ws-desc-mo { display: block; margin: 8px 0 0; text-align: center; font-size: 16px; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; }
