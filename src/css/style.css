@@ -2082,8 +2082,6 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
     rgba(0,0,0,.22) calc(100% - var(--otc-fade) * .4),
     rgba(0,0,0,.06) calc(100% - var(--otc-fade) * .2),
     rgba(0,0,0,0) 100%);
-  -webkit-mask-image: var(--otc-mask); mask-image: var(--otc-mask);
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
 }
 /* 움직임 줄이기: 롤링 멈춤 · 복제본 숨김 · 가로 스크롤로 전체를 직접 넘겨봐요(양끝 페이드만큼 안쪽 여백) */
 @media (prefers-reduced-motion: reduce) {
@@ -2465,3 +2463,27 @@ input.ws-seek::-webkit-slider-runnable-track { height: 8px; border-radius: 999px
 input.ws-seek::-moz-range-track { height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--brand-color, #9450e7) var(--p), var(--sd-muted, #f1f1f4) var(--p)); }
 input.ws-seek::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: 20px; height: 20px; margin-top: -6px; border-radius: 50%; background: #fff; border: 2px solid var(--brand-color, #9450e7); box-shadow: 0 1px 2px rgba(15, 23, 42, .1); cursor: pointer; }
 input.ws-seek::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--brand-color, #9450e7); cursor: pointer; }
+
+
+/* ==========================================================================
+   모바일 렉 줄이기
+   1) 상단 메뉴바: 배경 흐림(backdrop-filter)은 아래로 영상·사진이 지날 때마다 매 프레임 다시 계산돼 휴대폰에서 무거워요 → 767px 이하는 흐림 없이 거의 불투명한 흰 배경
+   2) 롤링(오뗌극장 · 아티스트) 양끝 흰 페이드: 움직이는 줄에 mask 를 걸면 매 프레임 줄 전체를 다시 그려요
+      → mask 대신 가만히 있는 흰색 그라데이션 덮개(::before/::after)를 위에 올려요. 보이는 모습은 같아요 (섹션 배경 흰색)
+   3) 화면 밖 롤링은 멈춤(.is-offscreen, JS)
+   4) 모바일에서 움직이지 않는 기능 카드는 레이어 예약(will-change) 해제
+   ========================================================================== */
+@media (max-width: 767px) {
+  .site-header { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(255, 255, 255, .97) !important; }
+  #features .fc-card { will-change: auto !important; }
+}
+#curated .otc::before, #curated .otc::after,
+#artist .mq-row::before, #artist .mq-row::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 2; pointer-events: none; }
+#curated .otc::before, #curated .otc::after { width: var(--otc-fade); }
+#artist .mq-row { position: relative; -webkit-mask-image: none !important; mask-image: none !important; }
+#artist .mq-row::before, #artist .mq-row::after { width: var(--mq-fade); }
+#curated .otc::before, #artist .mq-row::before { left: 0;
+  background: linear-gradient(to right, #fff 0, rgba(255,255,255,.94) 20%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.2) 80%, rgba(255,255,255,0) 100%); }
+#curated .otc::after, #artist .mq-row::after { right: 0;
+  background: linear-gradient(to left, #fff 0, rgba(255,255,255,.94) 20%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.2) 80%, rgba(255,255,255,0) 100%); }
+#curated .otc.is-offscreen .otc-track, #artist .art-marquee.is-offscreen .mq-track { animation-play-state: paused; }

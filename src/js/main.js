@@ -323,6 +323,8 @@
     // 섹션이 가까워지면 썸네일을 미리 불러와요 (흘러 들어오는 칸이 빈 칸으로 보이지 않게 · 복제본도 같은 파일이라 추가 다운로드 없음)
     new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { $$('img', track).forEach((im) => { im.loading = 'eager'; }); ob.disconnect(); } }, { rootMargin: '800px 0px' }).observe(otc);
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(otc);
+    // 화면 밖이면 롤링 멈춤 (휴대폰 렉 줄이기)
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => otc.classList.toggle('is-offscreen', !en[0].isIntersecting), { rootMargin: '100px 0px' }).observe(otc);
     else { fit(); addEventListener('resize', fit); }
   }
 
@@ -425,6 +427,7 @@
       t.dur = dur;
     });
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mq);
+    if ('IntersectionObserver' in window) new IntersectionObserver((en) => mq.classList.toggle('is-offscreen', !en[0].isIntersecting), { rootMargin: '100px 0px' }).observe(mq);
     else { fit(); addEventListener('resize', fit); }
   }
 
