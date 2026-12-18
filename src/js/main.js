@@ -263,90 +263,43 @@
     }
   }
 
-  /* ---------- 04 오뗌극장: 직접 넘겨보는 가로 캐러셀 (자동으로 안 넘어감) ----------
-     - 목록 앞뒤에 같은 목록을 한 벌씩 복제해(화면낭독기·Tab에서는 숨김) 끝 ↔ 처음이 자연스럽게 이어져요
-     - 이전/다음 · 방향키 · 마우스 드래그 · 터치 스와이프로 한 칸씩, 0.35초 ease-out
-     - 드래그로 움직였으면 링크가 열리지 않고, 실제 클릭·탭일 때만 열려요 */
+  /* ---------- 04 오뗌극장: 썸네일 한 줄이 오른쪽 → 왼쪽으로 계속 흘러요 (초당 25px · 아티스트 탭 롤링과 같은 속도) ----------
+     같은 목록을 한 벌 복제해 뒤에 붙이고(화면낭독기 숨김) 한 벌 길이만큼 움직이면 처음과 똑같아져서 끊김 없이 반복
+     움직임 줄이기 설정이면 CSS가 멈추고 가로 스크롤로 넘겨보게 해요 */
   const otc = $('[data-otc]');
   if (otc) {
+    const SPEED = 25; // px/s
     const vp = $('[data-otc-viewport]', otc), track = $('[data-otc-track]', otc);
-    const real = $$('.otc-item', track), N = real.length;
-    const mk = (li) => { const c = li.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); c.inert = true; $$('a', c).forEach((a) => a.setAttribute('tabindex', '-1')); return c; };
-    real.slice().reverse().forEach((li) => track.insertBefore(mk(li), track.firstChild));   // 앞쪽 복제
-    real.forEach((li) => track.appendChild(mk(li)));                                         // 뒤쪽 복제
-    let pos = N, W = 0, G = 0, base = 0, anim = false;                                       // pos: 트랙 안 위치 (진짜 목록은 N ~ 2N-1)
-    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const xOf = (p) => base - p * (W + G);
-    const place = (p, smooth) => {
-      track.style.transition = smooth && !reduce() ? 'transform .35s cubic-bezier(.22, 1, .36, 1)' : 'none';
-      track.style.transform = 'translate3d(' + xOf(p).toFixed(2) + 'px,0,0)';
-      anim = smooth && !reduce();
-      if (!anim) normalize();
+    const real = $$('.otc-item', track);
+    real.forEach((li) => { const c = li.cloneNode(true); c.classList.add('is-clone'); c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+    otc.classList.add('is-ready');
+    let dur = 0;
+    // 한 벌 길이(칸 수 × (너비+간격)) ÷ 25px = 한 바퀴 시간. 화면 너비가 바뀌어 칸 크기가 달라지면 지금 위치 비율은 그대로 이어가요
+    const fit = () => {
+      const w = real[0] ? real[0].offsetWidth : 0;
+      if (!w) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const d = Math.max(1, (real.length * (w + gap)) / SPEED);
+      if (dur && Math.abs(d - dur) < 0.01) return;
+      const anim = track.getAnimations ? track.getAnimations()[0] : null;
+      const frac = (anim && dur && anim.currentTime != null) ? ((anim.currentTime / 1000) % dur) / dur : 0;
+      track.style.animationDuration = d + 's';
+      const a2 = track.getAnimations ? track.getAnimations()[0] : null;
+      if (a2) a2.currentTime = frac * d * 1000;
+      dur = d;
     };
-    const normalize = () => {                                  // 복제 구간에 들어가면 같은 그림의 진짜 자리로 몰래 옮겨요
-      if (pos < N || pos >= 2 * N) {
-        pos = ((pos - N) % N + N) % N + N;
-        track.style.transition = 'none';
-        track.style.transform = 'translate3d(' + xOf(pos).toFixed(2) + 'px,0,0)';
-        void track.offsetWidth;
-      }
+    // 움직임 줄이기: 키보드로도 가로 스크롤할 수 있게 목록에 포커스
+    const rm = matchMedia('(prefers-reduced-motion: reduce)');
+    const setReduce = () => {
+      if (rm.matches) { vp.tabIndex = 0; vp.setAttribute('role', 'group'); vp.setAttribute('aria-label', '오뗌극장 목록, 좌우로 스크롤해서 넘겨보기'); }
+      else { vp.removeAttribute('tabindex'); vp.removeAttribute('role'); vp.removeAttribute('aria-label'); vp.scrollLeft = 0; }
     };
-    track.addEventListener('transitionend', (e) => { if (e.target === track) { anim = false; normalize(); } });
-    const measure = () => {
-      const first = $('.otc-item', track);
-      W = parseFloat(getComputedStyle(first).width) || first.offsetWidth;   // 소수점까지 (가운데 정확히 · 등장 효과의 크기 변화 영향 없음)
-      G = parseFloat(getComputedStyle(track).columnGap) || 0;
-      base = vp.clientWidth / 2 - W / 2;                      // 지금 칸의 가운데 = 화면 가운데
-      otc.style.setProperty('--otc-w', W + 'px');
-      place(pos, false);
-    };
-    const go = (d) => {
-      if (anim && (pos + d < 1 || pos + d > 3 * N - 2)) { anim = false; normalize(); }   // 빠르게 연달아 눌러도 끝을 넘지 않게
-      pos += d; place(pos, true);
-    };
-    $('[data-otc-prev]', otc).addEventListener('click', () => go(-1));
-    $('[data-otc-next]', otc).addEventListener('click', () => go(1));
-    vp.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-    });
-    // Tab으로 화면 밖 링크에 들어가면 그 칸을 가운데로
-    real.forEach((li, i) => li.addEventListener('focusin', () => {
-      if (pos - N !== i) { const cur = ((pos - N) % N + N) % N; let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d); }
-      vp.scrollLeft = 0;
-    }));
-    // 드래그 · 스와이프 (세로 스크롤은 그대로: touch-action: pan-y)
-    let sx = 0, sy = 0, dx = 0, down = false, moved = false, lock = null;
-    vp.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      if (anim) { anim = false; normalize(); }
-      down = true; moved = false; lock = null; sx = e.clientX; sy = e.clientY; dx = 0;
-    });
-    vp.addEventListener('pointermove', (e) => {
-      if (!down) return;
-      dx = e.clientX - sx; const dy = e.clientY - sy;
-      if (lock === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-      if (lock !== 'x') return;
-      if (!moved) { moved = true; try { vp.setPointerCapture(e.pointerId); } catch (_) {} otc.classList.add('is-dragging'); }
-      track.style.transition = 'none';
-      track.style.transform = 'translate3d(' + (xOf(pos) + dx).toFixed(2) + 'px,0,0)';
-    });
-    const up = () => {
-      if (!down) return; down = false; otc.classList.remove('is-dragging');
-      if (!moved) return;
-      let steps = Math.round(-dx / (W + G));
-      if (steps === 0 && Math.abs(dx) > 40) steps = dx < 0 ? 1 : -1;     // 짧게 밀어도 한 칸
-      pos += steps; place(pos, true);
-    };
-    vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
-    // 드래그였으면 링크 열지 않기
-    vp.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    $$('img', track).forEach((im) => im.addEventListener('dragstart', (e) => e.preventDefault()));
-    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 80); });
-    // 섹션이 가까워지면 썸네일을 미리 불러와요 (앞뒤 복제 칸이 회색으로 비어 보이지 않게 · 같은 12장이라 추가 다운로드 없음)
+    setReduce();
+    if (rm.addEventListener) rm.addEventListener('change', setReduce);
+    // 섹션이 가까워지면 썸네일을 미리 불러와요 (흘러 들어오는 칸이 빈 칸으로 보이지 않게 · 복제본도 같은 파일이라 추가 다운로드 없음)
     new IntersectionObserver((en, ob) => { if (en[0].isIntersecting) { $$('img', track).forEach((im) => { im.loading = 'eager'; }); ob.disconnect(); } }, { rootMargin: '800px 0px' }).observe(otc);
-    measure();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(otc);
+    else { fit(); addEventListener('resize', fit); }
   }
 
   /* ---------- 05 카테고리: 카테고리마다 추천 작품 한 편씩 ---------- */

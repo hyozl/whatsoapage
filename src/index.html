@@ -93,7 +93,7 @@
              STEP 01 실제 작품 목록(oalive.kr/watch 캡처)이 천천히 스크롤 · STEP 02 실제 작품 상세 + 결제창 · STEP 03 공연 영상 재생 -->
         <div class="ws" data-ws>
           <div class="ws-stage" data-ws-stage>
-            <button type="button" class="ws-arrow ws-prev" data-ws-prev aria-label="이전 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="ws-arrow ws-prev" data-ws-prev aria-label="이전 단계"><i class="oa-arrow-circle is-prev" aria-hidden="true"></i></button>
             <div class="ws-monitor">
               <div class="ws-screen" data-ws-screen>
                 <!-- STEP 01: 작품 목록 (PC 목록 / 모바일 목록) -->
@@ -145,7 +145,7 @@
                 </div>
               </div>
             </div>
-            <button type="button" class="ws-arrow ws-next" data-ws-next aria-label="다음 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="ws-arrow ws-next" data-ws-next aria-label="다음 단계"><i class="oa-arrow-circle" aria-hidden="true"></i></button>
           </div>
           <div class="ws-steps" role="tablist" aria-label="관람 단계">
             <button type="button" class="ws-step is-on" role="tab" id="ws-tab-0" aria-controls="ws-pane-0" aria-selected="true" tabindex="0" data-ws-go="0"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 01</span><strong>작품 선택하기</strong><span class="ws-desc">좋아하는 장르와 작품을 찾아봐요</span></button>
@@ -187,28 +187,28 @@
           <p class="sec-desc">서로 다른 작품들이 하나의 테마로 만나는 곳,<br class="mo" /> 오뗌극장으로 초대합니다</p>
         </header>
       </div>
-      <!-- 오뗌극장 가로 캐러셀 (직접 넘겨보기 · 자동으로 안 넘어감 · 끝에서 처음으로 이어짐)
+      <!-- 오뗌극장 자동 롤링 (아티스트 탭 썸네일 롤링과 같은 방식 · 오른쪽 → 왼쪽, 초당 25px로 계속 흘러요 · 한 줄)
            목록: 아래 <li> 하나가 극장 하나 (이미지 assets/thumbs/…jpg 정사각형 원본 + 극장명). 추가·교체는 <li>만 고치면 돼요
-           링크는 모두 오뗌극장 전체 목록 https://oalive.kr/oatheme (운영이 끝난 극장도 있어 개별 페이지로는 연결하지 않아요) -->
-      <div class="otc" data-otc role="region" aria-roledescription="carousel" aria-label="오뗌극장 목록">
-        <div class="otc-viewport" data-otc-viewport tabindex="0" aria-label="오뗌극장 목록, 좌우 방향키로 넘겨보기">
+           썸네일은 누를 수 없어요. 오뗌극장으로 가는 길은 아래 '오뗌극장 둘러보기' 버튼 하나
+           끊김 없이 이어지도록 JS가 목록을 한 벌 복제해 뒤에 붙여요(복제본은 화면낭독기에서 숨김)
+           움직임 줄이기 설정이면 멈추고 가로로 직접 넘겨볼 수 있어요 -->
+      <div class="otc" data-otc role="region" aria-label="오뗌극장 목록">
+        <div class="otc-viewport" data-otc-viewport>
           <ul class="otc-track" data-otc-track>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="ACC 온라인 극장: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260305-e6399abc898c11964bd7172261497a5e.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">ACC 온라인 극장</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="제4회 대한민국 국제뮤지컬콩쿠르: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20261006-f39e0db17ea98cfe37269ef9d36e54bb.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">제4회 대한민국 국제뮤지컬콩쿠르</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="숏폼 드라마 &lt;채워지는 날들&gt;: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260114-d67ac6e84fe81cd0f55e66d8644e7858.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">숏폼 드라마 &lt;채워지는 날들&gt;</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="서울연극제: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260918-2e9673876acd2bcce66c1e4ab5af9828.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">서울연극제</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="제1회 부산프린지 페스티벌: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260519-bcdbef0d7db7a0947337debca0553e70.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">제1회 부산프린지 페스티벌</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="신진연극인페스티벌: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260313-5aa6707a2580fdaf7572fc6a71ec38ce.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">신진연극인페스티벌</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="1번출구 연극제: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20250718-f7b943942eaefc6713e30c7e175afa04.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">1번출구 연극제</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="창무국제공연예술제: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20241206-48f8100a9416cad8716bdb4210795519.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">창무국제공연예술제</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="섬나비 여름 극장: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20260519-63dcfbc6b8e9cb3a26e8f6d0597744be.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">섬나비 여름 극장</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="오아라이브 페스티벌: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20241030-1f40efa8485cae30b649018cbf55c472.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">오아라이브 페스티벌</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="아이엠컬처 10주년: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20241227-6ca43c5400d82982ea2ed01e3869e8b8.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">아이엠컬처 10주년</span></a></li>
-            <li class="otc-item"><a class="otc-link" href="https://oalive.kr/oatheme" target="_blank" rel="noopener" aria-label="주다컬쳐를 다 주다: 오뗌극장 전체 목록으로 이동 (새 창)" draggable="false"><span class="otc-thumb"><img src="assets/thumbs/20250819-6a80827f2f2af2bf81f9c6ebce5d5f97.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="otc-title">주다컬쳐를 다 주다</span></a></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260305-e6399abc898c11964bd7172261497a5e.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">ACC 온라인 극장</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20261006-f39e0db17ea98cfe37269ef9d36e54bb.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">제4회 대한민국 국제뮤지컬콩쿠르</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260114-d67ac6e84fe81cd0f55e66d8644e7858.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">숏폼 드라마 &lt;채워지는 날들&gt;</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260918-2e9673876acd2bcce66c1e4ab5af9828.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">서울연극제</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260519-bcdbef0d7db7a0947337debca0553e70.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">제1회 부산프린지 페스티벌</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260313-5aa6707a2580fdaf7572fc6a71ec38ce.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">신진연극인페스티벌</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20250718-f7b943942eaefc6713e30c7e175afa04.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">1번출구 연극제</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20241206-48f8100a9416cad8716bdb4210795519.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">창무국제공연예술제</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20260519-63dcfbc6b8e9cb3a26e8f6d0597744be.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">섬나비 여름 극장</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20241030-1f40efa8485cae30b649018cbf55c472.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">오아라이브 페스티벌</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20241227-6ca43c5400d82982ea2ed01e3869e8b8.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">아이엠컬처 10주년</span></div></li>
+            <li class="otc-item"><div class="otc-card"><span class="otc-thumb"><img src="assets/thumbs/20250819-6a80827f2f2af2bf81f9c6ebce5d5f97.jpg" width="560" height="560" alt="" loading="lazy" decoding="async" /></span><span class="otc-title">주다컬쳐를 다 주다</span></div></li>
           </ul>
         </div>
-        <button type="button" class="ws-arrow otc-arrow otc-prev" data-otc-prev aria-label="이전 오뗌극장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" class="ws-arrow otc-arrow otc-next" data-otc-next aria-label="다음 오뗌극장"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <div class="container otc-cta">
         <a class="btn btn-white" href="https://oalive.kr/oatheme" target="_blank" rel="noopener">오뗌극장 둘러보기 <i class="oa-ico ico-link" aria-hidden="true">&#xe90b;</i></a>
@@ -224,27 +224,27 @@
         <!-- 카드를 누르면 오아라이브 장르 필터 화면으로 가요. 썸네일은 장르별 추천 작품 중 하나를 무작위로 불러와요 -->
         <ul class="cat-grid">
           <li><a class="cat-card" data-genre="musical" href="https://oalive.kr/watch?genre=musical" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>뮤지컬</strong>
           </a></li>
           <li><a class="cat-card" data-genre="theater" href="https://oalive.kr/watch?genre=theater" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>연극</strong>
           </a></li>
           <li><a class="cat-card" data-genre="dance" href="https://oalive.kr/watch?genre=dance" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>무용</strong>
           </a></li>
           <li><a class="cat-card" data-genre="music" href="https://oalive.kr/watch?genre=music" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>음악</strong>
           </a></li>
           <li><a class="cat-card" data-genre="oaplus" href="https://oalive.kr/watch/oaplus" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>오아플러스</strong>
           </a></li>
           <li><a class="cat-card" data-genre="free" href="https://oalive.kr/watch/free" target="_blank" rel="noopener">
-            <span class="cat-img"><span class="shortcut"><i class="oa-ico" aria-hidden="true">&#xe92c;</i></span></span>
+            <span class="cat-img"><span class="shortcut"><i class="oa-arrow" aria-hidden="true"></i></span></span>
             <strong>무료 작품</strong>
           </a></li>
         </ul>
