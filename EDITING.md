@@ -92,6 +92,7 @@ src/
 | 관람 단계 화면 (STEP 01 목록 · 02 결제창 배경) | `assets/img/` | `step1-list-pc.jpg` · `step1-list-mo.jpg` · `step2-detail-bg.jpg` · `step2-poster.jpg` 같은 이름으로 덮어쓰기 |
 | WoW 대표 일러스트 | `assets/illust/` | `wow-main.svg` 같은 이름으로 덮어쓰기 (예전 `wow-main.png`·`.webp`는 보관만) (투명 여백이 다른 파일이면 `style.css`의 `#wow .wow-art` 안 `--wow-*` 값 수정) |
 | 오뗌극장 자동 롤링 (극장 추가·교체) | `index.html` | `class="otc-item"` 한 줄이 극장 하나 (정사각형 이미지 + 극장명 · 링크 없음, 롤링용 복제는 JS가 자동으로) |
+| 맨 아래 배너 배경 이미지 (관객·아티스트 따로) | `css/style.css` 맨 아래 "11 엔딩 배너" | 이미지를 `src/assets/img/cta-audience.webp` · `cta-artist.webp` 로 올리고 `.ending` 의 `--cta-bg-audience: url("../assets/img/cta-audience.webp")` · `--cta-bg-artist: url("../assets/img/cta-artist.webp")` 로 바꾸기 (지금은 둘 다 `../assets/video/hero.jpg`). 오버레이 진하기는 같은 곳 `--cta-overlay` (지금 .45), 이미지 위치는 `--cta-pos-pc` · `--cta-pos-mo` |
 | WoW 설명 문구 | `index.html` | `class="wow-def"` |
 | 관람 단계 결제창 글자 | `index.html` | `class="ws-pay-card"` |
 | 첫 화면 두 번째 문구 (영상이 화면 가득 찬 뒤 나오는 글) | `index.html` | `class="hv-copy"` |

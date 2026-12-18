@@ -2442,3 +2442,48 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 .cat-img { container-type: inline-size; }
 .cat-img .shortcut { width: clamp(32px, 10.3cqw, 72px); height: auto; aspect-ratio: 1 / 1; right: clamp(8px, 3.5cqw, 24px); bottom: clamp(8px, 3.5cqw, 24px); }
 .cat-img .shortcut .oa-arrow { width: clamp(14px, 4.6cqw, 32px); height: clamp(14px, 4.6cqw, 32px); }
+
+/* ==========================================================================
+   11 엔딩 배너: 화면 전체 너비 (Full Bleed) · 아래는 푸터와 바로 맞닿음
+   ▼ 배경 이미지 바꾸는 곳: 아래 --cta-bg-audience(관객) · --cta-bg-artist(아티스트)
+     예) url("../assets/img/cta-audience.webp") · url("../assets/img/cta-artist.webp") (파일을 src/assets/img/ 에 올린 뒤)
+     지금은 두 파일이 없어서 히어로 영상 포스터(assets/video/hero.jpg)를 임시로 써요
+   ▼ 오버레이(검정) 진하기: --cta-overlay (0 = 없음 · 1 = 완전 검정, 지금 .45)
+   ▼ 이미지에서 보일 위치: --cta-pos-pc (541px 이상) · --cta-pos-mo (540px 이하)  예) center / 50% 30% / left center
+   ▼ 이미지가 없거나 못 불러오면: --cta-bg-color (#16121D)
+   여백·글자: PC 위아래 128 · 타이틀 36/600 · 타이틀~버튼 36 | 541~1000 96 · 30 · 32 | ~540 64 · 24 · 24 · 좌우 20
+   TV 전원 인터랙션은 배너 전체 기준으로 그대로 (보라 글로우 없음 · 켜질 때 가로선은 흰색) · 움직임 줄이기면 바로 완성 화면
+   ========================================================================== */
+.ending {
+  --cta-bg-audience: url("../assets/video/hero.jpg");
+  --cta-bg-artist: url("../assets/video/hero.jpg");
+  --cta-overlay: .45;
+  --cta-pos-pc: center;
+  --cta-pos-mo: center;
+  --cta-bg-color: #16121D;
+}
+.sec.ending { padding-bottom: 0 !important; }   /* 배너 아래 = 푸터 (흰 여백 없음) · 위 섹션 간격은 그대로 */
+.ending .tv { --cta-bg: var(--cta-bg-audience);
+  width: 100%; max-width: none; min-height: 0; margin: 0; border-radius: 0;
+  padding: 128px var(--standard-padding, 64px); background: var(--cta-bg-color); }
+body[data-role="artist"] .ending .tv { --cta-bg: var(--cta-bg-artist); }
+.ending .tv-screen {
+  background-color: var(--cta-bg-color);
+  background-image: linear-gradient(rgba(0, 0, 0, var(--cta-overlay)), rgba(0, 0, 0, var(--cta-overlay))), var(--cta-bg);
+  background-size: cover; background-position: var(--cta-pos-pc); background-repeat: no-repeat; }
+.ending .tv-line { background: rgba(255, 255, 255, .85); box-shadow: none; }
+.ending .tv-body { gap: 36px; }
+.ending .tv-title { font-size: 36px; font-weight: 600; line-height: 1.4; color: #fff; text-align: center; word-break: keep-all; text-shadow: none; }
+.ending .tv-br-t { display: none; }
+@media (max-width: 1000px) {
+  .ending .tv { padding: 96px var(--standard-padding, 48px); }
+  .ending .tv-body { gap: 32px; }
+  .ending .tv-title { font-size: 30px; }
+  .ending .tv-br-t { display: inline; }
+}
+@media (max-width: 540px) {
+  .ending .tv { padding: 64px 20px; }
+  .ending .tv-body { gap: 24px; }
+  .ending .tv-title { font-size: 24px; }
+  .ending .tv-screen { background-position: var(--cta-pos-mo); }
+}
