@@ -2378,7 +2378,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 /* ==========================================================================
    02 관람 방법(STEP) · 모바일(767px 이하) 전용 재구성 — PC는 위 규칙 그대로
    순서: 섹션 제목 · 설명 → 화면(1:1) → STEP 번호 → [이전] STEP 제목 [다음] → STEP 설명 → 단계 점 3개
-   여백: 섹션 설명~화면 head gap · 화면~STEP 번호 24 · 번호~제목 5 · 제목~설명 10 · 설명~점 16
+   여백: 섹션 설명~화면 head gap · 화면~보라 바 24 · 바(64×4)~STEP 번호 12 · 번호~제목 5 · 제목~설명 10 · 설명~점 16
    글자: 번호 14/600/#9450E7 · 제목 20/600/#212121 · 설명 16/400/#676767/1.6 (두 줄 높이 확보 → 화면·점이 움직이지 않음)
    화살표: 보이는 원 32 · 아이콘 16 · 누르는 영역 44 · 흰 배경 · #D1D1D1 테두리 · 보라 꺾쇠
    ========================================================================== */
@@ -2389,7 +2389,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .ws-desc-mo { order: 3; }
   .ws-dots { order: 4; margin-top: 16px; }
 
-  .ws-bar { display: none; }
+  .ws-bar { display: block; width: 64px; height: 4px; margin: 0 auto 12px; }   /* STEP 번호 위 짧은 보라 바 */
+  .ws-step.is-on .ws-bar::before { height: 4px; }
   .ws-step { padding: 0; }
   .ws-step .ws-no { font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--brand-color, #9450e7); }
   .ws-step strong { margin-top: 5px; font-size: 20px; font-weight: 600; line-height: 1.4; color: var(--brand-color-black, #212121); }
