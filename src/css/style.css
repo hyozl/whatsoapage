@@ -2106,20 +2106,9 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 
 
 /* ---------- 11 엔딩 CTA: 미니멀 TV 화면 + 전원 ON ----------
-   .tv(겉 배너, 크기·라운드 고정) 안에 .tv-screen(켜지는 화면) · .tv-line(켜질 때만 잠깐) · .tv-body(타이틀+버튼)
+   .tv(겉 배너) 안에 .tv-bg(배경 이미지 + 오버레이) · .tv-body(타이틀+버튼) · 정적 배너 (진입 애니메이션 없음)
    지금 탭(body[data-role])에 맞는 .tv-body만 보여요. 기본(JS 없음)은 관객 */
 .tv { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; min-height: 320px; padding: 56px 64px; border-radius: 24px; background: #0c0a10; color: #fff; text-align: center; }
-.tv-screen { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, #110d18 0%, #150f1f 50%, #1a1228 100%); clip-path: inset(0 0 0 0); }
-.tv-glow { position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 72% 62% at 50% 100%, rgba(148,80,231,.30) 0%, rgba(148,80,231,.14) 42%, rgba(148,80,231,.04) 72%, rgba(148,80,231,0) 100%),
-    radial-gradient(ellipse 38% 34% at 50% 100%, rgba(148,80,231,.18) 0%, rgba(148,80,231,0) 100%);
-  background:
-    radial-gradient(ellipse 72% 62% at 50% 100%, color-mix(in srgb, var(--brand-color) 30%, transparent) 0%, color-mix(in srgb, var(--brand-color) 14%, transparent) 42%, color-mix(in srgb, var(--brand-color) 4%, transparent) 72%, transparent 100%),
-    radial-gradient(ellipse 38% 34% at 50% 100%, color-mix(in srgb, var(--brand-color) 18%, transparent) 0%, transparent 100%); }
-.tv-line { position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; z-index: 1; pointer-events: none; opacity: 0; transform: scaleX(0);
-  background: linear-gradient(90deg, rgba(148,80,231,0) 0%, rgba(176,128,240,.9) 22%, rgba(176,128,240,.9) 78%, rgba(148,80,231,0) 100%);
-  box-shadow: 0 0 10px rgba(148,80,231,.45); }
 .tv-body { position: relative; z-index: 2; grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 32px; }
 .tv-body[data-for="artist"] { display: none; }
 body[data-role="artist"] .tv-body[data-for="artist"] { display: flex; }
@@ -2136,19 +2125,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 :is(.tv, .hv-roles) .tv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* 전원 ON: 0~150 가운데 선 → 150~450 화면이 위아래로 열림 → 350~600 조명 → 450~700 타이틀 → 550~800 버튼 */
-.tv-ready .tv-screen { clip-path: inset(50% 0 50% 0); }
-.tv-ready .tv-glow { opacity: 0; }
-.tv-ready .tv-title { opacity: 0; transform: translateY(8px); }
-.tv-ready .tv-btn { opacity: 0; }
-.tv-on .tv-line { animation: tvLine 450ms ease-out both; }
-.tv-on .tv-screen { animation: tvOpen 300ms cubic-bezier(.22, 1, .36, 1) 150ms both; }
-.tv-on .tv-glow { animation: tvFade 250ms ease-out 350ms both; }
-.tv-on .tv-title { animation: tvRise 250ms ease-out 450ms both; }
-.tv-on .tv-btn { animation: tvFade 250ms ease-out 550ms both; }
-@keyframes tvLine { 0% { opacity: 0; transform: scaleX(0); } 33% { opacity: .9; transform: scaleX(1); } 70% { opacity: .35; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1); } }
-@keyframes tvOpen { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes tvFade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes tvRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1000px) {
   .tv { min-height: 280px; padding: 48px 40px; }
@@ -2161,10 +2137,6 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .tv-title { font-size: 24px; }
   .tv-br-s { display: inline; }
   :is(.tv, .hv-roles) .tv-btn { height: 48px; padding: 0 28px !important; font-size: 15px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tv-line { display: none; }
-  .tv-ready .tv-screen, .tv-ready .tv-glow, .tv-ready .tv-title, .tv-ready .tv-btn { clip-path: none; opacity: 1; transform: none; animation: none !important; }
 }
 
 /* ---------- 06 아티스트 모집 (아티스트 탭 첫 섹션) ----------
@@ -2451,8 +2423,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    ▼ 오버레이(검정) 진하기: --cta-overlay (0 = 없음 · 1 = 완전 검정, 지금 .45)
    ▼ 이미지에서 보일 위치: --cta-pos-pc (541px 이상) · --cta-pos-mo (540px 이하)  예) center / 50% 30% / left center
    ▼ 이미지가 없거나 못 불러오면: --cta-bg-color (#16121D)
-   여백·글자: PC 위아래 128 · 타이틀 36/600 · 타이틀~버튼 36 | 541~1000 96 · 30 · 32 | ~540 64 · 24 · 24 · 좌우 20
-   TV 전원 인터랙션은 배너 전체 기준으로 그대로 (보라 글로우 없음 · 켜질 때 가로선은 흰색) · 움직임 줄이기면 바로 완성 화면
+   여백·글자: PC 위아래 64 · 타이틀 36/600 · 타이틀~버튼 36 | 541~1000 48 · 30 · 32 | ~540 40 · 24 · 24 · 좌우 20
+   고정 높이 없음: 위아래 여백 + 내용으로 높이가 정해져요 · 정적 배너 (TV 전원·가로선·글로우 없음)
    ========================================================================== */
 .ending {
   --cta-bg-audience: url("../assets/video/hero.jpg");
@@ -2465,25 +2437,25 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 .sec.ending { padding-bottom: 0 !important; }   /* 배너 아래 = 푸터 (흰 여백 없음) · 위 섹션 간격은 그대로 */
 .ending .tv { --cta-bg: var(--cta-bg-audience);
   width: 100%; max-width: none; min-height: 0; margin: 0; border-radius: 0;
-  padding: 128px var(--standard-padding, 64px); background: var(--cta-bg-color); }
+  padding: 64px var(--standard-padding, 64px); background: var(--cta-bg-color); }
 body[data-role="artist"] .ending .tv { --cta-bg: var(--cta-bg-artist); }
-.ending .tv-screen {
+.ending .tv-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background-color: var(--cta-bg-color);
   background-image: linear-gradient(rgba(0, 0, 0, var(--cta-overlay)), rgba(0, 0, 0, var(--cta-overlay))), var(--cta-bg);
   background-size: cover; background-position: var(--cta-pos-pc); background-repeat: no-repeat; }
-.ending .tv-line { background: rgba(255, 255, 255, .85); box-shadow: none; }
 .ending .tv-body { gap: 36px; }
 .ending .tv-title { font-size: 36px; font-weight: 600; line-height: 1.4; color: #fff; text-align: center; word-break: keep-all; text-shadow: none; }
 .ending .tv-br-t { display: none; }
 @media (max-width: 1000px) {
-  .ending .tv { padding: 96px var(--standard-padding, 48px); }
+  .ending .tv { padding: 48px var(--standard-padding, 48px); }
   .ending .tv-body { gap: 32px; }
   .ending .tv-title { font-size: 30px; }
-  .ending .tv-br-t { display: inline; }
 }
+/* 타이틀 줄바꿈('오아라이브에서' 다음): 한 줄에 안 들어가는 640px 이하만 · 641px 이상은 한 줄 */
+@media (max-width: 640px) { .ending .tv-br-t { display: inline; } }
 @media (max-width: 540px) {
-  .ending .tv { padding: 64px 20px; }
+  .ending .tv { padding: 40px 20px; }
   .ending .tv-body { gap: 24px; }
   .ending .tv-title { font-size: 24px; }
-  .ending .tv-screen { background-position: var(--cta-pos-mo); }
+  .ending .tv-bg { background-position: var(--cta-pos-mo); }
 }

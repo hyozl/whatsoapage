@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218-15" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-16" />
 </head>
 <body data-role="audience">
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
@@ -361,13 +361,12 @@
     </div>
 
 
-    <!-- ===== 11 엔딩: 화면 전체 너비 배너 (TV 전원 ON 인터랙션) =====
+    <!-- ===== 11 엔딩: 화면 전체 너비 배너 (정적 · 진입 애니메이션 없음) =====
          관객/아티스트 문구와 버튼을 둘 다 두고, 지금 탭(body[data-role])에 맞는 것만 보여요. JS가 없으면 관객 쪽이 보여요
          배경 이미지·오버레이는 css/style.css 맨 아래 "11 엔딩 배너" 의 .ending 변수에서 바꿔요 -->
     <section class="sec ending" aria-label="오아라이브 시작하기">
-        <div class="tv" data-ending>
-          <span class="tv-screen" aria-hidden="true"></span>
-          <span class="tv-line" aria-hidden="true"></span>
+        <div class="tv">
+          <span class="tv-bg" aria-hidden="true"></span>
           <div class="tv-body" data-for="audience">
             <h3 class="tv-title">오아라이브에서<br class="tv-br-t" /> 더 많은 무대를 만나보세요</h3>
             <a class="btn btn-white tv-btn" href="https://oalive.kr">공연 관람하기<i class="oa-ico tv-arrow" aria-hidden="true">&#xe90b;</i></a>
@@ -404,6 +403,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261218-15" defer></script>
+  <script src="js/main.js?v=20261218-16" defer></script>
 </body>
 </html>
