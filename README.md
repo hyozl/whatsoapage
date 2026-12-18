@@ -56,7 +56,7 @@
 
 ```bash
 # 1. 저장소 받기
-git clone https://github.com/hyozl/whatsoapage.git
+git clone https://github.com/oalive/whatsoapage.git
 cd whatsoapage
 
 # 2. 환경 변수 (지금은 사용하지 않아요. 나중에 API를 붙일 때 사용)
@@ -268,7 +268,7 @@ Figma **`자료 · 캡처`** 페이지의 캡처를 PNG로 내보내 아래 이�
 - 기획 문서: 내부 보관 (공개 저장소라 올리지 않아요)
 - 디자인: Figma `서비스 소개` 페이지 (Desktop 1920 / Mobile 375), 섹션별 시안은 `시안 · 01`~`시안 · 10` 페이지
 - 현재 페이지: https://oalive.kr/whatsoa
-- 미리보기 주소: https://hyozl.github.io/whatsoapage/ (Pages 설정 후)
+- 미리보기 주소: https://oalive.github.io/whatsoapage/ (Pages 설정 후)
 
 ## 참고
 

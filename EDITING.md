@@ -2,7 +2,7 @@
 
 이 페이지는 **HTML·CSS·JS 파일 3개**로 만든 정적 사이트예요. 빌드 도구나 설치 없이, 파일을 고치고 저장(커밋)하면 1~2분 뒤 사이트에 자동으로 반영돼요.
 
-- 사이트 주소: https://hyozl.github.io/whatsoapage/
+- 사이트 주소: https://oalive.github.io/whatsoapage/
 - 디자인 원본(피그마): 저장소 관리자에게 링크를 요청하세요
 - **피그마 먼저, 코드는 그다음**: 디자인이 바뀌는 수정이면 피그마를 먼저 고치고 코드를 맞춰요
 
@@ -38,7 +38,7 @@
 ## 3. 내 컴퓨터에서 고치기 (여러 곳을 고칠 때)
 
 ```bash
-git clone https://github.com/hyozl/whatsoapage.git
+git clone https://github.com/oalive/whatsoapage.git
 cd whatsoapage/src
 python3 -m http.server 8000      # 맥·리눅스 기본 내장 / 윈도우는 python 설치 필요
 # 브라우저에서 http://localhost:8000 열기
