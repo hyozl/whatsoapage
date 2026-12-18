@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218-18" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-19" />
 </head>
 <body data-role="audience">
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
@@ -126,9 +126,9 @@
                     </div>
                   </div>
                 </div>
-                <!-- STEP 03: 공연 영상 재생 (맨 위 영상과 같은 파일을 따로 재생 · 다른 구간부터) -->
+                <!-- STEP 03: 공연 영상 재생 · PC step3.mp4(16:9) / 모바일(767px 이하) step3-mo.mp4(1:1, JS가 바꿔 끼워요) -->
                 <div class="ws-pane ws-pane-play" id="ws-pane-2" role="tabpanel" aria-labelledby="ws-tab-2" data-ws-pane="2" aria-hidden="true" inert>
-                  <video class="ws-video" data-ws-video src="assets/video/step3.mp4" poster="assets/video/step3.jpg" muted loop playsinline preload="metadata" aria-label="오아라이브 공연 영상 재생 화면"></video>
+                  <video class="ws-video" data-ws-video src="assets/video/step3.mp4" poster="assets/video/step3.jpg" data-src-mo="assets/video/step3-mo.mp4" data-poster-mo="assets/video/step3-mo.jpg" muted loop playsinline preload="none" aria-label="오아라이브 공연 영상 재생 화면"></video>
                   <div class="ws-player">
                     <button type="button" class="ws-pl-btn" data-ws-play aria-label="영상 재생">
                       <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>
@@ -403,6 +403,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261218-18" defer></script>
+  <script src="js/main.js?v=20261218-19" defer></script>
 </body>
 </html>

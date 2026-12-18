@@ -2395,13 +2395,11 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   .ws-pay-use { font-size: 14px; }
   .ws-pay-btn { height: 48px; margin-top: 24px; font-size: 16px; font-weight: 600; }
 
-  /* STEP 03: 영상 16:9 그대로 정사각형 프레임 세로 가운데 · 위아래 여백은 검정 · 재생 바는 영상 아래쪽에
-     (1:1 프레임에서 영상 아래 끝 = 프레임 아래에서 (1 - 9/16) / 2 = 21.875%) */
+  /* STEP 03: 모바일 전용 1:1 영상(step3-mo.mp4)이 정사각형 화면을 꽉 채워요 · 재생 바는 화면 맨 아래 */
   .ws-pane-play { background: #000; }
-  .ws-video { inset: auto 0; top: 50%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
-  .ws-player { bottom: 21.875%; }
-  .ws-pane-play:fullscreen .ws-video { inset: 0; height: 100%; aspect-ratio: auto; transform: none; }
-  .ws-pane-play:fullscreen .ws-player { bottom: 0; }
+  .ws-video { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ws-player { bottom: 0; }
+  .ws-pane-play:fullscreen .ws-video { object-fit: contain; }
 }
 /* 움직임 줄이기 · 모바일: 자동 스크롤 대신 화면 안에서 직접 올리고 내려 봐요 */
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {

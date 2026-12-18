@@ -141,6 +141,19 @@
       if (!video) return;
       const pr = video.play(); if (pr && pr.catch) pr.catch(() => syncPlayer());
     };
+    // 모바일(767px 이하)은 1:1 전용 영상으로 (PC는 16:9 그대로). 화면 너비가 바뀌면 다시 맞추고, 재생 중이었으면 이어서 재생
+    const vSrc = video ? { pc: video.getAttribute('src'), pcPoster: video.getAttribute('poster'), mo: video.dataset.srcMo, moPoster: video.dataset.posterMo } : null;
+    const pickVideo = () => {
+      if (!video || !vSrc.mo) return;
+      const mo = isMo(), want = mo ? vSrc.mo : vSrc.pc;
+      if (video.getAttribute('src') !== want) {
+        const was = !video.paused;
+        video.setAttribute('poster', mo ? vSrc.moPoster : vSrc.pcPoster);
+        video.setAttribute('src', want); video.load();
+        if (was) playVideo();
+      }
+      video.preload = 'metadata';
+    };
     if (video) {
       video.addEventListener('loadedmetadata', syncTime);
       video.addEventListener('timeupdate', syncTime);
@@ -208,7 +221,8 @@
       else { stage.insertBefore(prevBtn, monitor); stage.appendChild(nextBtn); }
     };
     placeArrows();
-    const onMoChange = () => { placeArrows(); fitPay(); listAt(0); updateMotion(); };
+    pickVideo();
+    const onMoChange = () => { placeArrows(); fitPay(); listAt(0); pickVideo(); updateMotion(); };
     if (moNav.addEventListener) moNav.addEventListener('change', onMoChange); else moNav.addListener(onMoChange);
     $('[data-ws-prev]', ws).addEventListener('click', () => show(idx - 1));
     $('[data-ws-next]', ws).addEventListener('click', () => show(idx + 1));
