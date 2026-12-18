@@ -798,32 +798,35 @@
 })();
 
 
-/* ---------- 07 기능 사진 카드: 열별 세로 패럴랙스 (토스 회사소개 계열사 카드 방식) ----------
-   섹션이 화면 아래에 들어올 때(0) → 위로 나갈 때(1) 진행률에 따라 열마다 다른 거리만큼 올라가요 (열 단위 · transform만)
-   PC: 왼쪽 60 → -40 · 가운데 140 → -10 · 오른쪽 0 → -80 / 태블릿(2열): 24 → -32 · 72 → -8 / 700px 이하: 움직임 없음
-   화면 밖이면 계산하지 않고, 스크롤을 멈추면 움직임도 멈춰요. 움직임 줄이기면 시작 위치에 그대로 */
+/* ---------- 07 기능 사진 카드: 열별로 아래에서 엇갈리며 올라오기 (토스 회사소개 계열사 카드 방식, 조금 짧게) ----------
+   카드 묶음 위쪽이 화면 맨 아래(0) → 화면 가운데(1)에 오는 동안만, 반 화면 스크롤 사이에 열마다 다른 거리를 올라와요
+   그다음엔 최종 자리에 멈춰요 (위로 다시 올리면 거꾸로). 열 단위 · transform만
+   PC(1001~): 왼쪽 80 → 0 · 가운데 260 → 40 · 오른쪽 160 → -20 / 태블릿(701~1000, 2열): 60 → 0 · 180 → 32 / 700px 이하: 움직임 없음
+   최종 자리는 CSS 기본값과 같아서 JS가 없거나 움직임 줄이기면 그 자리에 그대로 */
 (() => {
   const grid = document.querySelector('[data-fc-grid]');
   if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const sec = grid.closest('section');
   const RANGE = {
-    pc: [[60, -40], [140, -10], [0, -80]],
-    tab: [[24, -32], [72, -8]],
+    pc: [[80, 0], [260, 40], [160, -20]],
+    tab: [[60, 0], [180, 32]],
   };
   let on = false, raf = 0;
   const mode = () => (innerWidth > 1000 ? 'pc' : innerWidth > 700 ? 'tab' : 'off');
+  const ease = (t) => 1 - Math.pow(1 - t, 2);                       // 끝에서 살짝 부드럽게 멈춰요
   const render = () => {
     raf = 0;
     const m = mode();
     if (m === 'off') { grid.style.removeProperty('--fc1'); grid.style.removeProperty('--fc2'); grid.style.removeProperty('--fc3'); return; }
-    const r = sec.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+    const top = grid.getBoundingClientRect().top;
+    const p = ease(Math.max(0, Math.min(1, (innerHeight - top) / (innerHeight * 0.5))));
     RANGE[m].forEach(([a, b], i) => grid.style.setProperty('--fc' + (i + 1), (a + (b - a) * p).toFixed(2) + 'px'));
   };
   const req = () => { if (on && !raf) raf = requestAnimationFrame(render); };
-  new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on) req(); }, { rootMargin: '100px 0px' }).observe(sec);
+  new IntersectionObserver((es) => { on = es[0].isIntersecting; if (on) req(); }, { rootMargin: '200px 0px' }).observe(sec);
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', () => { if (on) req(); else render(); });
+  render();
 })();
 
 /* 흰 손그림 버튼: 터치 기기에서 누르는 순간 보라 + 살짝 작아지게 (.is-pressed)
