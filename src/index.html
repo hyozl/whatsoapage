@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218-2" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-3" />
 </head>
 <body data-role="audience">
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
@@ -147,13 +147,17 @@
             </div>
             <button type="button" class="ws-arrow ws-next" data-ws-next aria-label="다음 단계"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
-          <div class="ws-steps" role="tablist" aria-label="관람 단계">
-            <button type="button" class="ws-step is-on" role="tab" id="ws-tab-0" aria-controls="ws-pane-0" aria-selected="true" tabindex="0" data-ws-go="0"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 01</span><strong>작품 선택하기</strong><span class="ws-desc">좋아하는 장르와 작품을 찾아봐요</span></button>
-            <button type="button" class="ws-step" role="tab" id="ws-tab-1" aria-controls="ws-pane-1" aria-selected="false" tabindex="-1" data-ws-go="1"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 02</span><strong>작품별로 결제하기</strong><span class="ws-desc">구독 없이, 보고 싶은 작품 하나만 결제해요</span></button>
-            <button type="button" class="ws-step" role="tab" id="ws-tab-2" aria-controls="ws-pane-2" aria-selected="false" tabindex="-1" data-ws-go="2"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 03</span><strong>재생하기</strong><span class="ws-desc">내가 원하는 장소에서, 원하는 시간에 관람해요</span></button>
+          <!-- 모바일(767px 이하): 지금 STEP 하나만 가운데 + 제목 양옆에 이전/다음 화살표 + 바로 아래 설명 + 단계 점 3개
+               화살표 버튼은 하나뿐이고, JS가 화면 너비에 맞춰 모니터 양옆(PC) ↔ 이 줄 양옆(모바일)으로 옮겨요 -->
+          <div class="ws-nav" data-ws-nav>
+            <div class="ws-steps" role="tablist" aria-label="관람 단계">
+              <button type="button" class="ws-step is-on" role="tab" id="ws-tab-0" aria-controls="ws-pane-0" aria-selected="true" tabindex="0" data-ws-go="0"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 01</span><strong>작품 선택하기</strong><span class="ws-desc">좋아하는 장르와 작품을 찾아봐요</span></button>
+              <button type="button" class="ws-step" role="tab" id="ws-tab-1" aria-controls="ws-pane-1" aria-selected="false" tabindex="-1" data-ws-go="1"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 02</span><strong>작품별로 결제하기</strong><span class="ws-desc">구독 없이, 보고 싶은 작품 하나만 결제해요</span></button>
+              <button type="button" class="ws-step" role="tab" id="ws-tab-2" aria-controls="ws-pane-2" aria-selected="false" tabindex="-1" data-ws-go="2"><span class="ws-bar" aria-hidden="true"></span><span class="ws-no en">STEP 03</span><strong>재생하기</strong><span class="ws-desc">내가 원하는 장소에서, 원하는 시간에 관람해요</span></button>
+            </div>
           </div>
-          <!-- 모바일: 고른 STEP의 설명을 탭 아래 전체 너비로 -->
           <p class="ws-desc-mo" data-ws-desc aria-hidden="true">좋아하는 장르와 작품을 찾아봐요</p>
+          <div class="ws-dots" data-ws-dots aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
         </div>
       </div>
     </section>
@@ -406,6 +410,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261218-2" defer></script>
+  <script src="js/main.js?v=20261218-3" defer></script>
 </body>
 </html>

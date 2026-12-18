@@ -1976,6 +1976,10 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
 .ws-step strong { margin-top: 8px; font-size: 24px; font-weight: 600; line-height: 1.4; color: var(--brand-color-black, #212121); }
 .ws-desc { margin-top: 8px; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--brand-color-low, #676767); }
 .ws-desc-mo { display: none; }
+/* 단계 점 3개: 모바일에서만 (지금 단계 보라) */
+.ws-dots { display: none; }
+.ws-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-color-border, #d1d1d1); transition: background .2s; }
+.ws-dots span.is-on { background: var(--brand-color, #9450e7); }
 .ws-step:not(.is-on):hover strong { color: var(--brand-color, #9450e7); }
 
 @media (max-width: 1000px) {
@@ -1985,24 +1989,26 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
   .ws-step strong { font-size: 20px; }
 }
 @media (max-width: 767px) {
-  /* 화살표는 모니터 아래로 · 화면은 세로가 긴 비율 (모바일 작품 목록) */
-  .ws-stage { grid-template-columns: 1fr 1fr; grid-template-areas: "mon mon" "prev next"; column-gap: 16px; row-gap: 16px; }
-  .ws-monitor { grid-area: mon; border-radius: 16px; }
-  .ws-prev { grid-area: prev; justify-self: end; }
-  .ws-next { grid-area: next; justify-self: start; }
+  /* 모니터만 한 줄 · 화면은 세로가 긴 비율 (모바일 작품 목록)
+     그 아래: [이전] STEP 01 / 작품 선택하기 [다음] → 설명 → 단계 점 3개 (화살표는 JS가 .ws-nav 양옆으로 옮겨요) */
+  .ws-stage { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .ws-monitor { border-radius: 16px; }
+  .ws-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 12px; margin-top: 24px; }
+  .ws-steps { display: block; margin: 0; }
+  .ws-step { width: 100%; }
+  .ws-step:not(.is-on) { display: none; }
+  .ws-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
   .ws-screen { aspect-ratio: 4 / 5; }
   .ws-list { padding: 4% 4% 0; }
-  .ws-steps { margin-top: 24px; }
   .ws-step .ws-desc { display: none; }
-  .ws-desc-mo { display: block; margin: 16px 0 0; text-align: center; font-size: 16px; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; }
-  .ws-bar { margin-bottom: 12px; }
+  .ws-desc-mo { display: block; margin: 8px 0 0; text-align: center; font-size: 16px; line-height: 1.6; color: var(--brand-color-low, #676767); word-break: keep-all; }
+  .ws-bar { width: 64px; margin: 0 auto 12px; }
   .ws-no { font-size: 14px; }
   .ws-step strong { margin-top: 4px; font-size: 16px; }
   .ws-player { gap: 4px; padding: 6px 8px; }
   .ws-pl-btn { width: 30px; height: 30px; }
 }
 @media (max-width: 540px) {
-  .ws-steps { column-gap: 10px; }
   .ws-desc-mo { font-size: 15px; }
   .ws-time { font-size: 11px; }
 }

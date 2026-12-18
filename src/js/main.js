@@ -184,6 +184,7 @@
         t.tabIndex = on ? 0 : -1;
       });
       if (descMo) descMo.textContent = $('.ws-desc', tabs[idx]).textContent;
+      $$('[data-ws-dots] span', ws).forEach((d, n) => d.classList.toggle('is-on', n === idx));
       if (focus) tabs[idx].focus();
       if (idx === 0) listAt(0);
       if (idx === 1) requestAnimationFrame(fitPay);
@@ -199,6 +200,16 @@
         e.preventDefault(); show(n2, true);
       });
     });
+    // 이전/다음 화살표 자리: PC는 모니터 양옆, 모바일(767px 이하)은 STEP 제목 양옆 (버튼은 하나라 화면낭독기·Tab 순서도 하나)
+    const prevBtn = $('[data-ws-prev]', ws), nextBtn = $('[data-ws-next]', ws), nav = $('[data-ws-nav]', ws), monitor = $('.ws-monitor', ws);
+    const moNav = matchMedia('(max-width: 767px)');
+    const placeArrows = () => {
+      if (!nav || !monitor) return;
+      if (moNav.matches) { nav.insertBefore(prevBtn, nav.firstChild); nav.appendChild(nextBtn); }
+      else { stage.insertBefore(prevBtn, monitor); stage.appendChild(nextBtn); }
+    };
+    placeArrows();
+    if (moNav.addEventListener) moNav.addEventListener('change', placeArrows); else moNav.addListener(placeArrows);
     $('[data-ws-prev]', ws).addEventListener('click', () => show(idx - 1));
     $('[data-ws-next]', ws).addEventListener('click', () => show(idx + 1));
     if (motionBtn) motionBtn.addEventListener('click', () => { userPaused = !userPaused; updateMotion(); });
