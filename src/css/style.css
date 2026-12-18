@@ -1992,7 +1992,7 @@ h3.sec-title,.cats-head h3,.sc-stmt h4,.sc-card h4.en { margin-bottom: 0; }
   /* 모니터만 한 줄 · 화면은 세로가 긴 비율 (모바일 작품 목록)
      그 아래: [이전] STEP 01 / 작품 선택하기 [다음] → 설명 → 단계 점 3개 (화살표는 JS가 .ws-nav 양옆으로 옮겨요) */
   .ws-stage { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
-  .ws-monitor { border-radius: 16px; }
+  .ws-monitor { grid-column: 1; border-radius: 16px; }
   .ws-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; column-gap: 12px; margin-top: 24px; }
   .ws-steps { display: block; margin: 0; }
   .ws-step { width: 100%; }
