@@ -2435,3 +2435,10 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   #ws-pane-0, #ws-pane-1 { overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* 05 장르 카드 화살표: 카드 폭에 비례 (카드 폭 기준 단위 cqw)
+   원 = 카드 폭의 10.3% (32~72px) · 아이콘 = 원의 약 45% (14~32px) · 오른쪽·아래 여백 = 카드 폭의 3.5% (8~24px)
+   → 390px 모바일 · 1440px PC와 같은 비율이 어느 너비에서나 유지돼요 */
+.cat-img { container-type: inline-size; }
+.cat-img .shortcut { width: clamp(32px, 10.3cqw, 72px); height: auto; aspect-ratio: 1 / 1; right: clamp(8px, 3.5cqw, 24px); bottom: clamp(8px, 3.5cqw, 24px); }
+.cat-img .shortcut .oa-arrow { width: clamp(14px, 4.6cqw, 32px); height: clamp(14px, 4.6cqw, 32px); }
