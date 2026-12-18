@@ -2235,7 +2235,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 
 /* ---------- 07 기능: 사진 카드 6장 + 열별 세로 패럴랙스 ----------
    PC 3열 × 2행 (DOM 순서 01~06 그대로 → 왼쪽 01·04 · 가운데 02·05 · 오른쪽 03·06), 카드 4:5 · 라운드 32 · 간격 24
-   제목은 카드 위에서 46% 위치 가운데, 설명은 아래 40px에 두 줄. 사진 위 그라데이션은 카드마다 조금씩 (--fc-ov)
+   제목은 카드 위에서 46% 위치 가운데, 설명은 아래 40px에 두 줄. 사진 위 검정 그라데이션: 기본 0% 12 · 45% 35 · 68% 55 · 100% 80 (불투명도 %)
+   카드별로 이보다 진한 값만 따로 (--fc-o2 등) · 블러 없음
    열 위치는 --fc1 / --fc2 / --fc3 (JS가 스크롤 진행률로 바꿔요). JS가 없거나 움직임 줄이기면 시작 위치에 고정 */
 #features .sec-head { margin-bottom: 64px !important; }
 #features .fc-grid { --fc1: 32px; --fc2: 80px; --fc3: 0px; list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -2246,7 +2247,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #features .fc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--fc-pos, 50% 50%); z-index: 0; }
 /* 사진은 밝게 두고 옅게만 덮고, 아래쪽은 그라데이션으로 설명 글 자리를 어둡게 (블러는 모바일에서 무거워서 뺐어요) */
 #features .fc-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .12)) 0%, rgba(0,0,0,var(--fc-o2, .22)) 45%, rgba(0,0,0,var(--fc-o3, .34)) 68%, rgba(0,0,0,var(--fc-o4, .62)) 100%); }
+  background: linear-gradient(180deg, rgba(0,0,0,var(--fc-o1, .12)) 0%, rgba(0,0,0,var(--fc-o2, .35)) 45%, rgba(0,0,0,var(--fc-o3, .55)) 68%, rgba(0,0,0,var(--fc-o4, .80)) 100%); }
 #features .fc-title { position: absolute; left: 24px; right: 24px; top: 46%; z-index: 2; margin: 0; transform: translateY(-50%); text-align: center; font-size: 24px; font-weight: 600; line-height: 1.35; color: #fff; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.25), 0 0 24px rgba(0,0,0,.4); }
 #features .fc-desc { position: absolute; left: 24px; right: 24px; bottom: 40px; z-index: 2; margin: 0; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.6; color: #fff; word-break: keep-all; }
 /* 사진마다 오버레이·위치 조정 (밝은 극장 조명 · 티켓에서도 흰 글이 묻히지 않게) */
@@ -2255,7 +2256,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 #features .fc-card[data-fc="price"]   { --fc-pos: 50% 50%; --fc-o2: .50; }
 #features .fc-card[data-fc="theater"] { --fc-pos: 50% 42%; --fc-o2: .46; }
 #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }
-#features .fc-card[data-fc="sign"]    { --fc-pos: 50% 50%; --fc-o2: .46; --fc-o3: .42; --fc-o4: .72; }
+#features .fc-card[data-fc="sign"]    { --fc-pos: 50% 50%; --fc-o2: .46; }
 
 /* 태블릿: 2열 × 3행, 높이 차이·움직임 작게 */
 @media (max-width: 1000px) {
@@ -2277,8 +2278,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
   #features .fc-card[data-fc="support"] { --fc-pos: 50% 35%; --fc-o2: .40; }
   #features .fc-card[data-fc="price"]   { --fc-pos: 50% 30%; --fc-o2: .55; }
   #features .fc-card[data-fc="theater"] { --fc-pos: 50% 40%; --fc-o2: .52; }
-  #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; --fc-o2: .26; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
-  #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 70%; --fc-o2: .50; --fc-o3: .46; --fc-o4: .74; }
+  #features .fc-card[data-fc="plus"]    { --fc-pos: 50% 50%; }   /* 모바일은 4:3 전용 사진(feature-plus-m) */
+  #features .fc-card[data-fc="sign"]    { --fc-pos: 50% 70%; --fc-o2: .50; }
 }
 @media (max-width: 540px) {
   #features .sec-head { margin-bottom: 40px !important; }
