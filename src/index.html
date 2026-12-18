@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261218-20" />
+  <link rel="stylesheet" href="css/style.css?v=20261218-21" />
 </head>
 <body data-role="audience">
   <!-- ===== Header (기존 오아라이브 헤더와 동일) ===== -->
@@ -55,9 +55,12 @@
       <div class="hv-track">
         <div class="hv-pin">
 
-          <!-- 영상: 오아라이브 작품 하이라이트 (assets/video/hero.mp4) 소리 없이 자동 반복 재생 -->
+          <!-- 영상: 오아라이브 작품 하이라이트, 소리 없이 자동 반복 재생
+               PC assets/video/hero.mp4 (16:9) / 모바일(767px 이하) assets/video/hero-mo.mp4 (9:16 세로)
+               바로 아래 스크립트가 화면 너비를 보고 하나만 골라 받아요 (움직임 줄이기 설정이면 PC 영상) -->
           <div class="hv-media">
-            <video class="hv-video" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <video class="hv-video" data-src-pc="assets/video/hero.mp4" data-poster-pc="assets/video/hero.jpg" data-src-mo="assets/video/hero-mo.mp4" data-poster-mo="assets/video/hero-mo.jpg" poster="assets/video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <script>(function(){var v=document.currentScript.previousElementSibling,m=matchMedia('(max-width: 767px) and (prefers-reduced-motion: no-preference)');function pick(){var mo=m.matches,s=mo?v.getAttribute('data-src-mo'):v.getAttribute('data-src-pc');if(v.getAttribute('src')===s)return;v.setAttribute('poster',mo?v.getAttribute('data-poster-mo'):v.getAttribute('data-poster-pc'));v.setAttribute('src',s);var p=v.play();if(p&&p.catch)p.catch(function(){});}pick();if(m.addEventListener)m.addEventListener('change',pick);else if(m.addListener)m.addListener(pick);})();</script>
             <div class="hv-dim" aria-hidden="true"></div>
           </div>
           <!-- 글 영역: 타이틀과 두 번째 카피가 같은 중심점에 겹쳐 있고, 스크롤에 따라 함께 위 → 영상 가운데로 내려와요 -->
@@ -403,6 +406,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261218-20" defer></script>
+  <script src="js/main.js?v=20261218-21" defer></script>
 </body>
 </html>
