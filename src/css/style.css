@@ -2351,20 +2351,13 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 /* ==========================================================================
    화살표: 오아라이브 톤 손그림 화살표 (assets/ui/arrow-*.svg)
    글자 색(currentColor)으로 칠해져서 hover 보라 등 기존 색 규칙을 그대로 따라요
-   .oa-arrow = 원 없는 → (장르 카드 검은 원 안) · 흰 손그림 버튼 안의 얇은 →는 기존 아이콘 폰트 그대로 · .oa-arrow-circle = 손그림 원 + → (STEP 이전/다음)
+   .oa-arrow = 원 없는 → (장르 카드 검은 원 안) · 흰 손그림 버튼 안의 얇은 →와 STEP 이전/다음은 기존 그대로
    .is-prev 를 붙이면 ← 방향
    ========================================================================== */
-.oa-arrow, .oa-arrow-circle { display: inline-block; flex: none; font-style: normal; background-color: currentColor;
+.oa-arrow { display: inline-block; flex: none; font-style: normal; background-color: currentColor;
   -webkit-mask: url("../assets/ui/arrow-next.svg") center / contain no-repeat; mask: url("../assets/ui/arrow-next.svg") center / contain no-repeat; }
 .oa-arrow.is-prev { -webkit-mask-image: url("../assets/ui/arrow-prev.svg"); mask-image: url("../assets/ui/arrow-prev.svg"); }
-.oa-arrow-circle { -webkit-mask-image: url("../assets/ui/arrow-next-circle.svg"); mask-image: url("../assets/ui/arrow-next-circle.svg"); }
-.oa-arrow-circle.is-prev { -webkit-mask-image: url("../assets/ui/arrow-prev-circle.svg"); mask-image: url("../assets/ui/arrow-prev-circle.svg"); }
 /* 장르 카드: 검은 원 안 → */
 .shortcut .oa-arrow { width: 20px; height: 20px; transition: transform .2s; }
 .shortcut:hover .oa-arrow, .cat-card:hover .shortcut .oa-arrow { transform: translateX(3px); }
 @media (max-width: 540px) { .cat-img .shortcut .oa-arrow { width: 16px; height: 16px; } }
-/* STEP 이전/다음: 손그림 원이 버튼 모양이라 기존 원 테두리·배경은 없애요. 기본 검정, hover 보라 */
-.ws-arrow { border: 0 !important; background: transparent !important; color: var(--brand-color-black, #212121); }
-.ws-arrow .oa-arrow-circle { width: 100%; height: 100%; }
-@media (hover: hover) { .ws-arrow:hover { color: var(--brand-color, #9450e7); } }
-.ws-arrow:active { color: var(--brand-color, #9450e7); }
