@@ -800,15 +800,15 @@
 
 /* ---------- 07 기능 사진 카드: 열별 세로 패럴랙스 (토스 회사소개 계열사 카드 방식) ----------
    섹션이 화면 아래에 들어올 때(0) → 위로 나갈 때(1) 진행률에 따라 열마다 다른 거리만큼 올라가요 (열 단위 · transform만)
-   PC: 왼쪽 32 → -12 · 가운데 80 → 16 · 오른쪽 0 → -24 / 태블릿(2열): 8 → -8 · 32 → 8 / 700px 이하: 움직임 없음
+   PC: 왼쪽 60 → -40 · 가운데 140 → -10 · 오른쪽 0 → -80 / 태블릿(2열): 24 → -32 · 72 → -8 / 700px 이하: 움직임 없음
    화면 밖이면 계산하지 않고, 스크롤을 멈추면 움직임도 멈춰요. 움직임 줄이기면 시작 위치에 그대로 */
 (() => {
   const grid = document.querySelector('[data-fc-grid]');
   if (!grid || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const sec = grid.closest('section');
   const RANGE = {
-    pc: [[32, -12], [80, 16], [0, -24]],
-    tab: [[8, -8], [32, 8]],
+    pc: [[60, -40], [140, -10], [0, -80]],
+    tab: [[24, -32], [72, -8]],
   };
   let on = false, raf = 0;
   const mode = () => (innerWidth > 1000 ? 'pc' : innerWidth > 700 ? 'tab' : 'off');

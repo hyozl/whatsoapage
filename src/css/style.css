@@ -2239,7 +2239,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    카드별로 이보다 진한 값만 따로 (--fc-o2 등) · 블러 없음
    열 위치는 --fc1 / --fc2 / --fc3 (JS가 스크롤 진행률로 바꿔요). JS가 없거나 움직임 줄이기면 시작 위치에 고정 */
 #features .sec-head { margin-bottom: 64px !important; }
-#features .fc-grid { --fc1: 32px; --fc2: 80px; --fc3: 0px; list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+#features .fc-grid { --fc1: 60px; --fc2: 140px; --fc3: 0px; list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 #features .fc-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; background: #1c1714; color: #fff; cursor: default; isolation: isolate; will-change: transform; }
 #features .fc-card:nth-child(3n+1) { transform: translate3d(0, var(--fc1), 0); }
 #features .fc-card:nth-child(3n+2) { transform: translate3d(0, var(--fc2), 0); }
@@ -2261,7 +2261,7 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 /* 태블릿: 2열 × 3행, 높이 차이·움직임 작게 */
 @media (max-width: 1000px) {
   #features .sec-head { margin-bottom: 48px !important; }
-  #features .fc-grid { --fc1: 8px; --fc2: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-bottom: 24px; }
+  #features .fc-grid { --fc1: 24px; --fc2: 72px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-bottom: 24px; }
   #features .fc-card { border-radius: 24px; }
   #features .fc-card:nth-child(n) { transform: translate3d(0, var(--fc1), 0); }
   #features .fc-card:nth-child(2n) { transform: translate3d(0, var(--fc2), 0); }
@@ -2488,3 +2488,6 @@ input.ws-seek::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 2
 #curated .otc::after, #artist .mq-row::after { right: 0;
   background: linear-gradient(to left, #fff 0, rgba(255,255,255,.94) 20%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.2) 80%, rgba(255,255,255,0) 100%); }
 #curated .otc.is-offscreen .otc-track, #artist .art-marquee.is-offscreen .mq-track { animation-play-state: paused; }
+
+/* 기능 카드 패럴랙스: 움직임 줄이기면 고정 위치(열 간격만 살짝) */
+@media (prefers-reduced-motion: reduce) { #features .fc-grid { --fc1: 24px !important; --fc2: 64px !important; --fc3: 0px !important; } }
