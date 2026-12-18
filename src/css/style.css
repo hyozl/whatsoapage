@@ -2237,10 +2237,10 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
    PC 3열 × 2행 (DOM 순서 01~06 그대로 → 왼쪽 01·04 · 가운데 02·05 · 오른쪽 03·06), 카드 4:5 · 라운드 32 · 간격 24
    제목은 카드 위에서 46% 위치 가운데, 설명은 아래 40px에 두 줄. 사진 위 검정 그라데이션: 기본 0% 12 · 45% 35 · 68% 55 · 100% 80 (불투명도 %)
    카드별로 이보다 진한 값만 따로 (--fc-o2 등) · 블러 없음
-   열 위치는 --fc1 / --fc2 / --fc3 (JS가 들어오는 반 화면 동안 아래에서 올려요). 기본값 = 최종 자리 (JS 없거나 움직임 줄이기면 그대로) */
+   열 위치는 --fc1 / --fc2 / --fc3 로 고정 (열별로 살짝 엇갈린 배치 · 스크롤 움직임 없음) */
 #features .sec-head { margin-bottom: 64px !important; }
 #features .fc-grid { --fc1: 0px; --fc2: 40px; --fc3: -20px; list-style: none; margin: 0 auto; padding: 0 0 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-#features .fc-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; background: #1c1714; color: #fff; cursor: default; isolation: isolate; will-change: transform; }
+#features .fc-card { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 32px; background: #1c1714; color: #fff; cursor: default; isolation: isolate; }
 #features .fc-card:nth-child(3n+1) { transform: translate3d(0, var(--fc1), 0); }
 #features .fc-card:nth-child(3n+2) { transform: translate3d(0, var(--fc2), 0); }
 #features .fc-card:nth-child(3n)   { transform: translate3d(0, var(--fc3), 0); }
@@ -2489,8 +2489,6 @@ input.ws-seek::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 2
   background: linear-gradient(to left, #fff 0, rgba(255,255,255,.94) 20%, rgba(255,255,255,.78) 40%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.2) 80%, rgba(255,255,255,0) 100%); }
 #curated .otc.is-offscreen .otc-track, #artist .art-marquee.is-offscreen .mq-track { animation-play-state: paused; }
 
-/* 기능 카드 패럴랙스: 움직임 줄이기면 고정 위치(열 간격만 살짝) */
-@media (prefers-reduced-motion: reduce) { #features .fc-grid { --fc1: 0px !important; --fc2: 40px !important; --fc3: -20px !important; } }
 
 /* ==========================================================================
    모바일(767px 이하) 글자 크기 · 오아라이브 디자인 가이드 p.21 체계(24 · 20 · 18 · 16 · 14 · 12)로 통일
