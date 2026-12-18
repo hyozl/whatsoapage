@@ -2365,3 +2365,8 @@ body[data-role="artist"] .tv-body[data-for="audience"] { display: none; }
 .shortcut .oa-arrow { width: 20px; height: 20px; transition: transform .2s; }
 .shortcut:hover .oa-arrow, .cat-card:hover .shortcut .oa-arrow { transform: translateX(3px); }
 @media (max-width: 540px) { .cat-img .shortcut .oa-arrow { width: 16px; height: 16px; } }
+
+/* 05 장르 카드: 모바일(767px 이하)은 한 줄에 하나씩 (뮤지컬 · 연극 · 무용 · 음악 · 오아플러스 · 무료 작품 순) */
+@media (max-width: 767px) {
+  .cat-grid { grid-template-columns: minmax(0, 1fr) !important; row-gap: 24px !important; }
+}
