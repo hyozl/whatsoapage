@@ -2491,3 +2491,28 @@ input.ws-seek::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 2
 
 /* 기능 카드 패럴랙스: 움직임 줄이기면 고정 위치(열 간격만 살짝) */
 @media (prefers-reduced-motion: reduce) { #features .fc-grid { --fc1: 0px !important; --fc2: 40px !important; --fc3: -20px !important; } }
+
+/* ==========================================================================
+   모바일(767px 이하) 글자 크기 · 오아라이브 디자인 가이드 p.21 체계(24 · 20 · 18 · 16 · 14 · 12)로 통일
+   섹션 타이틀 24/600 · 카드·콘텐츠 제목 600 · 본문·설명 16/400 · 제목 행간 1.35~1.4 · 본문 1.6 · keep-all
+   (헤더 · 푸터 · 히어로 · STEP 화면 안 결제창·재생 바 · 버튼은 제외)
+   ========================================================================== */
+@media (max-width: 767px) {
+  :is(#how, #wow, #curated, #categories, #artist, #features, #support, #weeks) .sec-desc { font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+  #wow .wow-def-desc { font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+  #features .fc-title { font-size: 20px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
+  #features .fc-desc { font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+  #support .sp-txt h4 { font-size: 20px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
+  #support .sp-txt p { font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+  #weeks .wk-week { font-size: 14px; line-height: 1.4; }
+  #weeks .wk-title { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  #weeks .wk-desc { font-size: 16px; font-weight: 400; line-height: 1.6; word-break: keep-all; }
+}
+/* 지원 카드: 줄 길이를 고르게(외톨이 글자 방지) · 360px 이하는 글 영역이 좁아 강제 줄바꿈을 풀고 글~그림 간격만 24 → 16 (글자·그림 크기는 그대로) */
+@media (max-width: 767px) { #support .sp-txt h4, #support .sp-txt p { text-wrap: balance; } }
+@media (max-width: 360px) { #support .sp-card { gap: 16px; } #support .sp-txt p br { display: none; } }
+
+/* 가운뎃점 등에서 끊기지 않게 붙여 두는 낱말 */
+.nowrap { white-space: nowrap; }
+/* 6주 설명: 줄 길이를 고르게 나눠 의미 단위가 덜 갈리게 (모바일) */
+@media (max-width: 767px) { #weeks .wk-desc { text-wrap: balance; } }
